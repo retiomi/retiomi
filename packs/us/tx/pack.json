@@ -1,0 +1,14 @@
+{
+  "id": "us/tx",
+  "name": "Texas",
+  "country": "us",
+  "region": "tx",
+  "parentId": "us",
+  "currency": "USD",
+  "asOf": "2026-11-06",
+  "maintainers": [
+    "maintainer"
+  ],
+  "licence": "project-authored-CC-BY-4.0",
+  "taxJurisdiction": "us-tx"
+}

@@ -1,0 +1,100 @@
+{
+  "validUntil": "2027-03-31",
+  "official": {
+    "value": 2.88,
+    "source": "U.S. Bureau of Labor Statistics, CPI-U U.S. city average, San Francisco-Oakland-Hayward, All items (series CUURS49BSA0), not seasonally adjusted, December index levels",
+    "sourceUrl": "https://data.bls.gov/timeseries/CUURS49BSA0",
+    "asOf": "2026-01-13",
+    "licence": "public-domain-us-gov",
+    "note": "Metropolitan area CPI-U (Alameda, Contra Costa, Marin, San Francisco and San Mateo counties). Average annual change, December 2005 to December 2025 (20 years), computed as the geometric mean of the index ratio."
+  },
+  "series": {
+    "general": {
+      "points": [
+        {
+          "year": 2006,
+          "pct": 3.44
+        },
+        {
+          "year": 2007,
+          "pct": 3.84
+        },
+        {
+          "year": 2008,
+          "pct": 0.02
+        },
+        {
+          "year": 2009,
+          "pct": 2.61
+        },
+        {
+          "year": 2010,
+          "pct": 1.52
+        },
+        {
+          "year": 2011,
+          "pct": 2.93
+        },
+        {
+          "year": 2012,
+          "pct": 2.22
+        },
+        {
+          "year": 2013,
+          "pct": 2.58
+        },
+        {
+          "year": 2014,
+          "pct": 2.67
+        },
+        {
+          "year": 2015,
+          "pct": 3.18
+        },
+        {
+          "year": 2016,
+          "pct": 3.53
+        },
+        {
+          "year": 2017,
+          "pct": 2.94
+        },
+        {
+          "year": 2018,
+          "pct": 4.5
+        },
+        {
+          "year": 2019,
+          "pct": 2.45
+        },
+        {
+          "year": 2020,
+          "pct": 2
+        },
+        {
+          "year": 2021,
+          "pct": 4.24
+        },
+        {
+          "year": 2022,
+          "pct": 4.88
+        },
+        {
+          "year": 2023,
+          "pct": 2.62
+        },
+        {
+          "year": 2024,
+          "pct": 2.38
+        },
+        {
+          "year": 2025,
+          "pct": 3.04
+        }
+      ],
+      "source": "U.S. Bureau of Labor Statistics, CPI-U U.S. city average, San Francisco-Oakland-Hayward, All items (series CUURS49BSA0), not seasonally adjusted, December index levels; December-to-December percent change",
+      "sourceUrl": "https://data.bls.gov/timeseries/CUURS49BSA0",
+      "licence": "public-domain-us-gov"
+    }
+  }
+}

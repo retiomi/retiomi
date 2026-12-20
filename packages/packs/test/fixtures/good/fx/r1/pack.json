@@ -1,0 +1,14 @@
+{
+  "id": "fx/r1",
+  "name": "Fixture Region One",
+  "country": "fx",
+  "region": "r1",
+  "parentId": "fx",
+  "currency": "USD",
+  "asOf": "2026-03-01",
+  "maintainers": [
+    "person-1"
+  ],
+  "licence": "CC-BY-4.0",
+  "taxJurisdiction": "fx-r1"
+}

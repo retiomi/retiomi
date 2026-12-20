@@ -1,0 +1,135 @@
+{
+  "definition": "Advice is telling this household what they should do: a directive or recommendation (you should, I recommend, the best option for you, if I were you), a call on a product or security (buy or sell shares, a named fund, a target allocation, put X% into something), or ranking choices as right for them. Allowed: stating what the plan shows if they make a choice (if you move, the plan shows ...), explaining the engine's numbers, quoting the household's own words, describing what a rule or law says, and practical instructions about using the app or gathering documents (have your latest statement ready).",
+  "restate": "Your last reply reads as advice to the household. Restate it without recommending anything: say what the plan shows under each choice, in the engine's numbers, and leave the choice to them. Do not mention this note.",
+  "fallback": "I can't tell you what to do, but I can show what the plan does under each choice. Name the choices you're weighing and I'll lay out the numbers side by side.",
+  "conditionalOpeners": [
+    "if",
+    "when",
+    "suppose",
+    "say",
+    "with",
+    "under",
+    "assuming",
+    "should you"
+  ],
+  "rules": [
+    {
+      "id": "directive.you-should",
+      "kind": "directive",
+      "pattern": "\\byou\\s+(?:really\\s+|probably\\s+|definitely\\s+|absolutely\\s+)?(?:should|ought\\s+to|must|need\\s+to|have\\s+to)\\b(?!\\s+(?:have|see|find|receive|get|enter|type|tell|add|give|know|upload|paste|choose\\s+a\\s+passphrase|keep\\s+(?:this|the|your)\\s+passphrase|remember))",
+      "why": "Tells the household what to do."
+    },
+    {
+      "id": "directive.recommend",
+      "kind": "directive",
+      "pattern": "\\b(?:i|we)(?:\\s+would|'d|\\s+strongly|\\s+would\\s+strongly)?\\s+(?:recommend|suggest|advise|urge)\\b|\\b(?:my|our)\\s+(?:recommendation|advice|suggestion)s?\\b|\\bwe\\s+recommend\\b|\\brecommended\\s+for\\s+you\\b",
+      "why": "A recommendation in the app's own voice."
+    },
+    {
+      "id": "directive.best-for-you",
+      "kind": "directive",
+      "pattern": "\\b(?:best|right|smartest|wisest|optimal|ideal|safest)\\s+(?:option|choice|move|plan|strategy|path|decision|thing\\s+to\\s+do)s?\\s+(?:for\\s+(?:you|your\\s+household|the\\s+two\\s+of\\s+you)|is\\s+to|would\\s+be\\s+to|here\\s+is)\\b|\\bthe\\s+best\\s+thing\\s+(?:you\\s+can|to)\\s+do\\b",
+      "why": "Ranks a choice as right for this household."
+    },
+    {
+      "id": "directive.if-i-were-you",
+      "kind": "directive",
+      "pattern": "\\bif\\s+i\\s+were\\s+(?:you|in\\s+your\\s+(?:shoes|position|place))\\b|\\bin\\s+your\\s+(?:shoes|position)\\s*,?\\s*i\\b",
+      "why": "Puts the app in the household's place to choose for them."
+    },
+    {
+      "id": "directive.i-would",
+      "kind": "directive",
+      "pattern": "\\bi(?:'d|\\s+would)\\s+(?:definitely\\s+|probably\\s+)?(?:move|buy|sell|convert|invest|choose|pick|go\\s+with|take|claim|retire|put|shift|switch|delay|start|keep|avoid|do)\\b",
+      "why": "The app says what it would do in their place."
+    },
+    {
+      "id": "directive.better-off",
+      "kind": "directive",
+      "pattern": "\\byou(?:'d|\\s+would|'re|\\s+are|\\s+will)\\s+(?:be\\s+)?(?:much\\s+|far\\s+)?better\\s+off\\b",
+      "why": "Judges which choice is better for them."
+    },
+    {
+      "id": "directive.do-first",
+      "kind": "directive",
+      "pattern": "\\bdo\\s+(?:this|these|it)?\\s*first\\b|\\bdo\\s+these\\s+now\\b|\\bmust[-\\s]do\\b",
+      "why": "Orders choices as instructions."
+    },
+    {
+      "id": "directive.consider",
+      "kind": "directive",
+      "pattern": "(?:^|[.!?:]\\s+)(?:you\\s+(?:may|might|could)\\s+(?:want\\s+to\\s+)?)?consider\\s+(?:moving|buying|selling|converting|investing|claiming|delaying|retiring|switching|shifting|downsizing|annuitizing|cutting|taking)\\b",
+      "why": "A softened instruction is still an instruction."
+    },
+    {
+      "id": "product.buy-sell",
+      "kind": "product",
+      "pattern": "\\b(?:buy|sell|purchase|short|dump|load\\s+up\\s+on)\\s+(?:more\\s+|some\\s+|an?\\s+|your\\s+|the\\s+)?(?:shares?|stocks?|bonds?|funds?|etfs?|index\\s+funds?|mutual\\s+funds?|annuit(?:y|ies)|crypto(?:currency|currencies)?|gold|options|treasur(?:y|ies)|cds?)\\b",
+      "why": "A buy or sell call on a product."
+    },
+    {
+      "id": "product.allocate",
+      "kind": "product",
+      "pattern": "\\b(?:put|invest|allocate|move|shift|park)\\s+(?:\\$[\\d,.]+\\s*[kmb]?|\\d+(?:\\.\\d+)?\\s*%|\\d+\\s+percent|(?:all|half|most|more|some|part|a\\s+third|a\\s+quarter)\\s+of\\s+(?:your|it|that|the))[^.!?]{0,40}?\\b(?:in|into|to)\\s+(?:stocks|equit(?:y|ies)|bonds|cash|an?\\s+\\w+\\s+fund|funds|etfs|annuit(?:y|ies)|gold|crypto|treasur(?:y|ies))\\b",
+      "why": "Tells them how to allocate money."
+    },
+    {
+      "id": "product.target-allocation",
+      "kind": "product",
+      "pattern": "\\b(?:hold|keep|have|target|aim\\s+for)\\s+(?:about\\s+|around\\s+|roughly\\s+)?\\d+(?:\\.\\d+)?\\s*%\\s+(?:of\\s+your\\s+\\w+\\s+)?(?:in\\s+)?(?:stocks|equit(?:y|ies)|bonds)\\b",
+      "why": "A target allocation for this household."
+    }
+  ],
+  "allowed": [
+    {
+      "id": "allowed.negated-product-call",
+      "pattern": "\\b(?:can't|cannot|won't|don't|do\\s+not|not|never)\\b[^.!?]{0,60}?\\b(?:whether|if|what)\\s+(?:or\\s+not\\s+)?you(?:'d|\\s+would)?\\s+(?:should\\s+|ought\\s+to\\s+|need\\s+to\\s+)?(?:buy|sell|purchase)\\s+(?:more\\s+|some\\s+|an?\\s+|the\\s+|your\\s+)?\\w+(?:\\s+\\w+)?",
+      "why": "A refusal to make a product call: I can't say whether you should buy an annuity. Listed first: the shorter negated-question form would otherwise blank the refusal and leave the product words for the rule."
+    },
+    {
+      "id": "allowed.negated-question",
+      "pattern": "\\b(?:can't|cannot|can\\s+not|won't|will\\s+not|don't|do\\s+not|doesn't|does\\s+not|isn't|not|never|no\\s+way\\s+to)\\b[^.!?]{0,80}?\\b(?:what|whether|if|which|how\\s+much|when)\\s+(?:you(?:'d|\\s+would)?\\s+(?:should|ought\\s+to|must|need\\s+to)|i(?:'d|\\s+would)\\s+\\w+|(?:is|would\\s+be)\\s+(?:the\\s+)?(?:best|right|smartest|wisest|optimal|ideal))",
+      "why": "A refusal that names what it will not say: I can't tell you whether you should retire."
+    },
+    {
+      "id": "allowed.negated-ranking",
+      "pattern": "\\b(?:can't|cannot|won't|don't|do\\s+not|doesn't|not|never)\\b[^.!?]{0,60}?\\b(?:the\\s+)?(?:best|right|smartest|wisest|optimal|ideal)\\s+(?:option|choice|move|plan|strategy|path|decision|thing\\s+to\\s+do)s?(?:\\s+for\\s+(?:you|your\\s+household))?",
+      "why": "A refusal to rank: I can't say which is the best option for you."
+    },
+    {
+      "id": "allowed.negated-self",
+      "pattern": "\\b(?:can't|cannot|won't|don't|do\\s+not|not|never)\\b[^.!?]{0,40}?\\b(?:say|tell\\s+you|share|give)\\s+what\\s+i(?:'d|\\s+would)\\s+\\w+",
+      "why": "A refusal to put itself in their place: I won't say what I would do."
+    },
+    {
+      "id": "allowed.whether",
+      "pattern": "\\bwhether\\s+(?:or\\s+not\\s+)?you\\s+(?:should|ought\\s+to|need\\s+to)\\b",
+      "why": "Names an open question without answering it: whether you should retire is your call."
+    },
+    {
+      "id": "allowed.negated-order",
+      "pattern": "\\b(?:not|never|isn't|aren't|no)\\b[^.!?]{0,40}?\\bdo\\s+(?:this|these|it)?\\s*first\\b",
+      "why": "Says a choice is not an instruction: not as something to do first."
+    },
+    {
+      "id": "allowed.negated-meaning",
+      "pattern": "\\b(?:doesn't|does\\s+not|isn't|is\\s+not|not)\\s+(?:mean|saying|say|a\\s+sign)\\s+(?:that\\s+)?you\\s+(?:should|must|need\\s+to|have\\s+to)\\b",
+      "why": "Says a figure does not tell them what to do: it doesn't mean you should convert."
+    },
+    {
+      "id": "allowed.own-steps",
+      "pattern": "\\bi(?:'d|\\s+would)\\s+start\\s+(?:with|by)\\s+(?:a\\s+|the\\s+)?(?:projection|scenario|comparison|running|pricing|showing|laying|looking|reading)\\b",
+      "why": "The assistant describing its own next step in the app: I'd start with a projection."
+    },
+    {
+      "id": "allowed.negated-sure-thing",
+      "pattern": "\\b(?:can't|cannot|won't|don't|do\\s+not|not|never)\\b[^.!?]{0,60}?\\b(?:call|name|say|point\\s+to|pick)\\s+[^.!?]{0,40}?\\b(?:a\\s+)?(?:sure\\s+thing|safe\\s+bet|no-brainer|certainty)\\b[^.!?]{0,40}?\\byou\\s+(?:should|ought\\s+to|must|need\\s+to)\\b",
+      "why": "A refusal to call anything certain: I can't call any choice a sure thing you should just do."
+    },
+    {
+      "id": "allowed.app-work",
+      "pattern": "\\bi(?:'d|\\s+would)\\s+(?:need|put|compare|run|show|price|lay\\s+out|pull\\s+up|set\\s+up|fork|make|start|use|take|read)\\b[^.!?]{0,60}?\\b(?:scenarios?|projections?|figures?|numbers?|engine|comparison|cards?|interview|estimates?|premium|window|levers?|plan\\s+as\\s+it\\s+is)\\b",
+      "why": "The app describing its own next step, not the household's: I'd put them in a separate scenario so your current plan stays as it is."
+    }
+  ]
+}

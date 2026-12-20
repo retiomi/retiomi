@@ -1,0 +1,29 @@
+{
+  "provider": "gemini",
+  "transcript": "interview",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "Before we talk about plans, one question: does either of you have a condition a doctor manages today, such as blood pressure or diabetes? Answer in plain words and I will place it in a band."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 88,
+      "candidatesTokenCount": 60,
+      "totalTokenCount": 268,
+      "thoughtsTokenCount": 120
+    },
+    "modelVersion": "gemini-3.1-pro-preview",
+    "responseId": "resp-gemini"
+  }
+}

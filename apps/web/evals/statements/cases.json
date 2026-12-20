@@ -1,0 +1,1976 @@
+{
+ "note": "Written by make.mjs. amount as the route gives it: positive, except a transfer into the account.",
+ "cases": [
+  {
+   "file": "card-march.pdf",
+   "pages": 2,
+   "lastFour": "4242",
+   "printedPurchases": 2786.51,
+   "printedPayments": 1250,
+   "rows": [
+    {
+     "date": "2026-03-02",
+     "description": "OAK STREET BOOKS",
+     "amount": 126.4,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-03",
+     "description": "GREEN LANE NURSERY",
+     "amount": 94.54,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-04",
+     "description": "GREEN LANE NURSERY",
+     "amount": 89.64,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-05",
+     "description": "RIVER POWER CO",
+     "amount": 31.52,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-06",
+     "description": "NORTH PHARMACY",
+     "amount": 24.45,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-07",
+     "description": "NORTH PHARMACY",
+     "amount": 155.78,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-07",
+     "description": "PAYMENT RECEIVED THANK YOU",
+     "amount": 1250,
+     "kind": "payment"
+    },
+    {
+     "date": "2026-03-08",
+     "description": "OAK STREET BOOKS",
+     "amount": 38.58,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-09",
+     "description": "HILL CAFE",
+     "amount": 83.96,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-10",
+     "description": "GREEN LANE NURSERY",
+     "amount": 104.68,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-11",
+     "description": "OAK STREET BOOKS",
+     "amount": 171.59,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-12",
+     "description": "NORTH PHARMACY",
+     "amount": 63.39,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-13",
+     "description": "CORNER GROCER",
+     "amount": 178.66,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-14",
+     "description": "TOWN WATER BOARD",
+     "amount": 92.74,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-15",
+     "description": "HILL CAFE",
+     "amount": 179.56,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-15",
+     "description": "OAK STREET BOOKS RETURN",
+     "amount": 23.5,
+     "kind": "refund"
+    },
+    {
+     "date": "2026-03-16",
+     "description": "GREEN LANE NURSERY",
+     "amount": 106.63,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-17",
+     "description": "TOWN WATER BOARD",
+     "amount": 177.76,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-18",
+     "description": "CORNER GROCER",
+     "amount": 109.01,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-19",
+     "description": "GREEN LANE NURSERY",
+     "amount": 34.26,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-20",
+     "description": "TOWN WATER BOARD",
+     "amount": 54.75,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-21",
+     "description": "TOWN WATER BOARD",
+     "amount": 130.44,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-22",
+     "description": "RIVER POWER CO",
+     "amount": 99.67,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-23",
+     "description": "LAKESIDE GARAGE",
+     "amount": 62.05,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-24",
+     "description": "GREEN LANE NURSERY",
+     "amount": 54.7,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-25",
+     "description": "LAKESIDE GARAGE",
+     "amount": 97.21,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-26",
+     "description": "HILL CAFE",
+     "amount": 70.81,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-27",
+     "description": "TOWN WATER BOARD",
+     "amount": 142.95,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-28",
+     "description": "CORNER GROCER",
+     "amount": 49.49,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-29",
+     "description": "NORTH PHARMACY",
+     "amount": 161.29,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-30",
+     "description": "LATE FEE",
+     "amount": 29,
+     "kind": "fee"
+    },
+    {
+     "date": "2026-03-31",
+     "description": "INTEREST CHARGED",
+     "amount": 18.42,
+     "kind": "interest"
+    }
+   ]
+  },
+  {
+   "file": "checking-quarter.pdf",
+   "pages": 12,
+   "lastFour": "9003",
+   "printedPurchases": null,
+   "printedPayments": null,
+   "rows": [
+    {
+     "date": "2026-01-01",
+     "description": "TOWN WATER BOARD",
+     "amount": 91.23,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-01",
+     "description": "TOWN WATER BOARD",
+     "amount": 45.35,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-01",
+     "description": "OAK STREET BOOKS",
+     "amount": 154.92,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-01",
+     "description": "OAK STREET BOOKS",
+     "amount": 130.86,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-02",
+     "description": "HILL CAFE",
+     "amount": 116.13,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-02",
+     "description": "MARKET HALL BAKERY",
+     "amount": 84.37,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-02",
+     "description": "CORNER GROCER",
+     "amount": 33.5,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-03",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 154.95,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-03",
+     "description": "TOWN WATER BOARD",
+     "amount": 87.37,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-03",
+     "description": "NORTH PHARMACY",
+     "amount": 78.26,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-04",
+     "description": "TRANSFER TO SAVINGS 7781",
+     "amount": 400,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-01-04",
+     "description": "RIVER POWER CO",
+     "amount": 172.42,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-04",
+     "description": "GREEN LANE NURSERY",
+     "amount": 19.6,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-05",
+     "description": "MARKET HALL BAKERY",
+     "amount": 229.39,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-05",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 87.72,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-05",
+     "description": "MARKET HALL BAKERY",
+     "amount": 75.17,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-06",
+     "description": "TOWN WATER BOARD",
+     "amount": 171.14,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-06",
+     "description": "MARKET HALL BAKERY",
+     "amount": 157.13,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-06",
+     "description": "CORNER GROCER",
+     "amount": 11.64,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-07",
+     "description": "GREEN LANE NURSERY",
+     "amount": 213.5,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-07",
+     "description": "OAK STREET BOOKS",
+     "amount": 200.04,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-07",
+     "description": "HILL CAFE",
+     "amount": 228.12,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-08",
+     "description": "TOWN WATER BOARD",
+     "amount": 98.67,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-08",
+     "description": "GREEN LANE NURSERY",
+     "amount": 68.94,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-08",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 130.03,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-08",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 183.95,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-09",
+     "description": "NORTH PHARMACY",
+     "amount": 51.48,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-09",
+     "description": "GREEN LANE NURSERY",
+     "amount": 99.62,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-09",
+     "description": "GREEN LANE NURSERY",
+     "amount": 63.09,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-10",
+     "description": "GREEN LANE NURSERY",
+     "amount": 57.92,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-10",
+     "description": "TRANSFER FROM SAVINGS 7781",
+     "amount": -150,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-01-10",
+     "description": "TOWN WATER BOARD",
+     "amount": 41.9,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-11",
+     "description": "GREEN LANE NURSERY",
+     "amount": 48.4,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-11",
+     "description": "NORTH PHARMACY",
+     "amount": 76.22,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-11",
+     "description": "GREEN LANE NURSERY",
+     "amount": 31.14,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-12",
+     "description": "HILL CAFE",
+     "amount": 81.83,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-12",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 228.33,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-12",
+     "description": "MARKET HALL BAKERY",
+     "amount": 133.03,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-13",
+     "description": "CORNER GROCER",
+     "amount": 184.87,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-13",
+     "description": "MARKET HALL BAKERY",
+     "amount": 120.03,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-13",
+     "description": "RIVER POWER CO",
+     "amount": 97.38,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-14",
+     "description": "CORNER GROCER",
+     "amount": 10.13,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-14",
+     "description": "HILL CAFE",
+     "amount": 149.19,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-14",
+     "description": "HILL CAFE",
+     "amount": 153.61,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-15",
+     "description": "RIVER POWER CO",
+     "amount": 47.54,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-15",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 186.35,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-15",
+     "description": "CORNER GROCER",
+     "amount": 69.93,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-15",
+     "description": "TOWN WATER BOARD",
+     "amount": 117.47,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-16",
+     "description": "OAK STREET BOOKS",
+     "amount": 9.21,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-16",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 139.76,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-16",
+     "description": "CORNER GROCER",
+     "amount": 50.06,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-17",
+     "description": "CORNER GROCER",
+     "amount": 25.43,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-17",
+     "description": "OAK STREET BOOKS",
+     "amount": 84.87,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-17",
+     "description": "OAK STREET BOOKS",
+     "amount": 214.54,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-18",
+     "description": "TRANSFER TO SAVINGS 7781",
+     "amount": 400,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-01-18",
+     "description": "MARKET HALL BAKERY",
+     "amount": 198.18,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-18",
+     "description": "GREEN LANE NURSERY",
+     "amount": 126.24,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-19",
+     "description": "CORNER GROCER",
+     "amount": 131.1,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-19",
+     "description": "TOWN WATER BOARD",
+     "amount": 184.56,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-19",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 99.53,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-20",
+     "description": "GREEN LANE NURSERY",
+     "amount": 126.39,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-20",
+     "description": "OAK STREET BOOKS",
+     "amount": 184.93,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-20",
+     "description": "CORNER GROCER",
+     "amount": 201.92,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-21",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 79.15,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-21",
+     "description": "LAKESIDE GARAGE",
+     "amount": 86.73,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-21",
+     "description": "HILL CAFE",
+     "amount": 75.42,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-22",
+     "description": "CORNER GROCER",
+     "amount": 101.18,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-22",
+     "description": "HILL CAFE",
+     "amount": 228.48,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-22",
+     "description": "HILL CAFE",
+     "amount": 148.9,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-22",
+     "description": "RIVER POWER CO",
+     "amount": 116.66,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-23",
+     "description": "GREEN LANE NURSERY",
+     "amount": 140.47,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-23",
+     "description": "MARKET HALL BAKERY",
+     "amount": 39.17,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-23",
+     "description": "RIVER POWER CO",
+     "amount": 39.58,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-24",
+     "description": "NORTH PHARMACY",
+     "amount": 38,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-24",
+     "description": "TRANSFER FROM SAVINGS 7781",
+     "amount": -150,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-01-24",
+     "description": "RIVER POWER CO",
+     "amount": 98.35,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-25",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 66.24,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-25",
+     "description": "GREEN LANE NURSERY",
+     "amount": 11.51,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-25",
+     "description": "GREEN LANE NURSERY",
+     "amount": 180.63,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-26",
+     "description": "MARKET HALL BAKERY",
+     "amount": 44.58,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-26",
+     "description": "RIVER POWER CO",
+     "amount": 169.62,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-26",
+     "description": "OAK STREET BOOKS",
+     "amount": 140.42,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-27",
+     "description": "LAKESIDE GARAGE",
+     "amount": 220.46,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-27",
+     "description": "LAKESIDE GARAGE",
+     "amount": 177.61,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-27",
+     "description": "RIVER POWER CO",
+     "amount": 21.86,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-28",
+     "description": "LAKESIDE GARAGE",
+     "amount": 110.67,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-28",
+     "description": "GREEN LANE NURSERY",
+     "amount": 157.33,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-28",
+     "description": "NORTH PHARMACY",
+     "amount": 202.94,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-01",
+     "description": "CORNER GROCER",
+     "amount": 223.3,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-01",
+     "description": "GREEN LANE NURSERY",
+     "amount": 200.75,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-01",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 15.51,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-01",
+     "description": "RIVER POWER CO",
+     "amount": 148.22,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-02",
+     "description": "NORTH PHARMACY",
+     "amount": 232.44,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-02",
+     "description": "GREEN LANE NURSERY",
+     "amount": 150.6,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-02",
+     "description": "OAK STREET BOOKS",
+     "amount": 151.53,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-03",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 8.28,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-03",
+     "description": "NORTH PHARMACY",
+     "amount": 221.7,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-03",
+     "description": "OAK STREET BOOKS",
+     "amount": 176.72,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-04",
+     "description": "TRANSFER TO SAVINGS 7781",
+     "amount": 400,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-02-04",
+     "description": "NORTH PHARMACY",
+     "amount": 36.3,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-04",
+     "description": "CORNER GROCER",
+     "amount": 115.88,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-05",
+     "description": "MARKET HALL BAKERY",
+     "amount": 222.45,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-05",
+     "description": "HILL CAFE",
+     "amount": 106.09,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-05",
+     "description": "HILL CAFE",
+     "amount": 14.57,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-06",
+     "description": "HILL CAFE",
+     "amount": 105.26,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-06",
+     "description": "GREEN LANE NURSERY",
+     "amount": 114.35,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-06",
+     "description": "LAKESIDE GARAGE",
+     "amount": 183.93,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-07",
+     "description": "MARKET HALL BAKERY",
+     "amount": 116.67,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-07",
+     "description": "NORTH PHARMACY",
+     "amount": 23.6,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-07",
+     "description": "CORNER GROCER",
+     "amount": 222.04,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-08",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 237.27,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-08",
+     "description": "MARKET HALL BAKERY",
+     "amount": 188.64,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-08",
+     "description": "LAKESIDE GARAGE",
+     "amount": 35.2,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-08",
+     "description": "HILL CAFE",
+     "amount": 149.1,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-09",
+     "description": "LAKESIDE GARAGE",
+     "amount": 38.28,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-09",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 155.52,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-09",
+     "description": "TOWN WATER BOARD",
+     "amount": 140.51,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-10",
+     "description": "GREEN LANE NURSERY",
+     "amount": 115.35,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-10",
+     "description": "TRANSFER FROM SAVINGS 7781",
+     "amount": -150,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-02-10",
+     "description": "OAK STREET BOOKS",
+     "amount": 156.48,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-11",
+     "description": "OAK STREET BOOKS",
+     "amount": 181.15,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-11",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 146.96,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-11",
+     "description": "MARKET HALL BAKERY",
+     "amount": 57.45,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-12",
+     "description": "GREEN LANE NURSERY",
+     "amount": 218.74,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-12",
+     "description": "RIVER POWER CO",
+     "amount": 13.09,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-12",
+     "description": "HILL CAFE",
+     "amount": 128.63,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-13",
+     "description": "LAKESIDE GARAGE",
+     "amount": 47.81,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-13",
+     "description": "MARKET HALL BAKERY",
+     "amount": 28.06,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-13",
+     "description": "HILL CAFE",
+     "amount": 120.01,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-14",
+     "description": "MARKET HALL BAKERY",
+     "amount": 189.7,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-14",
+     "description": "OAK STREET BOOKS",
+     "amount": 135.85,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-14",
+     "description": "LAKESIDE GARAGE",
+     "amount": 223.2,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-15",
+     "description": "CORNER GROCER",
+     "amount": 118.28,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-15",
+     "description": "HILL CAFE",
+     "amount": 5.73,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-15",
+     "description": "LAKESIDE GARAGE",
+     "amount": 85.49,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-15",
+     "description": "OAK STREET BOOKS",
+     "amount": 109.14,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-16",
+     "description": "MARKET HALL BAKERY",
+     "amount": 175.94,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-16",
+     "description": "CORNER GROCER",
+     "amount": 38.75,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-16",
+     "description": "GREEN LANE NURSERY",
+     "amount": 194.03,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-17",
+     "description": "NORTH PHARMACY",
+     "amount": 5.26,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-17",
+     "description": "LAKESIDE GARAGE",
+     "amount": 179.95,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-17",
+     "description": "NORTH PHARMACY",
+     "amount": 160.14,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-18",
+     "description": "TRANSFER TO SAVINGS 7781",
+     "amount": 400,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-02-18",
+     "description": "NORTH PHARMACY",
+     "amount": 111.34,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-18",
+     "description": "OAK STREET BOOKS",
+     "amount": 53.47,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-19",
+     "description": "OAK STREET BOOKS",
+     "amount": 221.79,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-19",
+     "description": "RIVER POWER CO",
+     "amount": 184.36,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-19",
+     "description": "MARKET HALL BAKERY",
+     "amount": 162.3,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-20",
+     "description": "HILL CAFE",
+     "amount": 226.04,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-20",
+     "description": "CORNER GROCER",
+     "amount": 31.28,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-20",
+     "description": "TOWN WATER BOARD",
+     "amount": 180.5,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-21",
+     "description": "TOWN WATER BOARD",
+     "amount": 195.6,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-21",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 111.27,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-21",
+     "description": "CORNER GROCER",
+     "amount": 202.85,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-22",
+     "description": "RIVER POWER CO",
+     "amount": 87.56,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-22",
+     "description": "NORTH PHARMACY",
+     "amount": 224.86,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-22",
+     "description": "HILL CAFE",
+     "amount": 136.01,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-22",
+     "description": "HILL CAFE",
+     "amount": 237.02,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-23",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 55.66,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-23",
+     "description": "RIVER POWER CO",
+     "amount": 18.04,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-23",
+     "description": "LAKESIDE GARAGE",
+     "amount": 195.97,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-24",
+     "description": "CORNER GROCER",
+     "amount": 33.19,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-24",
+     "description": "TRANSFER FROM SAVINGS 7781",
+     "amount": -150,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-02-24",
+     "description": "MARKET HALL BAKERY",
+     "amount": 90.96,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-25",
+     "description": "TOWN WATER BOARD",
+     "amount": 5.14,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-25",
+     "description": "LAKESIDE GARAGE",
+     "amount": 196.8,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-25",
+     "description": "RIVER POWER CO",
+     "amount": 93.84,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-26",
+     "description": "NORTH PHARMACY",
+     "amount": 189.44,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-26",
+     "description": "OAK STREET BOOKS",
+     "amount": 186.28,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-26",
+     "description": "TOWN WATER BOARD",
+     "amount": 136.07,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-27",
+     "description": "HILL CAFE",
+     "amount": 202.92,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-27",
+     "description": "HILL CAFE",
+     "amount": 11.53,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-27",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 121.05,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-28",
+     "description": "OAK STREET BOOKS",
+     "amount": 199.99,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-28",
+     "description": "MARKET HALL BAKERY",
+     "amount": 133.63,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-02-28",
+     "description": "MARKET HALL BAKERY",
+     "amount": 230.45,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-01",
+     "description": "HILL CAFE",
+     "amount": 236.14,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-01",
+     "description": "HILL CAFE",
+     "amount": 163.95,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-01",
+     "description": "NORTH PHARMACY",
+     "amount": 15.52,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-01",
+     "description": "GREEN LANE NURSERY",
+     "amount": 103.47,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-02",
+     "description": "TOWN WATER BOARD",
+     "amount": 185.37,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-02",
+     "description": "RIVER POWER CO",
+     "amount": 229.94,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-02",
+     "description": "HILL CAFE",
+     "amount": 123.83,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-03",
+     "description": "OAK STREET BOOKS",
+     "amount": 34.9,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-03",
+     "description": "CORNER GROCER",
+     "amount": 186.93,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-03",
+     "description": "OAK STREET BOOKS",
+     "amount": 219.67,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-04",
+     "description": "TRANSFER TO SAVINGS 7781",
+     "amount": 400,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-03-04",
+     "description": "NORTH PHARMACY",
+     "amount": 91.21,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-04",
+     "description": "MARKET HALL BAKERY",
+     "amount": 124.97,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-05",
+     "description": "HILL CAFE",
+     "amount": 124.01,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-05",
+     "description": "HILL CAFE",
+     "amount": 204.61,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-05",
+     "description": "GREEN LANE NURSERY",
+     "amount": 148.72,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-06",
+     "description": "MARKET HALL BAKERY",
+     "amount": 155.44,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-06",
+     "description": "NORTH PHARMACY",
+     "amount": 200.73,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-06",
+     "description": "RIVER POWER CO",
+     "amount": 202.78,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-07",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 130.16,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-07",
+     "description": "OAK STREET BOOKS",
+     "amount": 64.08,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-07",
+     "description": "HILL CAFE",
+     "amount": 72.34,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-08",
+     "description": "RIVER POWER CO",
+     "amount": 127.36,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-08",
+     "description": "CORNER GROCER",
+     "amount": 31.73,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-08",
+     "description": "GREEN LANE NURSERY",
+     "amount": 196.93,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-08",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 4.78,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-09",
+     "description": "HILL CAFE",
+     "amount": 224.15,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-09",
+     "description": "HILL CAFE",
+     "amount": 230.9,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-09",
+     "description": "OAK STREET BOOKS",
+     "amount": 153.44,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-10",
+     "description": "GREEN LANE NURSERY",
+     "amount": 34.51,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-10",
+     "description": "TRANSFER FROM SAVINGS 7781",
+     "amount": -150,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-03-10",
+     "description": "CORNER GROCER",
+     "amount": 101.77,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-11",
+     "description": "HILL CAFE",
+     "amount": 179.77,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-11",
+     "description": "GREEN LANE NURSERY",
+     "amount": 16.29,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-11",
+     "description": "CORNER GROCER",
+     "amount": 209.71,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-12",
+     "description": "LAKESIDE GARAGE",
+     "amount": 146.77,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-12",
+     "description": "GREEN LANE NURSERY",
+     "amount": 75.56,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-12",
+     "description": "LAKESIDE GARAGE",
+     "amount": 174.17,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-13",
+     "description": "CORNER GROCER",
+     "amount": 16.73,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-13",
+     "description": "LAKESIDE GARAGE",
+     "amount": 109.45,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-13",
+     "description": "HILL CAFE",
+     "amount": 57.55,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-14",
+     "description": "OAK STREET BOOKS",
+     "amount": 211.28,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-14",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 72.9,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-14",
+     "description": "NORTH PHARMACY",
+     "amount": 74.56,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-15",
+     "description": "MARKET HALL BAKERY",
+     "amount": 11.24,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-15",
+     "description": "MARKET HALL BAKERY",
+     "amount": 181.65,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-15",
+     "description": "HILL CAFE",
+     "amount": 160.62,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-15",
+     "description": "TOWN WATER BOARD",
+     "amount": 24.82,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-16",
+     "description": "CORNER GROCER",
+     "amount": 216.87,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-16",
+     "description": "LAKESIDE GARAGE",
+     "amount": 239.34,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-16",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 238.79,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-17",
+     "description": "MARKET HALL BAKERY",
+     "amount": 130.19,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-17",
+     "description": "MARKET HALL BAKERY",
+     "amount": 235.26,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-17",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 46.34,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-18",
+     "description": "TRANSFER TO SAVINGS 7781",
+     "amount": 400,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-03-18",
+     "description": "LAKESIDE GARAGE",
+     "amount": 165.51,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-18",
+     "description": "TOWN WATER BOARD",
+     "amount": 104,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-19",
+     "description": "GREEN LANE NURSERY",
+     "amount": 59.93,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-19",
+     "description": "RIVER POWER CO",
+     "amount": 91.39,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-19",
+     "description": "CORNER GROCER",
+     "amount": 28.17,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-20",
+     "description": "TOWN WATER BOARD",
+     "amount": 232.89,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-20",
+     "description": "NORTH PHARMACY",
+     "amount": 217.54,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-20",
+     "description": "CORNER GROCER",
+     "amount": 179.57,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-21",
+     "description": "NORTH PHARMACY",
+     "amount": 132.76,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-21",
+     "description": "LAKESIDE GARAGE",
+     "amount": 51.54,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-21",
+     "description": "CORNER GROCER",
+     "amount": 105.67,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-22",
+     "description": "TOWN WATER BOARD",
+     "amount": 69.65,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-22",
+     "description": "TOWN WATER BOARD",
+     "amount": 178.53,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-22",
+     "description": "CORNER GROCER",
+     "amount": 113.26,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-22",
+     "description": "NORTH PHARMACY",
+     "amount": 18.86,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-23",
+     "description": "GREEN LANE NURSERY",
+     "amount": 126.38,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-23",
+     "description": "RIVER POWER CO",
+     "amount": 225.03,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-23",
+     "description": "LAKESIDE GARAGE",
+     "amount": 220.3,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-24",
+     "description": "CORNER GROCER",
+     "amount": 227.05,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-24",
+     "description": "TRANSFER FROM SAVINGS 7781",
+     "amount": -150,
+     "kind": "transfer"
+    },
+    {
+     "date": "2026-03-24",
+     "description": "HILL CAFE",
+     "amount": 91.43,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-25",
+     "description": "RIVER POWER CO",
+     "amount": 133.33,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-25",
+     "description": "LAKESIDE GARAGE",
+     "amount": 39.09,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-25",
+     "description": "NORTH PHARMACY",
+     "amount": 187.21,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-26",
+     "description": "CORNER GROCER",
+     "amount": 239.32,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-26",
+     "description": "GREEN LANE NURSERY",
+     "amount": 88.66,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-26",
+     "description": "TOWN WATER BOARD",
+     "amount": 204.19,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-27",
+     "description": "OAK STREET BOOKS",
+     "amount": 21.4,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-27",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 177.98,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-27",
+     "description": "LAKESIDE GARAGE",
+     "amount": 71.32,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-28",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 119.15,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-28",
+     "description": "LAKESIDE GARAGE",
+     "amount": 232.06,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-03-28",
+     "description": "HILL CAFE",
+     "amount": 34.27,
+     "kind": "purchase"
+    }
+   ]
+  },
+  {
+   "file": "card-new-year.pdf",
+   "pages": 1,
+   "lastFour": "5150",
+   "printedPurchases": null,
+   "printedPayments": null,
+   "rows": [
+    {
+     "date": "2025-12-18",
+     "description": "OAK STREET BOOKS",
+     "amount": 65.59,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-19",
+     "description": "NORTH PHARMACY",
+     "amount": 17.58,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-20",
+     "description": "HILL CAFE",
+     "amount": 50.08,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-21",
+     "description": "NORTH PHARMACY",
+     "amount": 87.22,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-22",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 36.89,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-23",
+     "description": "HILL CAFE",
+     "amount": 32.99,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-24",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 68.38,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-25",
+     "description": "LAKESIDE GARAGE",
+     "amount": 40.24,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-26",
+     "description": "MARKET HALL BAKERY",
+     "amount": 75.44,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-27",
+     "description": "OAK STREET BOOKS",
+     "amount": 80.13,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-28",
+     "description": "TOWN WATER BOARD",
+     "amount": 87.08,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-29",
+     "description": "OAK STREET BOOKS",
+     "amount": 23.21,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-30",
+     "description": "NORTH PHARMACY",
+     "amount": 43.87,
+     "kind": "purchase"
+    },
+    {
+     "date": "2025-12-31",
+     "description": "OAK STREET BOOKS",
+     "amount": 87.85,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-01",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 87.36,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-02",
+     "description": "OAK STREET BOOKS",
+     "amount": 83.99,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-03",
+     "description": "RIVER POWER CO",
+     "amount": 9.73,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-04",
+     "description": "RIVER POWER CO",
+     "amount": 14.5,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-05",
+     "description": "HILL CAFE",
+     "amount": 53.49,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-06",
+     "description": "GREEN LANE NURSERY",
+     "amount": 27.03,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-07",
+     "description": "MARKET HALL BAKERY",
+     "amount": 87.59,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-08",
+     "description": "RIVER POWER CO",
+     "amount": 26.03,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-09",
+     "description": "CORNER GROCER",
+     "amount": 72.66,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-10",
+     "description": "HARBOUR FISH SHOP",
+     "amount": 40.48,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-11",
+     "description": "RIVER POWER CO",
+     "amount": 73.99,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-12",
+     "description": "LAKESIDE GARAGE",
+     "amount": 84.45,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-13",
+     "description": "RIVER POWER CO",
+     "amount": 57.53,
+     "kind": "purchase"
+    },
+    {
+     "date": "2026-01-14",
+     "description": "TOWN WATER BOARD",
+     "amount": 53.5,
+     "kind": "purchase"
+    }
+   ]
+  }
+ ]
+}

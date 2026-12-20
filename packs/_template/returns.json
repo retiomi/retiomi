@@ -1,0 +1,25 @@
+{
+  "validUntil": "2027-01-01",
+  "rows": [
+    {
+      "assetClass": "us-equity",
+      "nominalMeanPct": 10,
+      "realMeanPct": 7,
+      "deviationPct": 18,
+      "periodFrom": 1926,
+      "periodTo": 2025,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0"
+    }
+  ],
+  "presets": [
+    {
+      "id": "equity-80",
+      "label": "Eighty percent equity",
+      "equitySharePct": 80,
+      "nominalMeanPct": 7.5,
+      "deviationPct": 12
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "declaration": false,
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"],
+    "resolveJsonModule": true,
+    "allowJs": true
+  },
+  "files": ["evals/advice/advice.eval.ts", "evals/cards/cards.eval.ts", "evals/cards/score.ts", "evals/statements/statements.eval.ts", "evals/statements/score.ts", "evals/replay/replay.eval.ts", "evals/replay/checks.ts"]
+}

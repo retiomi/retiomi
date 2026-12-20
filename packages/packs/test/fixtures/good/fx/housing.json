@@ -1,0 +1,65 @@
+{
+  "validUntil": "2028-12-31",
+  "medianPurchasePrice": {
+    "value": 400000,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  },
+  "medianRentByBedrooms": {
+    "1": {
+      "value": 1400,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "2": {
+      "value": 1700,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "3": {
+      "value": 2100,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    }
+  },
+  "propertyTax": {
+    "rate": {
+      "value": 1.1,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "assessment": "market-value",
+    "reassessOnSale": true
+  },
+  "insuranceAnnual": {
+    "value": 1800,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  },
+  "maintenancePctOfValue": {
+    "value": 1,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  },
+  "appreciationAnnualPct": {
+    "value": 4,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  }
+}

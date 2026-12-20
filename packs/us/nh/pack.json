@@ -1,0 +1,14 @@
+{
+  "id": "us/nh",
+  "name": "New Hampshire",
+  "country": "us",
+  "region": "nh",
+  "parentId": "us",
+  "currency": "USD",
+  "asOf": "2026-11-06",
+  "maintainers": [
+    "maintainer"
+  ],
+  "licence": "project-authored-CC-BY-4.0",
+  "taxJurisdiction": "us-nh"
+}

@@ -1,0 +1,48 @@
+{
+  "validUntil": "2027-01-01",
+  "fullRetirementAge": [
+    {
+      "birthYearFrom": 1960,
+      "birthYearTo": null,
+      "fraYears": 67,
+      "fraMonths": 0
+    }
+  ],
+  "earlyReductionPctPerMonthFirst36": 0.5556,
+  "earlyReductionPctPerMonthBeyond36": 0.4167,
+  "delayedCreditPctPerMonth": 0.6667,
+  "earliestClaimAge": 62,
+  "latestCreditAge": 70,
+  "spousalMaxPctOfPrimary": 50,
+  "survivorPctOfPrimary": 100,
+  "taxation": {
+    "base1": {
+      "single": 25000,
+      "marriedJoint": 32000
+    },
+    "base2": {
+      "single": 34000,
+      "marriedJoint": 44000
+    },
+    "pct1": 50,
+    "pct2": 85
+  },
+  "rmdStartAge": [
+    {
+      "birthYearFrom": 1960,
+      "birthYearTo": null,
+      "age": 75
+    }
+  ],
+  "rmdDivisor": [
+    {
+      "age": 75,
+      "divisor": 24.6
+    }
+  ],
+  "earlyWithdrawalAge": 59.5,
+  "earlyWithdrawalPenaltyPct": 10,
+  "source": "PLACEHOLDER: publisher and title",
+  "sourceUrl": "https://example.com/replace-me",
+  "licence": "CC-BY-4.0"
+}

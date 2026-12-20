@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/engine" },
+    { "path": "packages/packs" },
+    { "path": "packages/tax" },
+    { "path": "packages/estimators" },
+    { "path": "packages/storage" },
+    { "path": "packages/advice" },
+    { "path": "apps/web" },
+    { "path": "apps/proxy" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "hash": "f4834fa76bccf28c",
+  "at": "2026-11-26T22:14:36.658Z",
+  "url": "https://plan.captomi.com",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "passed": true,
+  "cases": [
+    {
+      "file": "card-march.pdf",
+      "pass": true,
+      "rows": 32,
+      "ranges": 1,
+      "seconds": 8,
+      "failures": []
+    },
+    {
+      "file": "checking-quarter.pdf",
+      "pass": true,
+      "rows": 264,
+      "ranges": 2,
+      "seconds": 55,
+      "failures": []
+    },
+    {
+      "file": "card-new-year.pdf",
+      "pass": true,
+      "rows": 28,
+      "ranges": 1,
+      "seconds": 7,
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "validUntil": "2027-03-31",
+  "medianPurchasePrice": {
+    "value": 1233200,
+    "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25077 Median Value (Dollars) of owner-occupied housing units, San Jose city, California",
+    "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat",
+    "asOf": "2026-01-29",
+    "licence": "public-domain-us-gov",
+    "note": "Median value of owner-occupied housing units (owner-estimated), used as the purchase-price proxy."
+  },
+  "medianRentByBedrooms": {
+    "0": {
+      "value": 2085,
+      "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25031 Median Gross Rent by Bedrooms, no bedroom, San Jose city, California",
+      "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+      "asOf": "2026-01-29",
+      "licence": "public-domain-us-gov",
+      "note": "Monthly gross rent. Bedroom counts whose estimate is top-coded ($3,500 or more) are omitted."
+    },
+    "1": {
+      "value": 2297,
+      "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25031 Median Gross Rent by Bedrooms, 1 bedroom, San Jose city, California",
+      "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+      "asOf": "2026-01-29",
+      "licence": "public-domain-us-gov",
+      "note": "Monthly gross rent. Bedroom counts whose estimate is top-coded ($3,500 or more) are omitted."
+    },
+    "2": {
+      "value": 2732,
+      "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25031 Median Gross Rent by Bedrooms, 2 bedrooms, San Jose city, California",
+      "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+      "asOf": "2026-01-29",
+      "licence": "public-domain-us-gov",
+      "note": "Monthly gross rent. Bedroom counts whose estimate is top-coded ($3,500 or more) are omitted."
+    },
+    "3": {
+      "value": 3479,
+      "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25031 Median Gross Rent by Bedrooms, 3 bedrooms, San Jose city, California",
+      "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+      "asOf": "2026-01-29",
+      "licence": "public-domain-us-gov",
+      "note": "Monthly gross rent. Bedroom counts whose estimate is top-coded ($3,500 or more) are omitted."
+    }
+  },
+  "propertyTax": {
+    "rate": {
+      "value": 1.193,
+      "source": "California State Board of Equalization, 2024-25 Annual Report (Publication 306), 2024-25 Average Property Tax Rate by county, Santa Clara County",
+      "sourceUrl": "https://boe.ca.gov/legdiv/2024-2025/pub306.pdf",
+      "asOf": "2026-04-01",
+      "licence": "gov-open-data",
+      "note": "County average total rate (Proposition 13 one percent plus voter-approved debt rates), excluding parcel taxes and special assessments."
+    },
+    "assessment": "purchase-price-capped",
+    "annualAssessmentCapPct": {
+      "value": 2,
+      "source": "California State Board of Equalization, 2024-25 Annual Report: Proposition 13 limits annual increases in the base year value to a maximum of two percent",
+      "sourceUrl": "https://boe.ca.gov/legdiv/2024-2025/pub306.pdf",
+      "asOf": "2026-04-01",
+      "licence": "gov-open-data"
+    },
+    "reassessOnSale": true
+  }
+}

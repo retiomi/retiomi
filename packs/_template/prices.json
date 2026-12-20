@@ -1,0 +1,83 @@
+{
+  "validUntil": "2027-01-01",
+  "housingRent1br": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "housingRent2br": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "housingRent3br": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "groceries": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "dining": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "localTransport": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "utilities": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "leisure": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "healthcareOop": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "overall": {
+    "value": 1,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  }
+}

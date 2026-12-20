@@ -1,0 +1,40 @@
+{
+  "provider": "anthropic",
+  "transcript": "card-proposal-followup",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "id": "msg_01Followup",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+      {
+        "type": "text",
+        "text": "The lookup says groceries in San Jose price at 1.06 of the national average, so I have drafted a scenario card you can accept or change."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01Propose",
+        "name": "plan.propose",
+        "input": {
+          "cards": [
+            {
+              "field": "scenario.move.locationId",
+              "value": "us/ca/san-jose",
+              "basis": "groceries index 1.06 from the San Jose pack"
+            }
+          ]
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 540,
+      "output_tokens": 130,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  }
+}

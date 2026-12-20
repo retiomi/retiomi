@@ -1,0 +1,81 @@
+{
+  "validUntil": "2028-12-31",
+  "jurisdiction": "fx-r1",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": true,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": 5000,
+            "rate": 10
+          },
+          {
+            "upTo": 25000,
+            "rate": 20
+          },
+          {
+            "upTo": null,
+            "rate": 30
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 10000,
+            "rate": 10
+          },
+          {
+            "upTo": 50000,
+            "rate": 20
+          },
+          {
+            "upTo": null,
+            "rate": 30
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 5000,
+            "rate": 10
+          },
+          {
+            "upTo": 25000,
+            "rate": 20
+          },
+          {
+            "upTo": null,
+            "rate": 30
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 7500,
+            "rate": 10
+          },
+          {
+            "upTo": 37500,
+            "rate": 20
+          },
+          {
+            "upTo": null,
+            "rate": 30
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 5000,
+        "marriedJoint": 10000,
+        "marriedSeparate": 5000,
+        "headOfHousehold": 7500
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "ordinary",
+      "earlyWithdrawalPenaltyPct": 2.5,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/social-insurance.schema.json",
+  "title": "social-insurance.json (SocialInsuranceRules)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "fullRetirementAge": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "birthYearFrom": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "birthYearTo": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "fraYears": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 80
+          },
+          "fraMonths": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "required": [
+          "birthYearFrom",
+          "birthYearTo",
+          "fraYears",
+          "fraMonths"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "earlyReductionPctPerMonthFirst36": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "earlyReductionPctPerMonthBeyond36": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "delayedCreditPctPerMonth": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "earliestClaimAge": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+    },
+    "latestCreditAge": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+    },
+    "spousalMaxPctOfPrimary": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "survivorPctOfPrimary": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "taxation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base1": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "single": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "marriedJoint": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "single",
+            "marriedJoint"
+          ]
+        },
+        "base2": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "single": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "marriedJoint": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "single",
+            "marriedJoint"
+          ]
+        },
+        "pct1": {
+          "$ref": "common.schema.json#/$defs/percent"
+        },
+        "pct2": {
+          "$ref": "common.schema.json#/$defs/percent"
+        }
+      },
+      "required": [
+        "base1",
+        "base2",
+        "pct1",
+        "pct2"
+      ]
+    },
+    "rmdStartAge": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "birthYearFrom": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "birthYearTo": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "age": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "birthYearFrom",
+          "birthYearTo",
+          "age"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "rmdDivisor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120
+          },
+          "divisor": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "age",
+          "divisor"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "earlyWithdrawalAge": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 120
+    },
+    "earlyWithdrawalPenaltyPct": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/sourceText"
+    },
+    "sourceUrl": {
+      "$ref": "common.schema.json#/$defs/httpsUrl"
+    },
+    "licence": {
+      "$ref": "common.schema.json#/$defs/licence"
+    },
+    "validUntil": {
+      "$ref": "common.schema.json#/$defs/isoDate",
+      "description": "The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."
+    },
+    "sectionsValidUntil": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).",
+      "properties": {
+        "fullRetirementAge": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "earlyReductionPctPerMonthFirst36": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "earlyReductionPctPerMonthBeyond36": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "delayedCreditPctPerMonth": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "earliestClaimAge": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "latestCreditAge": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "spousalMaxPctOfPrimary": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "survivorPctOfPrimary": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "taxation": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "rmdStartAge": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "rmdDivisor": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "earlyWithdrawalAge": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "earlyWithdrawalPenaltyPct": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        }
+      }
+    }
+  },
+  "required": [
+    "fullRetirementAge",
+    "earlyReductionPctPerMonthFirst36",
+    "earlyReductionPctPerMonthBeyond36",
+    "delayedCreditPctPerMonth",
+    "earliestClaimAge",
+    "latestCreditAge",
+    "spousalMaxPctOfPrimary",
+    "survivorPctOfPrimary",
+    "taxation",
+    "rmdStartAge",
+    "rmdDivisor",
+    "earlyWithdrawalAge",
+    "earlyWithdrawalPenaltyPct",
+    "source",
+    "sourceUrl",
+    "licence",
+    "validUntil"
+  ]
+}

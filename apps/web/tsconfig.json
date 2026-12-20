@@ -1,0 +1,38 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "jsx": "react-jsx",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "vite/client"
+    ],
+    "resolveJsonModule": true
+  },
+  "include": [
+    "src",
+    "src/**/*.json"
+  ],
+  "references": [
+    {
+      "path": "../../packages/packs"
+    },
+    {
+      "path": "../../packages/engine"
+    },
+    {
+      "path": "../../packages/estimators"
+    },
+    {
+      "path": "../../packages/advice"
+    },
+    {
+      "path": "../../packages/storage"
+    }
+  ]
+}

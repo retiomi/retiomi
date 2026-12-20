@@ -1,0 +1,70 @@
+{
+  "provider": "anthropic",
+  "transcript": "fact-extraction",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "id": "msg_01FactExtraction",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-haiku-5-5",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Extract",
+        "name": "plan.propose",
+        "input": {
+          "cards": [
+            {
+              "field": "people.person-1.birth",
+              "value": {
+                "year": 1970,
+                "month": 6
+              },
+              "basis": "age 56 stated"
+            },
+            {
+              "field": "people.person-2.birth",
+              "value": {
+                "year": 1972,
+                "month": 6
+              },
+              "basis": "age 54 stated"
+            },
+            {
+              "field": "household.retirement",
+              "value": {
+                "year": 2029,
+                "month": 6
+              },
+              "basis": "stated"
+            },
+            {
+              "field": "home.locationId",
+              "value": "us/ca/fremont",
+              "basis": "stated"
+            },
+            {
+              "field": "home.mortgage.balance",
+              "value": 400000,
+              "basis": "stated"
+            },
+            {
+              "field": "home.mortgage.ratePercent",
+              "value": 3,
+              "basis": "stated"
+            }
+          ]
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 412,
+      "output_tokens": 188,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  }
+}

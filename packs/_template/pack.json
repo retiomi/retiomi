@@ -1,0 +1,14 @@
+{
+  "id": "xx/yy/zz",
+  "name": "Replace with the place name",
+  "country": "xx",
+  "region": "yy",
+  "parentId": "xx/yy",
+  "currency": "USD",
+  "asOf": "2026-01-01",
+  "maintainers": [
+    "your-handle"
+  ],
+  "licence": "CC-BY-4.0",
+  "taxJurisdiction": "xx-yy"
+}

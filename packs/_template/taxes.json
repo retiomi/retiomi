@@ -1,0 +1,133 @@
+{
+  "validUntil": "2027-01-01",
+  "jurisdiction": "xx-yy",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": true,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": 10000,
+            "rate": 1
+          },
+          {
+            "upTo": null,
+            "rate": 2
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 10000,
+            "rate": 1
+          },
+          {
+            "upTo": null,
+            "rate": 2
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 10000,
+            "rate": 1
+          },
+          {
+            "upTo": null,
+            "rate": 2
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 10000,
+            "rate": 1
+          },
+          {
+            "upTo": null,
+            "rate": 2
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 5000,
+        "marriedJoint": 10000,
+        "marriedSeparate": 5000,
+        "headOfHousehold": 7500
+      },
+      "additionalSeniorDeduction": {
+        "single": 1000,
+        "marriedJoint": 2000,
+        "marriedSeparate": 1000,
+        "headOfHousehold": 1500
+      },
+      "seniorBonusDeduction": {
+        "amount": 1000,
+        "phaseOutStart": {
+          "single": 75000,
+          "marriedJoint": 150000,
+          "marriedSeparate": 75000,
+          "headOfHousehold": 112500
+        },
+        "phaseOutRatePct": 6,
+        "appliesToYear": 2028
+      },
+      "capitalGainsBrackets": {
+        "single": [
+          {
+            "upTo": 10000,
+            "rate": 1
+          },
+          {
+            "upTo": null,
+            "rate": 2
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 10000,
+            "rate": 1
+          },
+          {
+            "upTo": null,
+            "rate": 2
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 10000,
+            "rate": 1
+          },
+          {
+            "upTo": null,
+            "rate": 2
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 10000,
+            "rate": 1
+          },
+          {
+            "upTo": null,
+            "rate": 2
+          }
+        ]
+      },
+      "netInvestmentIncomeTax": {
+        "rate": 3.8,
+        "threshold": {
+          "single": 200000,
+          "marriedJoint": 400000,
+          "marriedSeparate": 200000,
+          "headOfHousehold": 300000
+        }
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "ordinary",
+      "earlyWithdrawalPenaltyPct": 0,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0"
+    }
+  ]
+}

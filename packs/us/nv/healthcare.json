@@ -1,0 +1,69 @@
+{
+  "validUntil": "2027-03-31",
+  "system": "aca-marketplace",
+  "supplemental": {
+    "rates": [
+      {
+        "letter": "G",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "monthly": {
+          "value": 207.08,
+          "source": "Nevada Division of Insurance, Medicare Supplement Insurance Premium Comparison Guide 2026, pages 40 (Plan G) and 45 (Plan N), Las Vegas",
+          "sourceUrl": "https://di.nv.gov/nv/r/doi/insurance-rates/health-insurance-rates",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Median monthly premium across insurers offering the plan, Las Vegas (ZIP 89102), female non-smoker, ages 65 and 70 only; yearly rates divided by 12. The guide is titled 2026 but its footer cites a September 2024 survey, so the rates may be older than the title says. Derived by the project."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 70,
+        "ageTo": 74,
+        "monthly": {
+          "value": 222.42,
+          "source": "Nevada Division of Insurance, Medicare Supplement Insurance Premium Comparison Guide 2026, pages 40 (Plan G) and 45 (Plan N), Las Vegas",
+          "sourceUrl": "https://di.nv.gov/nv/r/doi/insurance-rates/health-insurance-rates",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Median monthly premium across insurers offering the plan, Las Vegas (ZIP 89102), female non-smoker, ages 65 and 70 only; yearly rates divided by 12. The guide is titled 2026 but its footer cites a September 2024 survey, so the rates may be older than the title says. Derived by the project."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "monthly": {
+          "value": 151.0,
+          "source": "Nevada Division of Insurance, Medicare Supplement Insurance Premium Comparison Guide 2026, pages 40 (Plan G) and 45 (Plan N), Las Vegas",
+          "sourceUrl": "https://di.nv.gov/nv/r/doi/insurance-rates/health-insurance-rates",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Median monthly premium across insurers offering the plan, Las Vegas (ZIP 89102), female non-smoker, ages 65 and 70 only; yearly rates divided by 12. The guide is titled 2026 but its footer cites a September 2024 survey, so the rates may be older than the title says. Derived by the project."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 70,
+        "ageTo": 74,
+        "monthly": {
+          "value": 166.92,
+          "source": "Nevada Division of Insurance, Medicare Supplement Insurance Premium Comparison Guide 2026, pages 40 (Plan G) and 45 (Plan N), Las Vegas",
+          "sourceUrl": "https://di.nv.gov/nv/r/doi/insurance-rates/health-insurance-rates",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Median monthly premium across insurers offering the plan, Las Vegas (ZIP 89102), female non-smoker, ages 65 and 70 only; yearly rates divided by 12. The guide is titled 2026 but its footer cites a September 2024 survey, so the rates may be older than the title says. Derived by the project."
+        }
+      }
+    ]
+  },
+  "medicaid": {
+    "expanded": true,
+    "adultLimitFplPct": 138,
+    "source": "Centers for Medicare & Medicaid Services, Medicaid, CHIP and BHP eligibility levels by state, expansion to adults column",
+    "sourceUrl": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+    "asOf": "2026-11-15",
+    "licence": "gov-open-data",
+    "note": "Nevada covers adults without children up to 133% of the poverty guideline; the income rule disregards a further 5 points, so the line used is 138%."
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "validUntil": "2028-12-31",
+  "livedPreset": {
+    "general": {
+      "value": 3,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "housing": {
+      "value": 4,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "healthcare": {
+      "value": 5,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "food": {
+      "value": 3.5,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "insurance": {
+      "value": 6,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "utilities": {
+      "value": 3.5,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "travel": {
+      "value": 3,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "education": {
+      "value": 4.5,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "leisure": {
+      "value": 2.5,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "transport": {
+      "value": 3,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    }
+  },
+  "official": {
+    "value": 3,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  },
+  "series": {
+    "general": {
+      "points": [
+        {
+          "year": 2024,
+          "pct": 3.1
+        },
+        {
+          "year": 2025,
+          "pct": 2.9
+        }
+      ],
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0"
+    }
+  }
+}

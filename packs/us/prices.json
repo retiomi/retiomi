@@ -1,0 +1,83 @@
+{
+  "validUntil": "2028-12-31",
+  "housingRent1br": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category housingRent1br is pinned to the BEA national all-items level of 100."
+  },
+  "housingRent2br": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category housingRent2br is pinned to the BEA national all-items level of 100."
+  },
+  "housingRent3br": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category housingRent3br is pinned to the BEA national all-items level of 100."
+  },
+  "groceries": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category groceries is pinned to the BEA national all-items level of 100."
+  },
+  "dining": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category dining is pinned to the BEA national all-items level of 100."
+  },
+  "localTransport": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category localTransport is pinned to the BEA national all-items level of 100."
+  },
+  "utilities": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category utilities is pinned to the BEA national all-items level of 100."
+  },
+  "leisure": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category leisure is pinned to the BEA national all-items level of 100."
+  },
+  "healthcareOop": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category healthcareOop is pinned to the BEA national all-items level of 100."
+  },
+  "overall": {
+    "value": 1,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by State and Metro Area (2024 statistics): the national price level is 100 by definition",
+    "sourceUrl": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+    "asOf": "2026-02-19",
+    "licence": "public-domain-us-gov",
+    "note": "US national average = 1.00 (Decision 17). Category overall is pinned to the BEA national all-items level of 100."
+  }
+}

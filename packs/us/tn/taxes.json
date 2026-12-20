@@ -1,0 +1,48 @@
+{
+  "validUntil": "2027-12-31",
+  "jurisdiction": "us-tn",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": false,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 0,
+        "marriedJoint": 0,
+        "marriedSeparate": 0,
+        "headOfHousehold": 0
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "exempt",
+      "source": "Tennessee Department of Revenue, Hall Income Tax: 'The Hall income tax is imposed only on individuals and other entities receiving interest from bonds and notes and dividends from stock... The Hall Income tax was repealed for tax periods that begin on January 1, 2021, or later.' Tennessee has never taxed wages, pensions, retirement distributions or capital gains.",
+      "sourceUrl": "https://www.tn.gov/revenue/taxes/hall-income-tax.html",
+      "licence": "gov-open-data"
+    }
+  ]
+}

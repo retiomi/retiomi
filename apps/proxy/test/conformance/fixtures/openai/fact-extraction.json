@@ -1,0 +1,44 @@
+{
+  "provider": "openai",
+  "transcript": "fact-extraction",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "id": "resp_fact",
+    "object": "response",
+    "created_at": 1762070400,
+    "status": "completed",
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "model": "gpt-6-luna",
+    "output": [
+      {
+        "id": "rs_fact",
+        "type": "reasoning",
+        "summary": [],
+        "encrypted_content": "gAAAAABencrypted-reasoning-blob"
+      },
+      {
+        "id": "fc_fact",
+        "type": "function_call",
+        "status": "completed",
+        "call_id": "call_fact_1",
+        "name": "plan.propose",
+        "arguments": "{\"cards\":[{\"field\":\"people.person-1.birth\",\"value\":{\"year\":1970,\"month\":6},\"basis\":\"age 56 stated\"},{\"field\":\"people.person-2.birth\",\"value\":{\"year\":1972,\"month\":6},\"basis\":\"age 54 stated\"},{\"field\":\"household.retirement\",\"value\":{\"year\":2029,\"month\":6},\"basis\":\"stated\"},{\"field\":\"home.locationId\",\"value\":\"us/ca/fremont\",\"basis\":\"stated\"},{\"field\":\"home.mortgage.balance\",\"value\":400000,\"basis\":\"stated\"},{\"field\":\"home.mortgage.ratePercent\",\"value\":3,\"basis\":\"stated\"}]}"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "store": false,
+    "usage": {
+      "input_tokens": 398,
+      "output_tokens": 201,
+      "total_tokens": 599,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+}

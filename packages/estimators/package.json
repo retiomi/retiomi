@@ -1,0 +1,17 @@
+{
+  "name": "@planner/estimators",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Interview schemas and rules over answers plus pack data.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@planner/packs": "workspace:*",
+    "@planner/engine": "workspace:*"
+  }
+}

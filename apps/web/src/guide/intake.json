@@ -1,0 +1,170 @@
+{
+  "schema": "intake-guide/1",
+  "id": "default",
+  "title": "Getting your plan started",
+  "steps": [
+    {
+      "id": "goals",
+      "title": "What you want retirement to be",
+      "goal": "What the plan is for: when you want to stop working, and what you want the years after to hold.",
+      "haveReady": [
+        "When you would like to stop working",
+        "What you want to do: travel, a move, family, giving, time for something",
+        "Which of these matter most if not everything fits"
+      ],
+      "facts": [
+        "household:goals",
+        "household:goal-backing"
+      ],
+      "ask": "Before the numbers: what do you want retirement to look like? When would you like to stop working, and what do you want to do with the time? For each thing you name, say what in the plan would carry it: a yearly budget, a trip, a one-time cost, a retirement date.",
+      "example": "I want to retire at 55 and travel around the world for the first few years, putting about $20,000 a year toward the travel, and we would like to help our kids buy a first home with about $50,000 each."
+    },
+    {
+      "id": "household",
+      "title": "Who is in the plan",
+      "goal": "The people the plan covers, when each was born and when each wants to stop working.",
+      "haveReady": [
+        "Birth month and year for each person",
+        "The year each person wants to stop working"
+      ],
+      "facts": [
+        "household:people",
+        "household:dates"
+      ],
+      "ask": "Who is in the plan? For each person, tell me the month and year they were born and when they want to stop working.",
+      "example": "Two of us. I was born in March 1969 and want to stop at 62; my partner was born in June 1971 and wants to stop at 60."
+    },
+    {
+      "id": "where",
+      "title": "Where you live, and where you plan to live",
+      "goal": "Where you live now, any move you are planning, and how you spend the year.",
+      "haveReady": [
+        "Your city and state",
+        "Any planned move and roughly when",
+        "Regular time away and big trips"
+      ],
+      "facts": [
+        "household:home",
+        "live-travel:moves",
+        "live-travel:year"
+      ],
+      "ask": "Where do you live now, and do you plan to move in retirement? If you spend part of the year somewhere else or travel a lot, tell me that too.",
+      "example": "We live in Fremont, California. We are thinking of moving to Nevada around 2032, and we spend about a month a year with family abroad."
+    },
+    {
+      "id": "accounts",
+      "title": "Savings and investments",
+      "goal": "Every account with its rough balance and tax type, and what you still put in each year.",
+      "haveReady": [
+        "Latest balances for 401(k), IRA, Roth, brokerage and cash accounts",
+        "What you contribute each year until you stop working",
+        "For a brokerage account, what you paid for the investments if you know it"
+      ],
+      "facts": [
+        "accounts:any",
+        "accounts:saving",
+        "accounts:basis"
+      ],
+      "ask": "What savings and investment accounts do you have, and roughly what is in each? Statements help: 401(k), IRA, Roth, brokerage and cash. Tell me what you still put in each year too.",
+      "example": "About 600k in my 401(k), 150k in an IRA, 200k in a brokerage account and 50k in savings. I put in 23k a year until I stop."
+    },
+    {
+      "id": "income",
+      "title": "Pay, benefits and other income",
+      "goal": "Pay until each person stops working, each person's retirement benefit estimate, and any pension, annuity or rent.",
+      "haveReady": [
+        "Pay before tax now, until each of you retires",
+        "Your benefit statement (ssa.gov, my Social Security) for each person",
+        "Any pension, annuity or rental income, with when it starts"
+      ],
+      "facts": [
+        "income:any",
+        "income:work",
+        "household:benefit",
+        "income:other"
+      ],
+      "ask": "What does each of you earn before tax now, until you retire?",
+      "example": "I earn 180k and my statement says about $3,100 a month at 67. I also have an annuity paying $300 a month from 59 and a half."
+    },
+    {
+      "id": "spending",
+      "title": "Regular spending",
+      "goal": "What you spend in a normal month, by broad category.",
+      "haveReady": [
+        "A recent bank or card statement, or a rough monthly figure for each category"
+      ],
+      "facts": [
+        "expenses:housing",
+        "expenses:utilities",
+        "expenses:groceries",
+        "expenses:transport",
+        "expenses:insurance"
+      ],
+      "ask": "What do you spend in a normal month on housing, utilities, groceries, transport and insurance? Rough figures are fine, or paste a statement and I will sort the lines.",
+      "example": "Groceries about 1,200 a month, utilities 400, two cars about 900 with gas, and home and car insurance about 300."
+    },
+    {
+      "id": "home",
+      "title": "Your home",
+      "goal": "Whether you own or rent, the home's value and mortgage, and its yearly costs.",
+      "haveReady": [
+        "An estimate of your home's value",
+        "Mortgage balance, rate and monthly payment",
+        "Property tax and home insurance for a year"
+      ],
+      "facts": [
+        "home:primary",
+        "home:mortgage",
+        "home:tax",
+        "home:insurance",
+        "home:maintenance"
+      ],
+      "ask": "Do you own your home or rent? If you own, roughly what is it worth, what is left on the mortgage, and what do property tax and insurance cost a year?",
+      "example": "We own a house worth about 1.4M with 300k left at 3 percent, 2,400 a month. Property tax is about 9k a year and insurance 2k."
+    },
+    {
+      "id": "debts",
+      "title": "Debts",
+      "goal": "Anything owed besides the mortgage, with what each costs and what you pay on it.",
+      "haveReady": [
+        "Balances on credit cards you carry from month to month",
+        "Car, student and other loan balances, rates and monthly payments"
+      ],
+      "facts": [
+        "debts:any"
+      ],
+      "ask": "Besides the mortgage, do you owe anything: a credit card balance you carry, a car loan, student loans or another loan? For each, roughly what is left, the rate and the monthly payment.",
+      "example": "About 8k on a Visa at 22 percent, paying 300 a month, and a car loan with 18k left at 5.9 percent, 450 a month."
+    },
+    {
+      "id": "healthcare",
+      "title": "Health coverage",
+      "goal": "How each person is covered every year, from now until the plan ends.",
+      "haveReady": [
+        "Your current coverage (employer, marketplace or Medicare)",
+        "What happens to it when you stop working"
+      ],
+      "facts": [
+        "healthcare:any",
+        "healthcare:coverage"
+      ],
+      "ask": "How is each of you covered for health care now, and what changes when you stop working, before Medicare at 65?",
+      "example": "We are on my employer plan until I stop. Between then and 65 we would buy a marketplace plan, then Medicare."
+    },
+    {
+      "id": "wishes",
+      "title": "Wishes and estate",
+      "goal": "Anything you want to leave, and how long-term care would be paid for.",
+      "haveReady": [
+        "Any amount you want to leave to family or charity",
+        "Long-term care insurance details, if you have it"
+      ],
+      "facts": [
+        "estate:legacy",
+        "estate:ltc"
+      ],
+      "ask": "Is there an amount you want to leave to family or charity? And do you have long-term care insurance, or would care come out of savings?",
+      "example": "We would like to leave about 500k to the kids, and we have no long-term care insurance."
+    }
+  ]
+}

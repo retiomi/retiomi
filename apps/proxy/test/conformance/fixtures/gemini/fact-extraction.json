@@ -1,0 +1,75 @@
+{
+  "provider": "gemini",
+  "transcript": "fact-extraction",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "plan.propose",
+                "args": {
+                  "cards": [
+                    {
+                      "field": "people.person-1.birth",
+                      "value": {
+                        "year": 1970,
+                        "month": 6
+                      },
+                      "basis": "age 56 stated"
+                    },
+                    {
+                      "field": "people.person-2.birth",
+                      "value": {
+                        "year": 1972,
+                        "month": 6
+                      },
+                      "basis": "age 54 stated"
+                    },
+                    {
+                      "field": "household.retirement",
+                      "value": {
+                        "year": 2029,
+                        "month": 6
+                      },
+                      "basis": "stated"
+                    },
+                    {
+                      "field": "home.locationId",
+                      "value": "us/ca/fremont",
+                      "basis": "stated"
+                    },
+                    {
+                      "field": "home.mortgage.balance",
+                      "value": 400000,
+                      "basis": "stated"
+                    },
+                    {
+                      "field": "home.mortgage.ratePercent",
+                      "value": 3,
+                      "basis": "stated"
+                    }
+                  ]
+                }
+              },
+              "thoughtSignature": "CgYIARABGAE="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 401,
+      "candidatesTokenCount": 190,
+      "totalTokenCount": 646,
+      "thoughtsTokenCount": 55
+    },
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "resp-gemini"
+  }
+}

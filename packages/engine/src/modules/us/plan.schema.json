@@ -1,0 +1,310 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/plan-us.schema.json",
+  "title": "Plan.modules.us: the plan fields the United States module owns (Decision 94)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "filingStatus",
+    "benefits",
+    "accountRules",
+    "coverage"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "filingStatus": {
+      "enum": [
+        "single",
+        "marriedJoint",
+        "marriedSeparate",
+        "headOfHousehold"
+      ]
+    },
+    "benefits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "personId",
+          "piaMonthly",
+          "claimAge"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "personId": {
+            "type": "string"
+          },
+          "piaMonthly": {
+            "type": "number"
+          },
+          "claimAge": {
+            "type": "number"
+          },
+          "colaCategory": {
+            "enum": [
+              "general",
+              "housing",
+              "healthcare",
+              "food",
+              "insurance",
+              "utilities",
+              "travel",
+              "education",
+              "leisure",
+              "transport"
+            ]
+          }
+        }
+      }
+    },
+    "accountRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accountId",
+          "penaltyExempt"
+        ],
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "penaltyExempt": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segments",
+        "assumeEnhancedCreditsExtended"
+      ],
+      "properties": {
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "personId",
+              "fromAge",
+              "toAge",
+              "coverage"
+            ],
+            "properties": {
+              "personId": {
+                "type": "string"
+              },
+              "fromAge": {
+                "type": "number"
+              },
+              "toAge": {
+                "type": "number"
+              },
+              "coverage": {
+                "enum": [
+                  "employer",
+                  "marketplace",
+                  "medicare",
+                  "medicare-advantage",
+                  "national-health",
+                  "private-intl",
+                  "none"
+                ]
+              },
+              "locationId": {
+                "type": "string"
+              },
+              "tier": {
+                "enum": [
+                  "bronze",
+                  "silver",
+                  "gold",
+                  "platinum",
+                  "catastrophic"
+                ]
+              },
+              "planId": {
+                "type": "string"
+              },
+              "medigapLetter": {
+                "enum": [
+                  "A",
+                  "B",
+                  "D",
+                  "G",
+                  "HDG",
+                  "K",
+                  "L",
+                  "M",
+                  "N"
+                ]
+              },
+              "healthBand": {
+                "enum": [
+                  "good",
+                  "managed",
+                  "complex"
+                ]
+              },
+              "premiumOverrideMonthly": {
+                "type": "number"
+              },
+              "medigapPremiumOverrideMonthly": {
+                "type": "number"
+              },
+              "oopOverrideAnnual": {
+                "type": "number"
+              },
+              "careLevel": {
+                "enum": [
+                  "usual",
+                  "at-cap"
+                ]
+              },
+              "capYears": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "employerOopMaxAnnual": {
+                "type": "number"
+              },
+              "employerPremiumMonthly": {
+                "type": "number"
+              },
+              "tobacco": {
+                "type": "boolean"
+              },
+              "basis": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "estimator",
+                  "answers",
+                  "rows",
+                  "confidence"
+                ],
+                "properties": {
+                  "estimator": {
+                    "type": "string"
+                  },
+                  "answers": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "packId",
+                        "path",
+                        "asOf"
+                      ],
+                      "properties": {
+                        "packId": {
+                          "type": "string"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "asOf": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "confidence": {
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  },
+                  "low": {
+                    "type": "number"
+                  },
+                  "expected": {
+                    "type": "number"
+                  },
+                  "high": {
+                    "type": "number"
+                  }
+                }
+              },
+              "decisionId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "assumeEnhancedCreditsExtended": {
+          "type": "boolean"
+        }
+      }
+    },
+    "soloPlans": {
+      "type": "array",
+      "description": "Solo 401(k) plans (Decision 99): each names a selfEmployment income and one tax-deferred or tax-free account of its owner; the module works out each year's amounts from that year's profit.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "incomeId",
+          "accountId",
+          "deferral",
+          "employer"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "incomeId": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "deferral": {
+            "anyOf": [
+              {
+                "const": "max"
+              },
+              {
+                "type": "number",
+                "minimum": 0
+              }
+            ]
+          },
+          "employer": {
+            "enum": [
+              "max",
+              "none"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

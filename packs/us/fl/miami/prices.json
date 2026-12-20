@@ -1,0 +1,83 @@
+{
+  "validUntil": "2027-03-31",
+  "overall": {
+    "value": 1.14,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: All Items for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "BEA all-items regional price parity divided by 100 (US = 1.00)."
+  },
+  "housingRent1br": {
+    "value": 1.56,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: Services: Housing for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPSERVERENT33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "Mapped from BEA Services: Housing (rents) onto 1-bedroom rent; BEA publishes no split by bedroom count. Index divided by 100."
+  },
+  "housingRent2br": {
+    "value": 1.56,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: Services: Housing for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPSERVERENT33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "Mapped from BEA Services: Housing (rents) onto 2-bedroom rent; BEA publishes no split by bedroom count. Index divided by 100."
+  },
+  "housingRent3br": {
+    "value": 1.56,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: Services: Housing for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPSERVERENT33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "Mapped from BEA Services: Housing (rents) onto 3-bedroom rent; BEA publishes no split by bedroom count. Index divided by 100."
+  },
+  "groceries": {
+    "value": 1.04,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: Goods for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPGOOD33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "Mapped from BEA Goods (includes food, apparel, household goods) onto groceries. Index divided by 100."
+  },
+  "dining": {
+    "value": 1.09,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: Services: Other for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPSERVEOTH33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "Mapped from BEA 'Services: Other' (all services except rents; BEA folds utilities into this component at the metro level) onto dining. Index value divided by 100 so the US average = 1.00."
+  },
+  "localTransport": {
+    "value": 1.09,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: Services: Other for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPSERVEOTH33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "Mapped from BEA 'Services: Other' (all services except rents; BEA folds utilities into this component at the metro level) onto localTransport. Index value divided by 100 so the US average = 1.00."
+  },
+  "utilities": {
+    "value": 1.09,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: Services: Other for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPSERVEOTH33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "Mapped from BEA 'Services: Other' (all services except rents; BEA folds utilities into this component at the metro level) onto utilities. Index value divided by 100 so the US average = 1.00."
+  },
+  "leisure": {
+    "value": 1.09,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: Services: Other for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPSERVEOTH33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "Mapped from BEA 'Services: Other' (all services except rents; BEA folds utilities into this component at the metro level) onto leisure. Index value divided by 100 so the US average = 1.00."
+  },
+  "healthcareOop": {
+    "value": 1.09,
+    "source": "U.S. Bureau of Economic Analysis, Regional Price Parities: Services: Other for Miami-Fort Lauderdale-Pompano Beach, FL (MSA), 2024, distributed by FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/series/RPPSERVEOTH33100",
+    "asOf": "2026-11-07",
+    "licence": "public-domain-us-gov",
+    "note": "Mapped from BEA 'Services: Other' (all services except rents; BEA folds utilities into this component at the metro level) onto healthcareOop. Index value divided by 100 so the US average = 1.00."
+  }
+}

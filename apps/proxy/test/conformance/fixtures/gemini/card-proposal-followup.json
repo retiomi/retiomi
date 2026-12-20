@@ -1,0 +1,45 @@
+{
+  "provider": "gemini",
+  "transcript": "card-proposal-followup",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "The lookup says groceries in San Jose price at 1.06 of the national average, so I have drafted a scenario card you can accept or change."
+            },
+            {
+              "functionCall": {
+                "id": "fc-propose-1",
+                "name": "plan.propose",
+                "args": {
+                  "cards": [
+                    {
+                      "field": "scenario.move.locationId",
+                      "value": "us/ca/san-jose",
+                      "basis": "groceries index 1.06 from the San Jose pack"
+                    }
+                  ]
+                }
+              },
+              "thoughtSignature": "CgYIARABGAM="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 530,
+      "candidatesTokenCount": 135,
+      "totalTokenCount": 725,
+      "thoughtsTokenCount": 60
+    },
+    "modelVersion": "gemini-3.1-pro-preview",
+    "responseId": "resp-gemini"
+  }
+}

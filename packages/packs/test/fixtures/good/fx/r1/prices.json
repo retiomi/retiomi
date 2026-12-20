@@ -1,0 +1,24 @@
+{
+  "validUntil": "2028-12-31",
+  "groceries": {
+    "value": 1.2,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  },
+  "dining": {
+    "value": 1.3,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  },
+  "overall": {
+    "value": 1.25,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  }
+}

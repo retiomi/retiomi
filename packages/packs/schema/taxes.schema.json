@@ -1,0 +1,775 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/taxes.schema.json",
+  "title": "taxes.json (TaxesFile)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "jurisdiction": {
+      "$ref": "common.schema.json#/$defs/jurisdictionId"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "national",
+        "subnational"
+      ]
+    },
+    "indexBracketsAfterLastYear": {
+      "type": "boolean"
+    },
+    "years": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1990,
+            "maximum": 2100
+          },
+          "brackets": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "single": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "upTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "rate": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              },
+              "marriedJoint": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "upTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "rate": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              },
+              "marriedSeparate": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "upTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "rate": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              },
+              "headOfHousehold": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "upTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "rate": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              }
+            },
+            "required": [
+              "single",
+              "marriedJoint",
+              "marriedSeparate",
+              "headOfHousehold"
+            ]
+          },
+          "standardDeduction": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "single": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "marriedJoint": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "marriedSeparate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "headOfHousehold": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              }
+            },
+            "required": [
+              "single",
+              "marriedJoint",
+              "marriedSeparate",
+              "headOfHousehold"
+            ]
+          },
+          "additionalSeniorDeduction": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "single": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "marriedJoint": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "marriedSeparate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "headOfHousehold": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              }
+            },
+            "required": [
+              "single",
+              "marriedJoint",
+              "marriedSeparate",
+              "headOfHousehold"
+            ]
+          },
+          "seniorBonusDeduction": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "amount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "phaseOutStart": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "single": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "marriedJoint": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "marriedSeparate": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "headOfHousehold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  }
+                },
+                "required": [
+                  "single",
+                  "marriedJoint",
+                  "marriedSeparate",
+                  "headOfHousehold"
+                ]
+              },
+              "phaseOutRatePct": {
+                "$ref": "common.schema.json#/$defs/percent"
+              },
+              "appliesToYear": {
+                "type": "integer",
+                "minimum": 1990,
+                "maximum": 2100
+              }
+            },
+            "required": [
+              "amount",
+              "phaseOutStart",
+              "phaseOutRatePct",
+              "appliesToYear"
+            ]
+          },
+          "capitalGainsBrackets": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "single": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "upTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "rate": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              },
+              "marriedJoint": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "upTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "rate": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              },
+              "marriedSeparate": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "upTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "rate": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              },
+              "headOfHousehold": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "upTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "rate": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              }
+            },
+            "required": [
+              "single",
+              "marriedJoint",
+              "marriedSeparate",
+              "headOfHousehold"
+            ]
+          },
+          "netInvestmentIncomeTax": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rate": {
+                "$ref": "common.schema.json#/$defs/percent"
+              },
+              "threshold": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "single": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "marriedJoint": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "marriedSeparate": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "headOfHousehold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  }
+                },
+                "required": [
+                  "single",
+                  "marriedJoint",
+                  "marriedSeparate",
+                  "headOfHousehold"
+                ]
+              }
+            },
+            "required": [
+              "rate",
+              "threshold"
+            ]
+          },
+          "payrollTax": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "National only (Decision 101): the employee's social security and Medicare tax on wages. The wage base grows with general inflation after the last year that carries this section and equals the selfEmploymentTax section's.",
+            "properties": {
+              "socialSecurityRatePct": {
+                "$ref": "common.schema.json#/$defs/percent"
+              },
+              "medicareRatePct": {
+                "$ref": "common.schema.json#/$defs/percent"
+              },
+              "wageBase": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000,
+                "description": "Wages above this pay no social security part."
+              },
+              "source": {
+                "$ref": "common.schema.json#/$defs/sourceText"
+              },
+              "sourceUrl": {
+                "$ref": "common.schema.json#/$defs/httpsUrl"
+              },
+              "asOf": {
+                "$ref": "common.schema.json#/$defs/isoDate"
+              }
+            },
+            "required": [
+              "socialSecurityRatePct",
+              "medicareRatePct",
+              "wageBase",
+              "source",
+              "sourceUrl",
+              "asOf"
+            ]
+          },
+          "selfEmploymentTax": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "National only (Decision 99): the self-employment tax on net profit. The wage base grows with general inflation after the last year that carries this section.",
+            "properties": {
+              "netEarningsPct": {
+                "$ref": "common.schema.json#/$defs/percent",
+                "description": "The share of net profit that is net earnings from self-employment."
+              },
+              "socialSecurityRatePct": {
+                "$ref": "common.schema.json#/$defs/percent"
+              },
+              "medicareRatePct": {
+                "$ref": "common.schema.json#/$defs/percent"
+              },
+              "wageBase": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000,
+                "description": "Earnings above this, wages first, pay no social security part."
+              },
+              "source": {
+                "$ref": "common.schema.json#/$defs/sourceText"
+              },
+              "sourceUrl": {
+                "$ref": "common.schema.json#/$defs/httpsUrl"
+              },
+              "asOf": {
+                "$ref": "common.schema.json#/$defs/isoDate"
+              }
+            },
+            "required": [
+              "netEarningsPct",
+              "socialSecurityRatePct",
+              "medicareRatePct",
+              "wageBase",
+              "source",
+              "sourceUrl",
+              "asOf"
+            ]
+          },
+          "additionalMedicareTax": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rate": {
+                "$ref": "common.schema.json#/$defs/percent"
+              },
+              "threshold": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "single": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "marriedJoint": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "marriedSeparate": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "headOfHousehold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  }
+                },
+                "required": [
+                  "single",
+                  "marriedJoint",
+                  "marriedSeparate",
+                  "headOfHousehold"
+                ]
+              }
+            },
+            "required": [
+              "rate",
+              "threshold"
+            ],
+            "description": "Additional Medicare Tax on wages over a fixed threshold by filing status (not indexed)."
+          },
+          "retirementPlanLimits": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "National only (Decision 99): the yearly limits of a 401(k) plan. They grow with general inflation after the last year that carries this section.",
+            "properties": {
+              "electiveDeferral": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "catchUpAge50": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "catchUpAge60To63": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000,
+                "description": "In place of catchUpAge50 for a person aged 60 to 63 at the end of the year."
+              },
+              "definedContributionLimit": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000,
+                "description": "Employee and employer together, before any catch-up."
+              },
+              "selfEmployedEmployerRatePct": {
+                "$ref": "common.schema.json#/$defs/percent",
+                "description": "The employer contribution of a self-employed person, as a percent of net profit less half the self-employment tax."
+              },
+              "source": {
+                "$ref": "common.schema.json#/$defs/sourceText"
+              },
+              "sourceUrl": {
+                "$ref": "common.schema.json#/$defs/httpsUrl"
+              },
+              "asOf": {
+                "$ref": "common.schema.json#/$defs/isoDate"
+              }
+            },
+            "required": [
+              "electiveDeferral",
+              "catchUpAge50",
+              "catchUpAge60To63",
+              "definedContributionLimit",
+              "selfEmployedEmployerRatePct",
+              "source",
+              "sourceUrl",
+              "asOf"
+            ]
+          },
+          "socialSecurityBenefits": {
+            "type": "string",
+            "enum": [
+              "federal-formula",
+              "exempt",
+              "ordinary"
+            ]
+          },
+          "retirementIncome": {
+            "type": "string",
+            "enum": [
+              "ordinary",
+              "exempt"
+            ]
+          },
+          "earlyWithdrawalPenaltyPct": {
+            "$ref": "common.schema.json#/$defs/percent"
+          },
+          "source": {
+            "$ref": "common.schema.json#/$defs/sourceText"
+          },
+          "sourceUrl": {
+            "$ref": "common.schema.json#/$defs/httpsUrl"
+          },
+          "licence": {
+            "$ref": "common.schema.json#/$defs/licence"
+          },
+          "primaryHomeGainExclusion": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "single": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "marriedJoint": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "marriedSeparate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "headOfHousehold": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              }
+            },
+            "required": [
+              "single",
+              "marriedJoint",
+              "marriedSeparate",
+              "headOfHousehold"
+            ],
+            "description": "capital-gain exclusion on a primary-home sale by filing status"
+          },
+          "realEstateGainsExempt": {
+            "type": "boolean",
+            "description": "State only: gains from selling real estate are left out of the state income base and of any capital gains excise."
+          },
+          "capitalGainsExcise": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "State only: a tax on long-term capital gains alone, above its own household deduction (Washington).",
+            "properties": {
+              "standardDeduction": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000,
+                "description": "One deduction per household, whatever the filing status."
+              },
+              "deductionAsOfYear": {
+                "type": "integer",
+                "minimum": 2000,
+                "maximum": 2100,
+                "description": "The year the deduction amount is for."
+              },
+              "deductionIndexed": {
+                "type": "boolean",
+                "description": "The deduction grows by general inflation after deductionAsOfYear."
+              },
+              "brackets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "upTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "rate": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              },
+              "creditAgainstIncomeTax": {
+                "type": "boolean",
+                "description": "The excise paid is credited against the state income tax, so the household pays the larger of the two."
+              }
+            },
+            "required": [
+              "standardDeduction",
+              "deductionAsOfYear",
+              "deductionIndexed",
+              "brackets",
+              "creditAgainstIncomeTax"
+            ]
+          }
+        },
+        "required": [
+          "year",
+          "brackets",
+          "standardDeduction",
+          "socialSecurityBenefits",
+          "retirementIncome",
+          "source",
+          "sourceUrl",
+          "licence"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "validUntil": {
+      "$ref": "common.schema.json#/$defs/isoDate",
+      "description": "The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."
+    },
+    "sectionsValidUntil": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).",
+      "properties": {
+        "jurisdiction": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "level": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "indexBracketsAfterLastYear": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "years": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        }
+      }
+    }
+  },
+  "required": [
+    "jurisdiction",
+    "level",
+    "indexBracketsAfterLastYear",
+    "years",
+    "validUntil"
+  ]
+}

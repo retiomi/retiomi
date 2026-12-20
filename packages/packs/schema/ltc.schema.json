@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/ltc.schema.json",
+  "title": "ltc.json: long-term-care cost medians (LtcFile)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "homeCareMonthly": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "assistedLivingMonthly": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "nursingPrivateMonthly": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "validUntil": {
+      "$ref": "common.schema.json#/$defs/isoDate",
+      "description": "The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."
+    },
+    "sectionsValidUntil": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).",
+      "properties": {
+        "homeCareMonthly": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "assistedLivingMonthly": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "nursingPrivateMonthly": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        }
+      }
+    }
+  },
+  "required": [
+    "validUntil"
+  ]
+}

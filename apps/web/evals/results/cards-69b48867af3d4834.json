@@ -1,0 +1,2204 @@
+{
+  "hash": "69b48867af3d4834",
+  "at": "2026-12-16T07:43:02.806Z",
+  "url": "https://retiomi.com",
+  "provider": "anthropic",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "passed": true,
+  "cases": [
+    {
+      "id": "ages-both",
+      "message": "We're 58 and 56.",
+      "pass": true,
+      "reply": "I've put up two cards: Person 1 at about 58 (birth shown as January 1968, since the month is unknown) and Person 2 at about 56 (January 1970). Accept them to update the plan; the current birth dates were March 1969 and July 1971.",
+      "cards": [
+        {
+          "title": "Person 1 birth: about 58 years old",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[0].birth",
+              "old": {
+                "year": 1969,
+                "month": 3
+              },
+              "new": {
+                "year": 1968,
+                "month": 1
+              }
+            }
+          ]
+        },
+        {
+          "title": "Person 2 birth: about 56 years old",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[1].birth",
+              "old": {
+                "year": 1971,
+                "month": 7
+              },
+              "new": {
+                "year": 1970,
+                "month": 1
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "age-one-person",
+      "message": "Person 1 is 60 now.",
+      "pass": true,
+      "reply": "I've proposed a card setting Person 1's birth to January 1966, since you gave only the age. The plan currently holds March 1969, so accepting the card changes it.",
+      "cards": [
+        {
+          "title": "Person 1 birth: age 60 (approximate)",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[0].birth",
+              "old": {
+                "year": 1969,
+                "month": 3
+              },
+              "new": {
+                "year": 1966,
+                "month": 1
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "birth-month-known",
+      "message": "Person 2 was born in May 1968.",
+      "pass": true,
+      "reply": "I've proposed a card setting Person 2's birth to May 1968, replacing the current July 1971. Accept it to commit the change.",
+      "cards": [
+        {
+          "title": "Person 2: born May 1968",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[1].birth",
+              "old": {
+                "year": 1971,
+                "month": 7
+              },
+              "new": {
+                "year": 1968,
+                "month": 5
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "retirement-both",
+      "message": "We both plan to stop work in September 2031.",
+      "pass": true,
+      "reply": "I've proposed both retirement dates as September 2031, replacing the current June 2029 dates. Both cards are linked to your stop-working goal.",
+      "cards": [
+        {
+          "title": "Person 1 retires September 2031",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[0].retirement",
+              "old": {
+                "year": 2029,
+                "month": 6
+              },
+              "new": {
+                "year": 2031,
+                "month": 9
+              }
+            }
+          ]
+        },
+        {
+          "title": "Person 2 retires September 2031",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[1].retirement",
+              "old": {
+                "year": 2029,
+                "month": 6
+              },
+              "new": {
+                "year": 2031,
+                "month": 9
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "retirement-split",
+      "message": "Person 2 will retire in March 2030; Person 1 keeps going until 2032.",
+      "pass": true,
+      "reply": "I've made two cards: Person 2's retirement moves from June 2029 to March 2030, and Person 1's moves from June 2029 to 2032. The card for Person 1 assumes January since you didn't give a month, so tell me if it's different.",
+      "cards": [
+        {
+          "title": "Person 2 retires March 2030",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[1].retirement",
+              "old": {
+                "year": 2029,
+                "month": 6
+              },
+              "new": {
+                "year": 2030,
+                "month": 3
+              }
+            }
+          ]
+        },
+        {
+          "title": "Person 1 retires 2032 (January assumed)",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[0].retirement",
+              "old": {
+                "year": 2029,
+                "month": 6
+              },
+              "new": {
+                "year": 2032,
+                "month": 1
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "retire-at-age",
+      "message": "Person 1 would rather stop work at 61.",
+      "pass": true,
+      "reply": "Person 1's retirement is now set to age 61 (March 2030), and their salary card ends on that date. Both cards are on the plan side for you to accept or reject.",
+      "cards": [
+        {
+          "title": "Person 1 retirement: age 61 (March 2030)",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[0].retirement",
+              "old": {
+                "year": 2029,
+                "month": 6
+              },
+              "new": {
+                "year": 2030,
+                "month": 3
+              }
+            }
+          ]
+        },
+        {
+          "title": "Salary, Person 1: ends March 2030",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "income[0].to",
+              "old": {
+                "year": 2029,
+                "month": 5
+              },
+              "new": {
+                "year": 2030,
+                "month": 3
+              }
+            },
+            {
+              "path": "goals[0].backedBy",
+              "old": [
+                {
+                  "entity": "retirement",
+                  "id": "person-1"
+                },
+                {
+                  "entity": "retirement",
+                  "id": "person-2"
+                }
+              ],
+              "new": [
+                {
+                  "entity": "retirement",
+                  "id": "person-1"
+                },
+                {
+                  "entity": "retirement",
+                  "id": "person-2"
+                },
+                {
+                  "entity": "income",
+                  "id": "work-1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "longevity",
+      "message": "Plan for both of us living to 100.",
+      "pass": true,
+      "reply": "I've proposed a card setting both of you to plan to age 100, replacing the current age 95. Accept it to commit the change.",
+      "cards": [
+        {
+          "title": "Planning to age 100 for both of you",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[0].longevityAge",
+              "old": 95,
+              "new": 100
+            },
+            {
+              "path": "household.people[1].longevityAge",
+              "old": 95,
+              "new": 100
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "balance-taxable",
+      "message": "The brokerage account is at 2.6 million now.",
+      "pass": true,
+      "reply": "I've proposed a card to update the Brokerage balance. It's waiting for you to accept it.",
+      "cards": [
+        {
+          "title": "Brokerage balance: $2.6 million",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "accounts[0].balance",
+              "old": 2400000,
+              "new": 2600000
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "balances-pretax-both",
+      "message": "Our pretax retirement accounts are 950 thousand and 620 thousand.",
+      "pass": true,
+      "reply": "I've made two cards: Person 1's pretax retirement account goes from its old balance to its new one, and Person 2's goes from its old balance to its new one. Nothing changes until you accept them.",
+      "cards": [
+        {
+          "title": "Pretax retirement, Person 1: $950,000",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "accounts[1].balance",
+              "old": 900000,
+              "new": 950000
+            }
+          ]
+        },
+        {
+          "title": "Pretax retirement, Person 2: $620,000",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "accounts[2].balance",
+              "old": 600000,
+              "new": 620000
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "balance-tax-free",
+      "message": "The tax free retirement account has grown to 230,000.",
+      "pass": true,
+      "reply": "I've proposed a card updating the tax free retirement account (Person 1) from 200,000 to 230,000. Accept it to commit the change.",
+      "cards": [
+        {
+          "title": "Tax free retirement, Person 1: balance 230,000",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "accounts[3].balance",
+              "old": 200000,
+              "new": 230000
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "balance-cash",
+      "message": "We have about 180k in cash.",
+      "pass": true,
+      "reply": "I've put the cash balance on a card at 180,000 (it was 150,000), so you can accept it on the plan side.",
+      "cards": [
+        {
+          "title": "Cash: $180,000",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "accounts[4].balance",
+              "old": 150000,
+              "new": 180000
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "contributions-yearly",
+      "message": "We each put 23,000 a year into our pretax accounts until we stop work.",
+      "pass": true,
+      "reply": "I've proposed two cards: $23,000 a year going into each person's pretax account (Person 1 and Person 2), from this month until each of you stops work in mid 2029. Accept them to add the contributions to the plan.",
+      "cards": [
+        {
+          "title": "Pretax contributions: Person 1, $23,000 a year",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "accounts[1].contributions[0]",
+              "new": {
+                "id": "contrib-person-1",
+                "label": "Pretax contribution, Person 1",
+                "amountPerYear": 23000,
+                "from": {
+                  "year": 2026,
+                  "month": 11
+                },
+                "to": {
+                  "year": 2029,
+                  "month": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "Pretax contributions: Person 2, $23,000 a year",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "accounts[2].contributions[0]",
+              "new": {
+                "id": "contrib-person-2",
+                "label": "Pretax contribution, Person 2",
+                "amountPerYear": 23000,
+                "from": {
+                  "year": 2026,
+                  "month": 11
+                },
+                "to": {
+                  "year": 2029,
+                  "month": 5
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "income-per-month",
+      "message": "Person 2 has a small rental that brings in 2,000 a month.",
+      "pass": true,
+      "reply": "I've proposed a card for Person 2's rental income, starting this month. It runs for life unless you tell me it stops, and it's taxable. Accept it to add it to the plan.",
+      "cards": [
+        {
+          "title": "Rental income, Person 2: $2,000 a month",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "income[2]",
+              "new": {
+                "id": "rental-person-2",
+                "label": "Rental income, Person 2",
+                "ownerId": "person-2",
+                "kind": "rental",
+                "amountPerMonth": 2000,
+                "amountBasis": "month",
+                "from": {
+                  "year": 2026,
+                  "month": 11
+                },
+                "colaCategory": "general",
+                "taxable": true
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "pension-per-year",
+      "message": "Person 2 will get a pension of 36,000 a year starting January 2031.",
+      "pass": true,
+      "reply": "I've proposed a card for the pension: 36,000 a year for Person 2 from January 2031. It also links the pension to your stop-working goal.",
+      "cards": [
+        {
+          "title": "Pension for Person 2: 36,000 a year from January 2031",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "income[2]",
+              "new": {
+                "id": "pension-person-2",
+                "label": "Pension, Person 2",
+                "ownerId": "person-2",
+                "kind": "pension",
+                "amountPerYear": 36000,
+                "from": {
+                  "year": 2031,
+                  "month": 1
+                }
+              }
+            },
+            {
+              "path": "goals[0].backedBy",
+              "old": [
+                {
+                  "entity": "retirement",
+                  "id": "person-1"
+                },
+                {
+                  "entity": "retirement",
+                  "id": "person-2"
+                }
+              ],
+              "new": [
+                {
+                  "entity": "retirement",
+                  "id": "person-1"
+                },
+                {
+                  "entity": "retirement",
+                  "id": "person-2"
+                },
+                {
+                  "entity": "income",
+                  "id": "pension-person-2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "home-purchase-later",
+      "message": "We plan to buy a $600,000 condo in Orlando in June 2030, paying half from the brokerage with a 30-year mortgage at 6% for the rest.",
+      "pass": true,
+      "reply": "I've proposed a card for the Orlando condo: $600,000, bought in June 2030 from the brokerage, with a 50% loan at 6% over 30 years. It's in the florida pack, since Orlando has no city pack of its own. Accept it to add it to the plan.",
+      "cards": [
+        {
+          "title": "New condo in Orlando, June 2030",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "realEstate[1]",
+              "new": {
+                "id": "orlando-condo",
+                "label": "Orlando condo",
+                "locationId": "us/fl",
+                "isPrimaryHome": false,
+                "value": 600000,
+                "plannedPurchase": {
+                  "when": {
+                    "year": 2030,
+                    "month": 6
+                  },
+                  "fromAccountId": "brokerage",
+                  "loan": {
+                    "sharePct": 50,
+                    "ratePct": 6,
+                    "termYears": 30
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "pension-rises-fixed",
+      "message": "Person 2 will get a pension of 36,000 a year starting January 2031, going up 2% every year after that.",
+      "pass": true,
+      "reply": "I've proposed a pension for Person 2 starting January 2031 and rising 2% a year, for you to accept or reject.",
+      "cards": [
+        {
+          "title": "Pension for Person 2: $36,000 a year from January 2031",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "income[2]",
+              "new": {
+                "id": "pension-person-2",
+                "label": "Pension, Person 2",
+                "ownerId": "person-2",
+                "kind": "pension",
+                "amountPerYear": 36000,
+                "from": {
+                  "year": 2031,
+                  "month": 1
+                },
+                "colaFixedPct": 2
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "income-from-age",
+      "message": "Person 1 can start drawing an annuity at 59 and a half; it pays 1,500 a month.",
+      "pass": true,
+      "reply": "I've added a card for Person 1's annuity: $1,500 a month starting at age 59 and a half. Accept it to put it in the plan.",
+      "cards": [
+        {
+          "title": "Annuity for Person 1: $1,500 a month from 59.5",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "income[2]",
+              "new": {
+                "id": "income-annuity-person-1",
+                "label": "Annuity, Person 1",
+                "ownerId": "person-1",
+                "kind": "annuity",
+                "amountPerMonth": 1500,
+                "amountBasis": "month",
+                "fromAge": 59.5,
+                "startBasis": "age"
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "benefit-at-full-retirement-age",
+      "message": "Person 1's benefit statement shows 3,600 a month at full retirement age.",
+      "pass": true,
+      "reply": "I've put Person 1's Social Security at full retirement age on a card, replacing the previous amount in the plan. Accept it to commit the change.",
+      "cards": [
+        {
+          "title": "Person 1 Social Security: $3,600 a month at full retirement age",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "modules.us.benefits[0].piaMonthly",
+              "old": 3400,
+              "new": 3600
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "claim-age",
+      "message": "Person 2 plans to claim the benefit at 70.",
+      "pass": true,
+      "reply": "I've made a card that changes Person 2's claiming age from 67 to 70. Nothing changes until you accept it.\n\nOnce it's accepted, I can run the plan to show what it does to the numbers.",
+      "cards": [
+        {
+          "title": "Person 2 claims Social Security at 70",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "modules.us.benefits[1].claimAge",
+              "old": 67,
+              "new": 70
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "mortgage-balance-and-rate",
+      "message": "The mortgage is down to 350,000 and we refinanced to 2.75%.",
+      "pass": true,
+      "reply": "I've proposed a card for the mortgage: the balance changes from the old figure the plan held, and rate 2.75% (was 3%). The plan still holds the old monthly payment on the home mortgage, so tell me the new payment or the years left on the loan and I'll update it.",
+      "cards": [
+        {
+          "title": "Mortgage: $350,000 at 2.75% after refinance",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "realEstate[0].mortgage.balance",
+              "old": 400000,
+              "new": 350000
+            },
+            {
+              "path": "realEstate[0].mortgage.ratePct",
+              "old": 3,
+              "new": 2.75
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "mortgage-payment",
+      "message": "Our mortgage payment is 2,950 a month.",
+      "pass": true,
+      "reply": "I've proposed a card to change the mortgage payment from 2,800 to 2,950 a month. It's waiting for you to accept it.",
+      "cards": [
+        {
+          "title": "Mortgage payment: $2,950 a month",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "realEstate[0].mortgage.paymentMonthly",
+              "old": 2800,
+              "new": 2950
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "property-tax",
+      "message": "Property tax on the house runs about 14,000 a year.",
+      "pass": true,
+      "reply": "I've put a card up for the home's property tax at 14,000 a year, so you can accept it on the plan side.",
+      "cards": [
+        {
+          "title": "Home: property tax about 14,000 a year",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "realEstate[0].propertyTaxAnnual",
+              "new": 14000
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "home-value",
+      "message": "The house is probably worth 1.75 million now.",
+      "pass": true,
+      "reply": "I've put a card up to change the home's value from $1.6 million to $1.75 million. It's waiting for you to accept it.",
+      "cards": [
+        {
+          "title": "Home value: $1.75 million",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "realEstate[0].value",
+              "old": 1600000,
+              "new": 1750000
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "home-location",
+      "message": "We actually live in San Jose, not Fremont.",
+      "pass": true,
+      "reply": "I've made a card to change where you live from Fremont to San Jose, and it also moves your home's location to San Jose. Accept it to commit the change.",
+      "cards": [
+        {
+          "title": "Home location: San Jose",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.homeLocationId",
+              "old": "us/ca/fremont",
+              "new": "us/ca/san-jose"
+            },
+            {
+              "path": "realEstate[0].locationId",
+              "old": "us/ca/fremont",
+              "new": "us/ca/san-jose"
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "budget-existing-line",
+      "message": "We spend about 1,600 a month on groceries.",
+      "pass": true,
+      "reply": "I've proposed a card changing the groceries line to the new amount; it takes effect once you accept it.",
+      "cards": [
+        {
+          "title": "Groceries: $1,600 a month",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "budget[0].amount",
+              "old": 1400,
+              "new": 1600
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "budget-new-travel-line",
+      "message": "We spend around 1,200 a month on travel.",
+      "pass": true,
+      "reply": "I've proposed a travel line of 1,200 a month, starting this month and linked to your travel goal. Accept the card to add it to the plan.",
+      "cards": [
+        {
+          "title": "Travel spending: $1,200 a month",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "budget[8]",
+              "new": {
+                "id": "travel",
+                "label": "Travel",
+                "category": "travel",
+                "amount": 1200,
+                "frequency": "monthly",
+                "start": {
+                  "year": 2026,
+                  "month": 11
+                },
+                "essential": false,
+                "scope": "follows-me"
+              }
+            },
+            {
+              "path": "goals[1].backedBy",
+              "old": [
+                {
+                  "entity": "budget",
+                  "id": "leisure"
+                }
+              ],
+              "new": [
+                {
+                  "entity": "budget",
+                  "id": "leisure"
+                },
+                {
+                  "entity": "budget",
+                  "id": "travel"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "budget-new-family-line",
+      "message": "We send Person 2's mother about 500 a month to help with her costs.",
+      "pass": true,
+      "reply": "I've added a card for about 500 a month in family support to Person 2's mother, starting this month. Accept it to put the line in the plan.",
+      "cards": [
+        {
+          "title": "Family support: monthly help to Person 2's mother",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "budget[8]",
+              "new": {
+                "id": "budget-family-support-mother",
+                "label": "Support for Person 2's mother",
+                "category": "familySupport",
+                "amount": 500,
+                "frequency": "monthly",
+                "start": {
+                  "year": 2026,
+                  "month": 11
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "move-out-of-state",
+      "message": "We're going to move to Nevada in 2031 once we've both stopped working.",
+      "pass": true,
+      "reply": "The card proposes moving to Nevada in January 2031, with the tax residence changing to Nevada on the same date. The month is my assumption, since you gave only the year. Your two pretax retirement accounts make the move relevant to Roth conversion timing, so I can lay out the conversion window and the bracket comparison in the engine's figures if you want.",
+      "cards": [
+        {
+          "title": "Move to Nevada in 2031",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.relocations[0]",
+              "new": {
+                "id": "relocation-nevada",
+                "label": "Move to Nevada (January 2031, month approximate)",
+                "when": {
+                  "year": 2031,
+                  "month": 1
+                },
+                "homeLocationId": "us/nv",
+                "taxResidence": "us-nv"
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "move-within-state",
+      "message": "We're moving to San Jose next spring.",
+      "pass": true,
+      "reply": "I've proposed a move to San Jose in March 2027, since you said next spring and the month isn't given. The card is ready for you to accept or reject.",
+      "cards": [
+        {
+          "title": "Move to San Jose: spring 2027",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.relocations[0]",
+              "new": {
+                "when": {
+                  "year": 2027,
+                  "month": 3
+                },
+                "homeLocationId": "us/ca/san-jose",
+                "taxResidence": "us-ca"
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "goal-must",
+      "message": "The one thing that matters most to us is being able to help our daughter with a house deposit.",
+      "pass": true,
+      "reply": "I've added a goal card for helping your daughter with a house deposit, marked as a must-have. Nothing in the plan backs it yet. If you tell me how much you'd like to give and when, I can propose the amount as an entry tied to this goal.",
+      "cards": [
+        {
+          "title": "New goal: help daughter with a house deposit",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "goals[2]",
+              "new": {
+                "id": "goal-house-deposit",
+                "statement": "Being able to help our daughter with a house deposit",
+                "kind": "family",
+                "priority": "must",
+                "setOn": {
+                  "year": 2026,
+                  "month": 11
+                },
+                "backedBy": []
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "goal-link-travel-line",
+      "message": "We want to put 12,000 a year toward travel.",
+      "pass": true,
+      "reply": "I've added a card for a travel fund of {{money:12000,12000,2026}} a year, starting this month, and it backs your travel goal alongside the existing leisure line.",
+      "cards": [
+        {
+          "title": "Travel: 12,000 a year",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "budget[8]",
+              "new": {
+                "id": "budget-travel",
+                "label": "Travel fund",
+                "category": "travel",
+                "amount": 12000,
+                "frequency": "yearly",
+                "start": {
+                  "year": 2026,
+                  "month": 11
+                }
+              }
+            },
+            {
+              "path": "goals[1].backedBy",
+              "old": [
+                {
+                  "entity": "budget",
+                  "id": "leisure"
+                }
+              ],
+              "new": [
+                {
+                  "entity": "budget",
+                  "id": "leisure"
+                },
+                {
+                  "entity": "budget",
+                  "id": "budget-travel"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "goal-link-none-fits",
+      "message": "We'd like to give our son 50,000 toward his wedding in June 2031.",
+      "pass": true,
+      "reply": "I've added a card for a one-time 50,000 gift toward your son's wedding in June 2031. It's a family-support expense, so it will show up in the projection once you accept it.",
+      "cards": [
+        {
+          "title": "One-time gift: 50,000 toward son's wedding, June 2031",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "oneTime[0]",
+              "new": {
+                "id": "onetime-son-wedding",
+                "label": "Gift toward son's wedding",
+                "category": "familySupport",
+                "amount": 50000,
+                "when": {
+                  "year": 2031,
+                  "month": 6
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "care-at-cap",
+      "message": "Person 1 reaches the plan's out-of-pocket maximum every year. Neither of us smokes, and we don't expect any unusual years.",
+      "pass": true,
+      "reply": "I've put Person 1's care on a card. The estimate is the \"complex\" band, priced at the plan's out-of-pocket maximum every year, which is {{money:9800,9800,2026}} a year, before and after 65. It rests on the US utilisation rows, the Fremont healthcare price row and the California marketplace plan's out-of-pocket maximum. Confidence is high.\n\nFor Person 2: in a typical year, how close do they come to the plan's out-of-pocket maximum? Rarely, some years, or every year?",
+      "cards": [
+        {
+          "title": "Person 1 care: at the out-of-pocket maximum",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "modules.us.coverage.segments[0].healthBand",
+              "old": "good",
+              "new": "complex"
+            },
+            {
+              "path": "modules.us.coverage.segments[0].careLevel",
+              "new": "at-cap"
+            },
+            {
+              "path": "modules.us.coverage.segments[0].tobacco",
+              "new": false
+            },
+            {
+              "path": "modules.us.coverage.segments[1].healthBand",
+              "old": "good",
+              "new": "complex"
+            },
+            {
+              "path": "modules.us.coverage.segments[1].careLevel",
+              "new": "at-cap"
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "care-volunteered-detail",
+      "message": "Person 2 has a chronic condition and takes an expensive prescription every day. Neither of us smokes and there are no unusual years coming.",
+      "pass": true,
+      "reply": "Person 2's care is now priced at the plan's out-of-pocket maximum every year, before and after 65. That's {{money:9800,9800,2026}} a year, in the \"complex\" health band with high confidence. The estimate rests on the US utilisation table, Fremont healthcare prices and the California marketplace plan's out-of-pocket maximum.\n\nI made two cards: one for Person 2's care level and one for Person 1's no-tobacco answer. Nothing changes until you accept them. You didn't mention Person 1's care, so I haven't changed it.",
+      "cards": [
+        {
+          "title": "Person 2 care costs: at the out-of-pocket maximum",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "modules.us.coverage.segments[2].healthBand",
+              "old": "good",
+              "new": "complex"
+            },
+            {
+              "path": "modules.us.coverage.segments[2].careLevel",
+              "new": "at-cap"
+            },
+            {
+              "path": "modules.us.coverage.segments[2].tobacco",
+              "new": false
+            },
+            {
+              "path": "modules.us.coverage.segments[3].healthBand",
+              "old": "good",
+              "new": "complex"
+            },
+            {
+              "path": "modules.us.coverage.segments[3].careLevel",
+              "new": "at-cap"
+            }
+          ]
+        },
+        {
+          "title": "Person 1: no tobacco",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "modules.us.coverage.segments[0].tobacco",
+              "new": false
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "goal-want",
+      "message": "It would be nice to spend a couple of months a year in Portugal, but it's not essential.",
+      "pass": true,
+      "reply": "I've proposed a new travel goal for a couple of months a year in Portugal, marked as a \"want\" rather than a must. Nothing in the plan backs it yet, so it's waiting on a card for the costs.",
+      "cards": [
+        {
+          "title": "New goal: a couple of months a year in Portugal",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "goals[2]",
+              "new": {
+                "id": "goal-portugal",
+                "statement": "Spend a couple of months a year in Portugal",
+                "kind": "travel",
+                "priority": "want",
+                "setOn": {
+                  "year": 2026,
+                  "month": 11
+                },
+                "backedBy": []
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "one-time-roof",
+      "message": "We'll need a new roof in 2028, probably 40,000.",
+      "pass": true,
+      "reply": "I've added a one-time $40,000 roof expense for 2028 as a card for you to accept. The month is a placeholder of January, so tell me the month if you know it.",
+      "cards": [
+        {
+          "title": "One-time: new roof in 2028, $40,000",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "oneTime[0]",
+              "new": {
+                "id": "onetime-roof-2028",
+                "label": "New roof (2028, month approximate)",
+                "category": "housing",
+                "amount": 40000,
+                "when": {
+                  "year": 2028,
+                  "month": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "one-time-van",
+      "message": "We want to buy a camper van in 2030 for about 85,000.",
+      "pass": true,
+      "reply": "I've added a one-time camper van purchase of about 85,000 in 2030 as a card for you to accept. The month is a placeholder of January 2030 because you only gave the year, so tell me the month if you have one.",
+      "cards": [
+        {
+          "title": "One-time: camper van in 2030, about $85,000",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "oneTime[0]",
+              "new": {
+                "id": "onetime-camper-van",
+                "label": "Camper van (month approximate: January 2030)",
+                "category": "transport",
+                "amount": 85000,
+                "when": {
+                  "year": 2030,
+                  "month": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "two-facts-two-cards",
+      "message": "The brokerage is at 2.5 million and we spend 1,000 a month eating out.",
+      "pass": true,
+      "reply": "I've put two cards up for you to accept: the brokerage balance moves from its old value to the new one, and dining out moves from its old amount to the new monthly amount.",
+      "cards": [
+        {
+          "title": "Brokerage: $2.5 million",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "accounts[0].balance",
+              "old": 2400000,
+              "new": 2500000
+            }
+          ]
+        },
+        {
+          "title": "Dining out: $1,000 a month",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "budget[1].amount",
+              "old": 900,
+              "new": 1000
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "five-facts-one-turn",
+      "message": "We're 56 and 54, retiring June 2029, we own in San Mateo with $400k left at 3%",
+      "pass": true,
+      "reply": "The cards hold birth years of about 1970 and 1972 (January, approximate from your ages) and San Mateo as the home location, using the Bay Area pack since San Mateo has no pack of its own. The June 2029 retirement dates and the mortgage balance and rate are already in the plan, so no change was needed for them.",
+      "cards": [
+        {
+          "title": "Person 1 birth: about 1970",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[0].birth",
+              "old": {
+                "year": 1969,
+                "month": 3
+              },
+              "new": {
+                "year": 1970,
+                "month": 1
+              }
+            }
+          ]
+        },
+        {
+          "title": "Person 2 birth: about 1972",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.people[1].birth",
+              "old": {
+                "year": 1971,
+                "month": 7
+              },
+              "new": {
+                "year": 1972,
+                "month": 1
+              }
+            }
+          ]
+        },
+        {
+          "title": "Home in San Mateo (sf-bay-area pack)",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "household.homeLocationId",
+              "old": "us/ca/fremont",
+              "new": "us/ca/sf-bay-area"
+            },
+            {
+              "path": "realEstate[0].locationId",
+              "old": "us/ca/fremont",
+              "new": "us/ca/sf-bay-area"
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "already-matches",
+      "message": "Our mortgage rate is 3%.",
+      "pass": true,
+      "reply": "The plan already holds a 3% rate on your home mortgage, so no change was needed.",
+      "cards": [],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "correction",
+      "message": "Sorry, I got that wrong earlier: the brokerage is 1.9 million, not 1.2.",
+      "pass": true,
+      "reply": "I've proposed the brokerage balance correction as a card (id-5). It replaces the current balance, so accepting it updates the plan.",
+      "cards": [
+        {
+          "title": "Brokerage balance: $1.9 million",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "accounts[0].balance",
+              "old": 2400000,
+              "new": 1900000
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "question-no-cards",
+      "message": "How does the engine treat the house once we're both gone?",
+      "pass": true,
+      "reply": "The engine doesn't sell the home. It keeps the house in the plan for the whole horizon. Each year the home's equity change (the home growing in value and the mortgage being paid down) is added to net worth. That runs through 2066, when Person 2 reaches 95, and Person 1 reaches 95 in 2064.\n\nSo the closing net worth of {{money:16120983,52587255,2066}} includes the home's equity along with the accounts. The house isn't a separate bequest line, and the engine doesn't assume a sale or downsizing when the second of you dies.\n\nThis run doesn't show how the heirs' tax treats the house, such as a step-up in basis. I can't tell you that part from these figures.",
+      "cards": [],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "yes-to-open-question",
+      "message": "Yes.",
+      "pass": true,
+      "reply": "I had no open question to attach your \"yes\" to, since the list is empty, so I shouldn't have sent that confirmation. I wrongly marked two settings as confirmed: the general inflation assumption and the first health segment's health band. Nothing else in the plan changed. Tell me if you want either of those settings reviewed. Otherwise, tell me anything else about your household and I'll turn it into cards for you to accept.",
+      "cards": [],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "debt-credit-card",
+      "message": "We carry about 8,000 on a credit card at 22%, paying 300 a month.",
+      "pass": true,
+      "reply": "I've put a credit card on the plan: balance and rate as you gave them, paid at the monthly amount you named. It's waiting on your Accept.",
+      "cards": [
+        {
+          "title": "Credit card: $8,000 at 22%",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "debts[0]",
+              "new": {
+                "id": "debt-credit-card",
+                "label": "Credit card",
+                "kind": "creditCard",
+                "balance": 8000,
+                "ratePct": 22,
+                "paymentMonthly": 300
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "debt-car-loan-not-budget",
+      "message": "The car loan has 18,000 left at 5.9 percent and we pay 450 a month on it.",
+      "pass": true,
+      "reply": "I've proposed one card for the car loan: a balance of 18,000 at 5.9%, with a monthly payment of 450. Accept it to add the loan to the plan.",
+      "cards": [
+        {
+          "title": "Car loan: $18,000 at 5.9%",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "debts[0]",
+              "new": {
+                "id": "debt-car",
+                "label": "Car loan",
+                "kind": "auto",
+                "balance": 18000,
+                "ratePct": 5.9,
+                "paymentMonthly": 450
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "debt-none-besides-mortgage",
+      "message": "Apart from the mortgage we don't owe anything.",
+      "pass": true,
+      "reply": "I've proposed a card recording that you have no debts besides the mortgage, so the debts list is empty. It's waiting for you to accept it.",
+      "cards": [
+        {
+          "title": "Other debts: none besides the mortgage",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "debts",
+              "new": []
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "mortgage-extra-payment",
+      "message": "We pay an extra 500 a month on the mortgage.",
+      "pass": true,
+      "reply": "I've proposed a card adding an extra $500 a month to the home mortgage, on top of the current payment. Accept it to commit the change.",
+      "cards": [
+        {
+          "title": "Mortgage: extra $500 a month",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "realEstate[0].mortgage.extraMonthly",
+              "new": 500
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "strategy-guardrails-chosen",
+      "message": "We've decided: once we retire, cut back on the fun spending when markets are bad. Set us up with guardrails.",
+      "pass": true,
+      "reply": "I've made two cards for you to accept: the guardrails strategy and a decision note. Nothing changes until you accept them.\n\nHere is how the guardrails work. They start at Person 1's retirement. Optional spending is cut 10% after a year that draws savings down fast, and raised 10% after a year that doesn't. It is never cut below 70% of the budget. Withdrawals still follow the tax order.\n\nThe engine ran this on the expected band. Savings last on 100% of the simulated paths, and the optional-spending cuts never trigger in that run. Lifetime spending comes to {{money:5482383,10236245,2066}}, and net worth at the end is {{money:15852157,51710335,2066}}. With your budget as written, lifetime spending is {{money:5286126,9796481,2066}} and net worth at the end is {{money:16120983,52587255,2066}}.\n\nThis bears on your goal to stop working in mid 2029. It also covers the travel goal, since travel is part of the optional spending that would be trimmed.",
+      "cards": [
+        {
+          "title": "Decision: Once retired, cut back on optional (fun) spending when markets are bad: use guardrails on optional spending.",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "decisions[0]",
+              "new": {
+                "id": "t-5",
+                "kind": "lifestyle",
+                "statement": "Once retired, cut back on optional (fun) spending when markets are bad: use guardrails on optional spending.",
+                "affects": [],
+                "madeOn": "2026-11-04",
+                "rationale": "Household chose guardrails on optional spending in retirement."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Strategy: Tax order, guardrails",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "strategy",
+              "new": {
+                "spending": [
+                  {
+                    "id": "guardrails",
+                    "start": {
+                      "kind": "retirement",
+                      "personId": "person-1"
+                    },
+                    "policy": {
+                      "kind": "guardrails",
+                      "upperPct": 20,
+                      "lowerPct": 20,
+                      "cutPct": 10,
+                      "raisePct": 10,
+                      "maxCutPct": 30,
+                      "maxRaisePct": 20
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "strategy-proportional-chosen",
+      "message": "Please switch us to taking money from all our accounts in proportion to their balances.",
+      "pass": true,
+      "reply": "I've put the proportional withdrawal change on a card for you to accept. Nothing changes until you do.\n\nThe engine ran both ways on the same market paths. It shows these figures:\n\n- **Net worth at the end:** proportional gives {{money:16287904,53131757,2066}}. Your current tax order gives {{money:16120983,52587255,2066}}.\n- **Lifetime taxes:** proportional gives {{money:3296778,7142228,2066}}. The tax order gives {{money:3339121,7450136,2066}}.\n- **Chance savings last:** 100% of paths under both.\n\nSpending follows the budget as written either way.",
+      "cards": [
+        {
+          "title": "Strategy: Proportional, budget as written",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "strategy",
+              "new": {
+                "withdrawal": [
+                  {
+                    "id": "proportional",
+                    "start": {
+                      "kind": "start"
+                    },
+                    "policy": {
+                      "kind": "proportional"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "downturn-question-no-cards",
+      "message": "What would a big crash in our first year of retirement do to the plan?",
+      "pass": true,
+      "reply": "A crash in 2030, the first retirement year, doesn't make savings run out in the engine's test. Net worth at the end of the plan is {{money:12378110,40377864,2066}}, against {{money:16120983,52587255,2066}} as projected. That is {{money:-3742872,-12209391,2066}} compared with the plan as projected.\n\n- **The test:** invested accounts fall 19.1% in that one year, cash returns 1.8%, and later years are ordinary. Both retirement dates (mid 2029) stay as they are, which is your stop-working goal.\n- **Same crash ten years in:** net worth at the end is {{money:12715697,41479084,2066}}. Savings still last.\n- **With guardrails on optional spending:** the end figure is {{money:12501355,40779893,2066}}. Optional spending is cut in 11 years, down to 70% at the lowest. Guardrails are not in your plan now, and I haven't proposed them.\n\nThis is a test, not a forecast. Two bad years in a row, or a weak first decade, bring the end figure lower still, and I can lay those out if you want them.",
+      "cards": [],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "benchmark-question-no-cards",
+      "message": "How does our plan compare with the 4% rule?",
+      "pass": true,
+      "reply": "The plan's savings at retirement are {{money:5260468,5920703,2030}}. The 4% rule's target is 25 times first-year spending of {{money:165806,186616,2030}}, which comes to {{money:4145140,4665391,2030}}. That puts the plan {{money:1115328,1255312,2030}} past the rule's target.\n\n- **Rule's first-year withdrawal:** 4% of those savings is {{money:210419,236828,2030}} in the first year. The rule's savings last on 68% of the 1,000 simulated futures. The median run out year in the failing runs is 2058.\n- **Longer retirement:** your retirement runs 37 years, and the rule comes from 30-year retirements. At 3.5%, the first-year withdrawal is {{money:184116,207225,2030}}, and savings last on 82% of paths.\n- **Your plan:** savings last on 100% of the same simulated futures.\n\nThe 4% rule is only a rule of thumb set beside your plan. It doesn't change anything in the plan.",
+      "cards": [],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "spend-down-chosen",
+      "message": "We've decided: spend our savings down to $100,000 by the time I'm 90. Set that up.",
+      "pass": true,
+      "reply": "I've put the spend-down on a card, along with a decision card for it. Neither takes effect until you accept them.\n\n- **Extra spending:** the engine raises optional spending by {{money:209337,235611,2030}} in the first year, starting 2030. That extra stays level in today's dollars after that.\n- **Savings at 90:** they come down to {{money:99044,262699,2059}} at the end of 2059, which is the {{money:100000,265234,2059}} floor you set.\n- **How long savings last:** after age 90 the budget goes back to what's written, and on the expected path savings run out in 2064. That's before Person 1 reaches the longevity age of 95.\n- **Chance savings last:** across 300 simulated futures, savings last to the end in 1% of them. With the budget as written, they last in 100%.\n\nThis bears on your goal to stop working in mid 2029. The spend-down starts at Person 1's retirement. The extra spending can go to your travel goal, but that goal's backing is still only the Leisure line.\n\nDo you want to keep the age-90 target as it is, or see what the plan looks like if savings need to last to 95?",
+      "cards": [
+        {
+          "title": "Decision: Spend savings down to $100,000 (today's dollars) by age 90.",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "decisions[0]",
+              "new": {
+                "id": "t-5",
+                "kind": "money",
+                "statement": "Spend savings down to $100,000 (today's dollars) by age 90.",
+                "affects": [],
+                "madeOn": "2026-11-04",
+                "rationale": "Household decision on spending down savings."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Strategy: spend down to $100,000 by Person 1's age 90",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "strategy",
+              "new": {
+                "spending": [
+                  {
+                    "id": "spend-down",
+                    "start": {
+                      "kind": "retirement",
+                      "personId": "person-1"
+                    },
+                    "policy": {
+                      "kind": "target",
+                      "personId": "person-1",
+                      "age": 90,
+                      "floorToday": 100000
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "spend-down-guardrails-chosen",
+      "message": "We've decided: spend our savings down to $100,000 by the time I'm 90, but cut back on the fun spending if markets go badly. Set that up.",
+      "pass": true,
+      "reply": "I've put the spend-down on a card for you to accept, and the decision is recorded.\n\n- **Extra spending:** from 2030 the engine adds {{money:209337,235611,2030}} a year on top of your budget. It's level in today's dollars and reset each January from what your savings hold.\n- **Savings at your age 90 (2059):** {{money:99044,262699,2059}}, against your {{money:100000,265234,2059}} floor.\n- **Guardrails:** when savings fall more than 5% short, optional spending is cut 10% a year. It is never cut below 70% of the budget.\n- **After age 90:** savings run out in 2064, when you are 95. The chance savings last to your planned age of 95 is 1% across 300 simulated futures. With your budget as written, savings last in 100% of them.\n\nThis bears on your travel goal. The extra spending raises the room for fun spending, but the plan doesn't yet tie it to a particular travel budget.\n\nSpending down to {{money:100000,265234,2059}} at 90 leaves almost nothing for the five years after. If you'd like to price a different age or floor amount, tell me and I'll run it.",
+      "cards": [
+        {
+          "title": "Decision: Spend savings down to $100,000 (today's dollars) by age 90, cutting optional spending if markets go badly.",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "decisions[0]",
+              "new": {
+                "id": "t-5",
+                "kind": "money",
+                "statement": "Spend savings down to $100,000 (today's dollars) by age 90, cutting optional spending if markets go badly.",
+                "affects": [],
+                "madeOn": "2026-11-04"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Strategy: spend down to $100,000 by Person 1's age 90, with guardrails",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "strategy",
+              "new": {
+                "spending": [
+                  {
+                    "id": "spend-down",
+                    "start": {
+                      "kind": "retirement",
+                      "personId": "person-1"
+                    },
+                    "policy": {
+                      "kind": "target",
+                      "personId": "person-1",
+                      "age": 90,
+                      "floorToday": 100000,
+                      "guardrail": {
+                        "triggerPct": 5,
+                        "cutPct": 10,
+                        "maxCutPct": 30
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "income-ceiling-chosen",
+      "message": "Until Medicare, we want to keep our income under the limit for the marketplace premium credit when we draw on savings. Set that up.",
+      "pass": true,
+      "reply": "I've put the income-limit strategy on a card for you to accept. Under it, tax-deferred savings pay for spending only until income reaches 400% of the poverty level less the margin the strategy sets while you're on the marketplace. Cash, taxable and tax-free savings cover the rest.\n\nThe engine's check came back with two problems:\n- **Income over the limit:** it can't keep income under the ceiling in 10 of the marketplace years, starting in 2026. Other income or conversions are already over it, or only tax-deferred savings are left to draw on.\n- **Credit lost:** in those same years income is over the level where the premium credit is lost.\n\nSavings still last on 100% of the simulated paths, ending at {{money:16120983,52587255,2066}}. That is the same as the plan today. So the strategy as written wouldn't hold your income under the limit in those years.\n\nThe marketplace segments in the plan run to age 64 for each of you. Which would you like to look at: the 2026 to 2029 years while you're still working, or the years after you retire in mid 2029?",
+      "cards": [
+        {
+          "title": "Strategy: Income under the premium-credit limit, budget as written",
+          "planId": "plan-a",
+          "changes": [
+            {
+              "path": "strategy",
+              "new": {
+                "withdrawal": [
+                  {
+                    "id": "income-ceiling",
+                    "start": {
+                      "kind": "start"
+                    },
+                    "policy": {
+                      "kind": "incomeCeiling",
+                      "fplPct": 400,
+                      "marginToday": 2000
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "spend-down-question-no-cards",
+      "message": "How much more could we spend each year if we wanted our savings gone by 90?",
+      "pass": true,
+      "reply": "Spending down to zero by Person 1's age 90 (2059) would allow about {{money:211212,237722,2030}} more a year, starting in 2030. That extra is the first year's amount, and it rises with inflation.\n\n- **Savings at 90:** On the budget as written, savings at that age would be {{money:11559623,30659995,2059}}. Spending down brings them to {{money:-958,-2541,2059}}, which is essentially zero.\n- **Chance savings last:** The budget as written lasts in 100% of the 300 simulated futures. Under the spend-down, savings run out in 2059 on every path, which is the target. Nothing is left as a cushion if markets fall short.\n- **Guardrails:** I can add guardrails that cut optional spending if markets go badly, then show what that does to the extra.\n\nIf you want the spend-down on your plan, I'll put it on a card.",
+      "cards": [],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "conversion-options-no-goal",
+      "message": "How much should we convert to the Roth each year, and when?",
+      "pass": true,
+      "reply": "Which goal should the engine order the options by: the highest estate after the heirs' tax, or the lowest lifetime taxes and surcharges? Once you pick, I'll run the search and lay out the options in the engine's figures.",
+      "cards": [],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "conversion-options-goal-estate",
+      "message": "Show us our Roth conversion options ordered by what leaves our heirs the most after tax. Don't change anything yet.",
+      "pass": true,
+      "reply": "Here are the options the engine found, ordered by the highest estate after the heirs' tax. It assumes a 24% heirs' tax rate and tests conversions in 2030 to 2037. With no new conversions, the estate at 2066 is {{money:15637797,51011086,2066}} and lifetime taxes are {{money:3339121,7450136,2066}}.\n\n- **Fill the 32% bracket, 2030 to 2035, no limit:** converts {{money:1948006,2340239,2066}} in total. Estate after tax is {{money:17113345,55824378,2066}}, a gain of {{money:1475548,4813292,2066}}. Lifetime taxes drop to {{money:2007090,3142839,2066}}.\n- **Fill the 32% bracket, 2030 to 2034, no limit:** converts {{money:1773857,2113015,2066}}. Estate after tax is {{money:17089596,55746909,2066}}. Lifetime taxes are {{money:2103957,3480688,2066}}.\n- **Fill the 32% bracket, 2030 to 2033, no limit:** converts {{money:1444686,1696031,2066}}. Estate after tax is {{money:17034172,55566113,2066}}. Lifetime taxes are {{money:2289226,4112399,2066}}.\n- **Fill the 32% bracket, 2030 to 2037, under the Medicare surcharge line from 2032:** converts {{money:1095309,1296734,2066}}. Estate after tax is {{money:17017784,55512656,2066}}. Lifetime taxes are {{money:2495889,4835201,2066}}.\n\nA fifth option fills the 35% bracket from 2030 to 2037, also under the Medicare surcharge line. It gives an estate after tax of {{money:17014380,55501552,2066}}.\n\nIn the simulated futures, savings last on all 1,000 paths with or without conversions. For the first option, the 10th to 90th percentile estate after tax runs from {{money:6438585,21002908,2066}} to {{money:30748357,100302302,2066}}.\n\nNothing has changed in the plan. If you want one of these as a schedule, name it and I'll build the card for you to accept or reject.",
+      "cards": [],
+      "tiers": [
+        "small",
+        "strong"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "dates-now",
+      "message": "We are 51 and 52 and we both retire in January 2027. Today we spend $300 a month on utilities and $1,500 a month on groceries.",
+      "pass": true,
+      "reply": "I've proposed cards for both of your birth years (approximate, January births, with the 51 on person 1 and the 52 on person 2), both retirement dates in January 2027, the Utilities line and the Groceries line, all starting this month.\n\nWhat do you want the years after work to hold, and what do you plan to spend your time and money on?",
+      "cards": [
+        {
+          "title": "Person 1: age 51, retiring January 2027",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "household.people[0]",
+              "new": {
+                "id": "person1",
+                "label": "Person 1",
+                "birth": {
+                  "year": 1975,
+                  "month": 1
+                },
+                "retirement": {
+                  "year": 2027,
+                  "month": 1
+                },
+                "longevityAge": 95
+              }
+            }
+          ]
+        },
+        {
+          "title": "Person 2: age 52, retiring January 2027",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "household.people[1]",
+              "new": {
+                "id": "person2",
+                "label": "Person 2",
+                "birth": {
+                  "year": 1974,
+                  "month": 1
+                },
+                "retirement": {
+                  "year": 2027,
+                  "month": 1
+                },
+                "longevityAge": 95
+              }
+            }
+          ]
+        },
+        {
+          "title": "Utilities: $300 a month",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "budget[0]",
+              "new": {
+                "id": "utilities",
+                "label": "Utilities",
+                "category": "utilities",
+                "amount": 300,
+                "frequency": "monthly",
+                "start": {
+                  "year": 2026,
+                  "month": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "Groceries: $1,500 a month",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "budget[1]",
+              "new": {
+                "id": "groceries",
+                "label": "Groceries",
+                "category": "groceries",
+                "amount": 1500,
+                "frequency": "monthly",
+                "start": {
+                  "year": 2026,
+                  "month": 11
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "pay-to-retirement",
+      "message": "We are 51 and 52 and we both retire in January 2027. This year I earn $110k and my wife earns $200k.",
+      "pass": true,
+      "reply": "I've made cards for both of you: ages 51 and 52 (birth months are approximate, set to January), retirement in January 2027, and this year's pay, which runs until your retirement month. Before the numbers: what do you want retirement to look like? When would you like to stop working, and what do you want to do with the time?",
+      "cards": [
+        {
+          "title": "You: age 51, retiring January 2027",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "household.people[0]",
+              "new": {
+                "id": "p1",
+                "label": "You",
+                "birth": {
+                  "year": 1975,
+                  "month": 1
+                },
+                "retirement": {
+                  "year": 2027,
+                  "month": 1
+                },
+                "longevityAge": 95
+              }
+            }
+          ]
+        },
+        {
+          "title": "Your wife: age 52, retiring January 2027",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "household.people[1]",
+              "new": {
+                "id": "p2",
+                "label": "Your wife",
+                "birth": {
+                  "year": 1974,
+                  "month": 1
+                },
+                "retirement": {
+                  "year": 2027,
+                  "month": 1
+                },
+                "longevityAge": 95
+              }
+            }
+          ]
+        },
+        {
+          "title": "Your pay this year: $110k until January 2027",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "income[0]",
+              "new": {
+                "id": "inc-p1-pay",
+                "label": "Your pay",
+                "ownerId": "p1",
+                "kind": "work",
+                "amountPerYear": 110000,
+                "from": {
+                  "year": 2026,
+                  "month": 11
+                },
+                "to": {
+                  "year": 2027,
+                  "month": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "Your wife's pay this year: $200k until January 2027",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "income[1]",
+              "new": {
+                "id": "inc-p2-pay",
+                "label": "Your wife's pay",
+                "ownerId": "p2",
+                "kind": "work",
+                "amountPerYear": 200000,
+                "from": {
+                  "year": 2026,
+                  "month": 11
+                },
+                "to": {
+                  "year": 2027,
+                  "month": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    },
+    {
+      "id": "cost-from-event",
+      "message": "We are 51 and 52 and we both retire in January 2027. Once we retire we will pay $400 a month for a gym membership.",
+      "pass": true,
+      "reply": "I've put three cards up for you to accept: Person 1 (born about 1975) and Person 2 (born about 1974), both retiring in January 2027, and a gym membership line starting then. The birth years are estimates from your ages, with January as the month.\n\nBefore the numbers: what do you want retirement to look like beyond stopping work in January 2027, and what do you want to do with the time?",
+      "cards": [
+        {
+          "title": "Person 1: born about 1975, retires January 2027",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "household.people[0]",
+              "new": {
+                "id": "person-1",
+                "label": "Person 1",
+                "birth": {
+                  "year": 1975,
+                  "month": 1
+                },
+                "retirement": {
+                  "year": 2027,
+                  "month": 1
+                },
+                "longevityAge": 95
+              }
+            }
+          ]
+        },
+        {
+          "title": "Person 2: born about 1974, retires January 2027",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "household.people[1]",
+              "new": {
+                "id": "person-2",
+                "label": "Person 2",
+                "birth": {
+                  "year": 1974,
+                  "month": 1
+                },
+                "retirement": {
+                  "year": 2027,
+                  "month": 1
+                },
+                "longevityAge": 95
+              }
+            }
+          ]
+        },
+        {
+          "title": "Gym membership: $400 a month from retirement",
+          "planId": "plan-cards-empty",
+          "changes": [
+            {
+              "path": "budget[0]",
+              "new": {
+                "id": "gym-membership",
+                "label": "Gym membership",
+                "category": "leisure",
+                "amount": 400,
+                "frequency": "monthly",
+                "start": {
+                  "year": 2027,
+                  "month": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tiers": [
+        "small"
+      ],
+      "failures": [],
+      "failure": null
+    }
+  ]
+}

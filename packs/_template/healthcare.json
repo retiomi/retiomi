@@ -1,0 +1,216 @@
+{
+  "validUntil": "2027-01-01",
+  "system": "aca-marketplace",
+  "marketplace": {
+    "ratingAreas": [
+      {
+        "id": "xx-yy-1",
+        "name": "Rating area 1",
+        "counties": [
+          "county name"
+        ],
+        "zips": [
+          "00000"
+        ]
+      }
+    ],
+    "ageCurve": {
+      "points": [
+        {
+          "age": 21,
+          "factor": 1
+        },
+        {
+          "age": 64,
+          "factor": 3
+        }
+      ],
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01"
+    },
+    "plans": [
+      {
+        "id": "plan-id",
+        "issuer": "Issuer name",
+        "metal": "silver",
+        "ratingAreaId": "xx-yy-1",
+        "year": 2026,
+        "baseRate21": {
+          "value": 400,
+          "source": "PLACEHOLDER: publisher and title",
+          "sourceUrl": "https://example.com/replace-me",
+          "licence": "CC-BY-4.0",
+          "asOf": "2026-01-01",
+          "note": "PLACEHOLDER: optional note, delete or replace"
+        },
+        "tobaccoFactor": 1,
+        "deductible": 5000,
+        "oopMax": 9000,
+        "oopMaxFamily": 18000,
+        "benchmark": true
+      }
+    ]
+  },
+  "subsidy": {
+    "fpl": {
+      "rows": [
+        {
+          "year": 2026,
+          "base": 15000,
+          "perAdditionalPerson": 5000
+        }
+      ],
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0"
+    },
+    "laws": [
+      {
+        "lawAsOf": "2026-01-01",
+        "label": "Law label",
+        "appliesFromYear": 2026,
+        "appliesToYear": null,
+        "eligibilityCliffFplPct": 400,
+        "applicablePercentage": [
+          {
+            "fplFrom": 100,
+            "fplTo": 400,
+            "pctFrom": 2,
+            "pctTo": 9.5
+          }
+        ],
+        "source": "PLACEHOLDER: publisher and title",
+        "sourceUrl": "https://example.com/replace-me",
+        "licence": "CC-BY-4.0"
+      }
+    ]
+  },
+  "medicare": {
+    "premiums": [
+      {
+        "year": 2026,
+        "partB": {
+          "value": 200,
+          "source": "PLACEHOLDER: publisher and title",
+          "sourceUrl": "https://example.com/replace-me",
+          "licence": "CC-BY-4.0",
+          "asOf": "2026-01-01",
+          "note": "PLACEHOLDER: optional note, delete or replace"
+        },
+        "partBDeductible": {
+          "value": 280,
+          "source": "PLACEHOLDER: publisher and title",
+          "sourceUrl": "https://example.com/replace-me",
+          "licence": "CC-BY-4.0",
+          "asOf": "2026-01-01",
+          "note": "PLACEHOLDER: optional note, delete or replace"
+        },
+        "partDBase": {
+          "value": 40,
+          "source": "PLACEHOLDER: publisher and title",
+          "sourceUrl": "https://example.com/replace-me",
+          "licence": "CC-BY-4.0",
+          "asOf": "2026-01-01",
+          "note": "PLACEHOLDER: optional note, delete or replace"
+        }
+      }
+    ],
+    "irmaa": [
+      {
+        "year": 2026,
+        "filing": "single",
+        "magiUpTo": null,
+        "partBMonthly": 200,
+        "partDSurcharge": 0
+      },
+      {
+        "year": 2026,
+        "filing": "marriedJoint",
+        "magiUpTo": null,
+        "partBMonthly": 200,
+        "partDSurcharge": 0
+      }
+    ],
+    "medigap": [
+      {
+        "letter": "G",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "monthly": {
+          "value": 150,
+          "source": "PLACEHOLDER: publisher and title",
+          "sourceUrl": "https://example.com/replace-me",
+          "licence": "CC-BY-4.0",
+          "asOf": "2026-01-01",
+          "note": "PLACEHOLDER: optional note, delete or replace"
+        }
+      }
+    ],
+    "eligibilityAge": 65
+  },
+  "utilisation": {
+    "rows": [
+      {
+        "band": "good",
+        "annualOopExpected": {
+          "value": 1000,
+          "source": "PLACEHOLDER: publisher and title",
+          "sourceUrl": "https://example.com/replace-me",
+          "licence": "CC-BY-4.0",
+          "asOf": "2026-01-01",
+          "note": "PLACEHOLDER: optional note, delete or replace"
+        },
+        "annualOopLow": 300,
+        "annualOopHigh": 3000,
+        "ltcRisk": "low"
+      },
+      {
+        "band": "managed",
+        "annualOopExpected": {
+          "value": 3000,
+          "source": "PLACEHOLDER: publisher and title",
+          "sourceUrl": "https://example.com/replace-me",
+          "licence": "CC-BY-4.0",
+          "asOf": "2026-01-01",
+          "note": "PLACEHOLDER: optional note, delete or replace"
+        },
+        "annualOopLow": 1000,
+        "annualOopHigh": 8000,
+        "ltcRisk": "medium"
+      },
+      {
+        "band": "complex",
+        "annualOopExpected": {
+          "value": 8000,
+          "source": "PLACEHOLDER: publisher and title",
+          "sourceUrl": "https://example.com/replace-me",
+          "licence": "CC-BY-4.0",
+          "asOf": "2026-01-01",
+          "note": "PLACEHOLDER: optional note, delete or replace"
+        },
+        "annualOopLow": 3000,
+        "annualOopHigh": 18000,
+        "ltcRisk": "high"
+      }
+    ],
+    "costIndexNote": "PLACEHOLDER: how the cost index was applied"
+  },
+  "privateIntl": {
+    "byAge": [
+      {
+        "ageFrom": 50,
+        "ageTo": 64,
+        "monthly": {
+          "value": 300,
+          "source": "PLACEHOLDER: publisher and title",
+          "sourceUrl": "https://example.com/replace-me",
+          "licence": "CC-BY-4.0",
+          "asOf": "2026-01-01",
+          "note": "PLACEHOLDER: optional note, delete or replace"
+        }
+      }
+    ]
+  }
+}

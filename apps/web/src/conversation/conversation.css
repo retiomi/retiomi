@@ -1,0 +1,181 @@
+/* The conversation panel: a chat layout that fills the middle panel. Header, a scrolling message list, and a
+   footer (banners, the tray of waiting cards, the composer) that never scrolls away (design 5.1). Tokens only. */
+
+.conversation {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+}
+
+/* Header */
+.conv-header { display: flex; align-items: center; gap: var(--space-3); flex: none; padding: 0 0 var(--space-3); border-bottom: 1px solid var(--color-line); min-width: 0; }
+.conv-header h3 { margin: 0; font-size: var(--text-lg); flex: none; }
+.conv-header .spacer { flex: 1; }
+@container (max-width: 440px) {
+  .conv-header { flex-wrap: wrap; row-gap: var(--space-2); }
+  .conv-header .scope-pill { order: 3; }
+}
+.scope-pill {
+  font-size: var(--text-sm); color: var(--color-ink); background: var(--color-bg-tint);
+  border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+
+/* Message list: 16px text capped at the reading measure; 16px between messages, more around a turn's replies. */
+.conv-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: var(--space-5) var(--space-1) var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); overscroll-behavior: contain; }
+.conv-body .message { max-width: min(100%, var(--measure)); margin: 0; font-size: var(--text-md); }
+.conv-body .message p { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.conv-body .message p + p { margin-top: var(--space-3); }
+/* A reply is paragraphs and lists (issue 188); its lists look like the opening message's steps. */
+.conv-body .message .reply-text { overflow-wrap: anywhere; }
+.conv-body .message .reply-text + .reply-text, .conv-body .message .reply-text > * + .reply-list, .conv-body .message .reply-text > .reply-list + * { margin-top: var(--space-3); }
+.conv-body .message .reply-list { margin: 0; padding-left: var(--space-5); line-height: 1.6; }
+.conv-body .message .reply-list li + li { margin-top: var(--space-1); }
+.conv-body .message .reply-list .reply-list { margin-top: var(--space-1); }
+.conv-body .message.user { align-self: flex-end; max-width: min(88%, var(--measure)); background: var(--color-primary-50); border-radius: var(--radius-card) var(--radius-card) var(--space-1) var(--radius-card); padding: var(--space-3) var(--space-4); }
+.conv-body .message.user + .message.assistant, .conv-body .message.assistant + .message.user { margin-top: var(--space-2); }
+.conv-body .message.assistant { align-self: flex-start; }
+.conv-body .message.event { align-self: center; font-size: var(--text-sm); color: var(--color-muted); max-width: 100%; }
+.conv-body .note { align-self: stretch; font-size: var(--text-sm); color: var(--color-muted); padding: 0 0 0 var(--space-3); border-left: 2px solid var(--color-line); max-width: var(--measure); }
+.conv-body .note p { margin: 0; }
+.conv-body .note p + p { margin-top: var(--space-1); }
+.conv-body .note summary { cursor: pointer; min-height: var(--control-h-small); display: list-item; }
+.conv-body .note ul { margin: var(--space-1) 0 0; padding-left: var(--space-4); }
+
+/* An accepted card stays in the chat as a settled line: a tick and "Added to plan", the way to see it, and Undo. */
+.accepted-group { display: grid; gap: 0; align-self: stretch; max-width: var(--measure); padding: var(--space-1) 0 var(--space-1) var(--space-3); border-left: 3px solid var(--color-primary-700); }
+.accepted-group .note { border-left: 0; padding: 0; color: var(--color-ink); font-size: var(--text-md); }
+.accepted-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); }
+.accepted-actions .btn { padding: 0 var(--space-2); text-decoration: underline; text-underline-offset: 2px; font-weight: var(--weight-regular); }
+.accepted-status { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-ink); margin-right: var(--space-2); }
+.accepted-status .tick { width: 18px; height: 18px; border-radius: 50%; background: var(--color-primary-700); position: relative; flex: none; }
+.accepted-status .tick::after { content: ""; position: absolute; left: 6px; top: 3px; width: 4px; height: 8px; border-right: 2px solid var(--color-primary-50); border-bottom: 2px solid var(--color-primary-50); transform: rotate(45deg); }
+.accepted-group[data-undone="true"] .accepted-status { font-weight: var(--weight-regular); color: var(--color-muted); }
+
+/* Suggested replies: real buttons, 44px, accent text on the page background (design 5.14 to 5.16). */
+.replies { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.quick-replies { align-self: flex-start; margin-top: 0; max-width: var(--measure); }
+.reply {
+  min-height: var(--control-h); padding: var(--space-2) var(--space-4); border: 1px solid var(--color-primary-700); color: var(--color-primary-700); background: var(--color-bg);
+  border-radius: var(--radius-card); font-size: var(--text-md); font-weight: var(--weight-semibold); line-height: 1.3; cursor: pointer; text-align: left;
+}
+.reply:hover { background: var(--color-primary-50); border-color: var(--color-accent-500); }
+.reply:first-child:not(:disabled) { background: var(--color-primary-50); }
+.reply:disabled { opacity: 0.55; cursor: default; }
+
+.thinking { display: inline-flex; gap: var(--space-1); align-items: center; align-self: flex-start; padding: var(--space-2) 0; }
+.thinking .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent-500); opacity: 0.35; animation: conv-pulse 1.2s infinite ease-in-out; }
+.thinking .dot:nth-child(3) { animation-delay: 0.2s; }
+.thinking .dot:nth-child(4) { animation-delay: 0.4s; }
+@keyframes conv-pulse { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .thinking .dot { animation: none; opacity: 0.7; } }
+
+/* Footer: banners, tray, composer */
+.conv-footer { flex: none; display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-line); min-width: 0; }
+.conv-banner {
+  display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; font-size: var(--text-sm); line-height: 1.4;
+  padding: var(--space-3); border-left: 4px solid var(--color-caution); border-radius: var(--radius-button); background: var(--color-caution-50);
+}
+.conv-banner[role="alert"] { border-left-color: var(--color-negative); background: var(--color-negative-50); }
+.conv-banner > span { flex: 1 1 200px; min-width: 0; }
+.conv-banner .btn { flex: none; }
+
+/* The tray: pending cards, visibly unsettled (accent edge, "Waiting for your answer"), apart from the settled lines. */
+.tray { display: flex; flex-direction: column; min-height: 0; border-radius: var(--radius-card); background: var(--color-accent-50); border: 1px solid var(--color-accent-500); }
+.tray-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); flex: none; }
+.tray-head .spacer { flex: 1; }
+.tray-title { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-accent-700); }
+.tray-list { overflow-y: auto; overflow-x: hidden; min-height: 0; max-height: 45vh; max-height: 45cqh; padding: 0 var(--space-2) var(--space-2); display: flex; flex-direction: column; gap: var(--space-2); overscroll-behavior: contain; }
+
+.tray-card { background: var(--color-bg); border: 1px solid var(--color-line); border-left: 4px solid var(--color-accent-500); border-radius: var(--radius-button); padding: var(--space-3) var(--space-4); margin: 0; min-width: 0; box-shadow: var(--shadow-card); }
+.tray-card-kicker { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0 0 var(--space-1); font-size: var(--text-sm); color: var(--color-muted); }
+.tray-card-kicker .impact { color: var(--color-ink); font-weight: var(--weight-semibold); }
+.tray-card-title { margin: 0 0 var(--space-2); font-size: var(--text-md); font-weight: var(--weight-semibold); line-height: 1.3; overflow-wrap: anywhere; }
+.tray-card .changes { list-style: none; margin: 0; padding: 0; font-size: var(--text-md); }
+.tray-card .change { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); line-height: 1.5; min-width: 0; }
+.tray-card .change-label { color: var(--color-muted); }
+.tray-card .change-values { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; font-variant-numeric: tabular-nums; }
+.tray-card .old { color: var(--color-muted); text-decoration: line-through; }
+.tray-card .arrow { color: var(--color-muted); }
+.tray-card .new { color: var(--color-ink); }
+.tray-card .quote { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-muted); font-style: italic; overflow-wrap: anywhere; }
+.tray-card .proposer { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+.tray-card-why { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-muted); overflow-wrap: anywhere; }
+.tray-card-link { display: inline; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--color-primary-700); text-decoration: underline; text-underline-offset: 2px; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.tray-card-link:hover { text-decoration-thickness: 2px; }
+.tray-card-foot { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap; }
+
+/* Composer: one box holding the text and Send, on the panel's left edge, always in view (design 5.1). */
+.composer {
+  display: flex; gap: var(--space-2); align-items: flex-end; min-width: 0; padding: var(--space-1); border: 1px solid var(--color-muted);
+  border-radius: var(--radius-card); background: var(--color-bg);
+}
+.composer:focus-within { border-color: var(--color-primary-500); box-shadow: var(--focus-ring); }
+.composer textarea { flex: 1; min-width: 0; resize: none; min-height: var(--control-h); max-height: 160px; line-height: 1.5; border: 0; background: transparent; padding: var(--space-2) var(--space-3); font-size: var(--text-md); }
+.composer textarea:focus-visible { outline: none; }
+.composer .btn { flex: none; }
+.conv-notes { display: flex; justify-content: space-between; gap: var(--space-1) var(--space-3); flex-wrap: wrap; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.4; }
+.conv-notes .allowance { white-space: nowrap; }
+
+/* Settings and the interview form inside the body: full width, no stray card margin */
+.conv-body > .settings { margin: 0; }
+.conv-body .interview { max-width: var(--measure); }
+.conv-body .interview .question-text { font-weight: var(--weight-semibold); }
+
+@media (max-width: 839px) {
+  .conv-body { padding-top: var(--space-4); }
+  .conv-body .message.user { max-width: 92%; }
+  .tray-list { max-height: 40vh; max-height: 40cqh; }
+}
+
+/* The intake guide strip: one line closed (the step and its count), the step's checklist and every step open. */
+.guide { flex: none; border-radius: var(--radius-card); background: var(--color-warm); border-left: 4px solid var(--color-accent-500); padding: var(--space-2) var(--space-3); font-size: var(--text-sm); min-width: 0; }
+.guide summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); min-height: var(--control-h-small); list-style: none; }
+.guide summary::before { content: '▸'; color: var(--color-muted); }
+.guide[open] summary::before { content: '▾'; }
+.guide summary::-webkit-details-marker { display: none; }
+.guide-count { color: var(--color-muted); }
+.guide-title { color: var(--color-accent-700); font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
+.guide-current { margin: var(--space-2) 0; }
+.guide-goal { margin: 0 0 var(--space-2); color: var(--color-ink); }
+.guide-ready-head { margin: 0; color: var(--color-muted); }
+.guide-ready { margin: var(--space-1) 0 var(--space-2); padding-left: var(--space-4); color: var(--color-ink); }
+.guide-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.guide-steps { margin: var(--space-2) 0 0; padding-left: var(--space-4); max-height: 30cqh; overflow-y: auto; }
+.guide-steps li { display: list-item; }
+.guide-steps li > span { display: inline-flex; }
+.guide-step-title { margin-right: var(--space-2); }
+.guide-step-status { color: var(--color-muted); }
+.guide-steps li[data-status='todo'] .guide-step-status { color: var(--color-caution); font-weight: var(--weight-semibold); }
+.guide-steps li[data-status='done'] .guide-step-status { color: var(--color-positive); }
+.guide-steps li[data-status='done'] .guide-step-status::before { content: '✓ '; }
+.guide-steps li[aria-current='step'] .guide-step-title { font-weight: var(--weight-semibold); }
+
+.settings-subhead { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-sm); }
+.key-statements { margin: 0 0 var(--space-3); padding-left: 1.2em; display: grid; gap: var(--space-1); font-size: var(--text-sm); color: var(--color-ink); }
+
+/* The opening's three steps */
+.conv-body .message .welcome-steps { margin: var(--space-2) 0 var(--space-3); padding-left: var(--space-5); line-height: 1.6; }
+.conv-body .message .welcome-steps li + li { margin-top: var(--space-1); }
+
+/* The statement upload sheet (Decision 93): a modal dialog over the conversation; one column at phone width. */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / 40%); display: grid; place-items: center; padding: var(--space-3); }
+.sheet { background: var(--color-bg); color: var(--color-ink); border-radius: var(--radius-card); padding: var(--space-5); width: min(100%, 40rem); max-height: 100%; overflow-y: auto; overflow-x: hidden; display: grid; gap: var(--space-3); }
+.sheet h2 { margin: 0; font-size: var(--text-lg); }
+.sheet .dropzone { display: grid; gap: var(--space-2); border: 1px dashed var(--color-line); border-radius: var(--radius-card); padding: var(--space-4); }
+.sheet .dropzone input { max-width: 100%; }
+.sheet .file-states, .sheet .upload-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.sheet .file-states li, .sheet .upload-cards li { overflow-wrap: anywhere; }
+.sheet .file-name { font-weight: var(--weight-semibold); }
+.sheet .upload-cards li { display: grid; gap: var(--space-1); padding: var(--space-2) 0; border-top: 1px solid var(--color-line); }
+.sheet .upload-cards select { min-height: var(--control-h); max-width: 100%; }
+.sheet .warning { margin: 0; font-size: var(--text-sm); }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* copy buttons (issue 73) */
+/* an icon alone at rest, at least 44x44 (rule 6.3); the result word sits beside it (issue 108) */
+.btn.quiet.copy { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-width: 44px; min-height: 44px; font-size: var(--text-sm); }
+.conv-body .message .copy { display: flex; width: fit-content; margin-top: var(--space-2); }
+.conv-body .message.user .copy { margin-left: auto; }

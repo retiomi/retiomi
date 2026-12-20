@@ -1,0 +1,27 @@
+{
+  "validUntil": "2027-01-01",
+  "homeCareMonthly": {
+    "value": 6000,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "assistedLivingMonthly": {
+    "value": 5000,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "nursingPrivateMonthly": {
+    "value": 10000,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  }
+}

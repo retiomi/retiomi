@@ -1,0 +1,14 @@
+{
+  "id": "us/ca/fremont",
+  "name": "Fremont, California",
+  "country": "us",
+  "region": "ca",
+  "parentId": "us/ca",
+  "currency": "USD",
+  "asOf": "2026-11-02",
+  "maintainers": [
+    "maintainer"
+  ],
+  "licence": "project-authored-CC-BY-4.0",
+  "county": "alameda"
+}

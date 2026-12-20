@@ -1,0 +1,137 @@
+{
+  "validUntil": "2028-12-31",
+  "jurisdiction": "fx",
+  "level": "national",
+  "indexBracketsAfterLastYear": true,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": 10000,
+            "rate": 10
+          },
+          {
+            "upTo": 50000,
+            "rate": 20
+          },
+          {
+            "upTo": null,
+            "rate": 30
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 20000,
+            "rate": 10
+          },
+          {
+            "upTo": 100000,
+            "rate": 20
+          },
+          {
+            "upTo": null,
+            "rate": 30
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 10000,
+            "rate": 10
+          },
+          {
+            "upTo": 50000,
+            "rate": 20
+          },
+          {
+            "upTo": null,
+            "rate": 30
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 15000,
+            "rate": 10
+          },
+          {
+            "upTo": 75000,
+            "rate": 20
+          },
+          {
+            "upTo": null,
+            "rate": 30
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 15000,
+        "marriedJoint": 30000,
+        "marriedSeparate": 15000,
+        "headOfHousehold": 22500
+      },
+      "additionalSeniorDeduction": {
+        "single": 2000,
+        "marriedJoint": 4000,
+        "marriedSeparate": 2000,
+        "headOfHousehold": 3000
+      },
+      "capitalGainsBrackets": {
+        "single": [
+          {
+            "upTo": 48000,
+            "rate": 0
+          },
+          {
+            "upTo": null,
+            "rate": 15
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 96000,
+            "rate": 0
+          },
+          {
+            "upTo": null,
+            "rate": 15
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 48000,
+            "rate": 0
+          },
+          {
+            "upTo": null,
+            "rate": 15
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 64000,
+            "rate": 0
+          },
+          {
+            "upTo": null,
+            "rate": 15
+          }
+        ]
+      },
+      "netInvestmentIncomeTax": {
+        "rate": 3.8,
+        "threshold": {
+          "single": 200000,
+          "marriedJoint": 250000,
+          "marriedSeparate": 125000,
+          "headOfHousehold": 200000
+        }
+      },
+      "socialSecurityBenefits": "federal-formula",
+      "retirementIncome": "ordinary",
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0"
+    }
+  ]
+}

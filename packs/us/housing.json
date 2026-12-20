@@ -1,0 +1,22 @@
+{
+  "validUntil": "2028-12-31",
+  "sectionsValidUntil": {
+    "insuranceAnnual": "2027-12-31"
+  },
+  "maintenancePctOfValue": {
+    "value": 1,
+    "source": "Planning convention set by the project: a home's upkeep and repairs are counted as one percent of its value a year. No government source publishes a share of value; the national housing survey linked here reports what owners spend on routine maintenance",
+    "sourceUrl": "https://www.census.gov/programs-surveys/ahs.html",
+    "asOf": "2026-11-12",
+    "licence": "project-authored-CC-BY-4.0",
+    "note": "A stand-in used only when the household has given no upkeep figure for a home and no nearer pack carries one. The household's own figure replaces it."
+  },
+  "insuranceAnnual": {
+    "value": 1451,
+    "source": "U.S. Census Bureau, American Community Survey 2025 1-Year Estimates, table B25141 Homeowners Insurance Costs by Mortgage Status (Yearly), United States",
+    "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25141.dat",
+    "asOf": "2026-10-29",
+    "licence": "public-domain-us-gov",
+    "note": "Median yearly premium of all owner-occupied homes, with and without a mortgage, interpolated within the table's cost bands. Fire, hazard and flood insurance as owners report it; condominiums and mobile homes are included."
+  }
+}

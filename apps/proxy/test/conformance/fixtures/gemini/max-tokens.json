@@ -1,0 +1,28 @@
+{
+  "provider": "gemini",
+  "transcript": "max-tokens",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "The fill-to-bracket helper starts from the household's other income for the year, then finds the top of the named federal bracket and"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "MAX_TOKENS",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 31,
+      "candidatesTokenCount": 40,
+      "totalTokenCount": 71
+    },
+    "modelVersion": "gemini-3.1-pro-preview",
+    "responseId": "resp-gemini"
+  }
+}

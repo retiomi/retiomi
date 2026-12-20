@@ -1,0 +1,54 @@
+{
+  "validUntil": "2028-12-31",
+  "rows": [
+    {
+      "assetClass": "us-equity",
+      "nominalMeanPct": 10,
+      "realMeanPct": 7,
+      "deviationPct": 18,
+      "periodFrom": 1926,
+      "periodTo": 2025,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0"
+    },
+    {
+      "assetClass": "bonds",
+      "nominalMeanPct": 5,
+      "realMeanPct": 2,
+      "deviationPct": 6,
+      "periodFrom": 1926,
+      "periodTo": 2025,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0"
+    },
+    {
+      "assetClass": "cash",
+      "nominalMeanPct": 3,
+      "realMeanPct": 0.3,
+      "deviationPct": 1,
+      "periodFrom": 1926,
+      "periodTo": 2025,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0"
+    }
+  ],
+  "presets": [
+    {
+      "id": "equity-80",
+      "label": "Eighty percent equity",
+      "equitySharePct": 80,
+      "nominalMeanPct": 7.5,
+      "deviationPct": 12
+    },
+    {
+      "id": "cash",
+      "label": "Cash",
+      "equitySharePct": 0,
+      "nominalMeanPct": 3,
+      "deviationPct": 0.5
+    }
+  ]
+}

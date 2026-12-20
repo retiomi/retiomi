@@ -1,0 +1,14 @@
+{
+  "id": "us/fl/miami",
+  "name": "Miami, Florida",
+  "country": "us",
+  "region": "fl",
+  "parentId": "us/fl",
+  "currency": "USD",
+  "asOf": "2026-11-07",
+  "maintainers": [
+    "maintainer"
+  ],
+  "licence": "project-authored-CC-BY-4.0",
+  "county": "miami-dade"
+}

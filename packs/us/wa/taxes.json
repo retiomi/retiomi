@@ -1,0 +1,122 @@
+{
+  "validUntil": "2027-12-31",
+  "jurisdiction": "us-wa",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": true,
+  "years": [
+    {
+      "year": 2025,
+      "brackets": {
+        "single": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 0,
+        "marriedJoint": 0,
+        "marriedSeparate": 0,
+        "headOfHousehold": 0
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "exempt",
+      "realEstateGainsExempt": true,
+      "capitalGainsExcise": {
+        "standardDeduction": 278000,
+        "deductionAsOfYear": 2025,
+        "deductionIndexed": true,
+        "brackets": [
+          {
+            "upTo": 1000000,
+            "rate": 7
+          },
+          {
+            "upTo": null,
+            "rate": 9.9
+          }
+        ],
+        "creditAgainstIncomeTax": true
+      },
+      "source": "RCW 82.87 (capital gains tax, ch. 196 Laws of 2021, amended by ESSB 5813, ch. 421 Laws of 2025): 7% on an individual's Washington capital gains from the sale or exchange of long-term capital assets, and from tax year 2025 an additional 2.9% on Washington capital gains over $1,000,000 (RCW 82.87.040). Real estate and assets in retirement accounts are exempt (RCW 82.87.050). One standard deduction per individual, or combined for spouses or domestic partners whether they file jointly or separately (RCW 82.87.060), adjusted for inflation each year under RCW 82.87.150: $278,000 for 2025 (Department of Revenue); the 2026 amount was not yet published on 2026-11-06, so the engine indexes the 2025 amount by general inflation. The $1,000,000 threshold is not indexed. Washington levies no tax on wages, pensions, retirement distributions, interest, dividends or short-term gains before 2028. Not modelled: the charitable and family-business deductions, capital losses.",
+      "sourceUrl": "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax",
+      "licence": "gov-open-data"
+    },
+    {
+      "year": 2028,
+      "brackets": {
+        "single": [
+          {
+            "upTo": null,
+            "rate": 9.9
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": null,
+            "rate": 9.9
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": null,
+            "rate": 9.9
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": null,
+            "rate": 9.9
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 1000000,
+        "marriedJoint": 1000000,
+        "marriedSeparate": 1000000,
+        "headOfHousehold": 1000000
+      },
+      "socialSecurityBenefits": "federal-formula",
+      "retirementIncome": "ordinary",
+      "realEstateGainsExempt": true,
+      "capitalGainsExcise": {
+        "standardDeduction": 278000,
+        "deductionAsOfYear": 2025,
+        "deductionIndexed": true,
+        "brackets": [
+          {
+            "upTo": 1000000,
+            "rate": 7
+          },
+          {
+            "upTo": null,
+            "rate": 9.9
+          }
+        ],
+        "creditAgainstIncomeTax": true
+      },
+      "source": "ESSB 6346, ch. 238 Laws of 2026 (signed 2026-03-30), Final Bill Report: from January 1, 2028 a 9.90% tax on Washington taxable income, individuals only. Base income starts from federal AGI, excludes all long-term capital gains and adds back the net long-term gains subject to the capital gains tax together with that tax's standard deduction (so real-estate gains stay out). Standard deduction $1,000,000 per individual, or combined for spouses or domestic partners whether they file jointly or separately, adjusted for inflation beginning with taxes collected in 2030 and every second year after (the engine indexes it every year after 2028 by general inflation). A credit is allowed for Washington capital gains tax paid on gains taxed under the act (the engine credits the excise up to the income tax, so the household pays the larger of the two). Taxable pensions and the taxable share of benefits stay in base income as they are in federal AGI. A constitutional challenge was filed in April 2026 and the repeal initiative was on the November 2026 ballot; the table follows the law as enacted. The capital gains tax of RCW 82.87 continues unchanged. Not modelled: the deduction for interest on federal obligations, the $100,000 charitable deduction, part-year residence.",
+      "sourceUrl": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/6346-S.E%20SBR%20FBR%2026.pdf",
+      "licence": "gov-open-data"
+    }
+  ]
+}

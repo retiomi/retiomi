@@ -1,0 +1,100 @@
+{
+  "validUntil": "2027-03-31",
+  "official": {
+    "value": 2.75,
+    "source": "U.S. Bureau of Labor Statistics, CPI-U U.S. city average, West region, All items (series CUUR0400SA0), not seasonally adjusted, December index levels",
+    "sourceUrl": "https://data.bls.gov/timeseries/CUUR0400SA0",
+    "asOf": "2026-01-13",
+    "licence": "public-domain-us-gov",
+    "note": "West census region CPI-U. Average annual change, December 2005 to December 2025 (20 years), computed as the geometric mean of the index ratio. BLS publishes no statewide California CPI."
+  },
+  "series": {
+    "general": {
+      "points": [
+        {
+          "year": 2006,
+          "pct": 3.1
+        },
+        {
+          "year": 2007,
+          "pct": 4.14
+        },
+        {
+          "year": 2008,
+          "pct": -0.02
+        },
+        {
+          "year": 2009,
+          "pct": 2.15
+        },
+        {
+          "year": 2010,
+          "pct": 1.26
+        },
+        {
+          "year": 2011,
+          "pct": 2.72
+        },
+        {
+          "year": 2012,
+          "pct": 1.71
+        },
+        {
+          "year": 2013,
+          "pct": 1.75
+        },
+        {
+          "year": 2014,
+          "pct": 1.27
+        },
+        {
+          "year": 2015,
+          "pct": 1.81
+        },
+        {
+          "year": 2016,
+          "pct": 2.5
+        },
+        {
+          "year": 2017,
+          "pct": 3.14
+        },
+        {
+          "year": 2018,
+          "pct": 3.06
+        },
+        {
+          "year": 2019,
+          "pct": 2.78
+        },
+        {
+          "year": 2020,
+          "pct": 1.47
+        },
+        {
+          "year": 2021,
+          "pct": 7.05
+        },
+        {
+          "year": 2022,
+          "pct": 6.25
+        },
+        {
+          "year": 2023,
+          "pct": 3.6
+        },
+        {
+          "year": 2024,
+          "pct": 2.5
+        },
+        {
+          "year": 2025,
+          "pct": 2.9
+        }
+      ],
+      "source": "U.S. Bureau of Labor Statistics, CPI-U U.S. city average, West region, All items (series CUUR0400SA0), not seasonally adjusted, December index levels; December-to-December percent change",
+      "sourceUrl": "https://data.bls.gov/timeseries/CUUR0400SA0",
+      "licence": "public-domain-us-gov"
+    }
+  }
+}

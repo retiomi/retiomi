@@ -1,0 +1,218 @@
+/* Forms: fields, groups, entity rows. Owned by the forms; tokens come from styles.css, rules from docs/design.md. */
+
+.form { --form-error: #b42318; }
+
+/* One column (3.2). A field is label, hint, error, then the box (3.1, 3.5, 3.16); the box's width matches the answer
+   (3.3). Fields sit 16px apart inside a group and groups 32px apart (2.2, 3.6). */
+.field-stack { display: flex; flex-direction: column; gap: var(--space-4); align-items: stretch; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.field > label { font-size: var(--text-md); font-weight: var(--weight-semibold); line-height: 1.4; color: var(--color-ink); }
+.field > label .optional { font-weight: var(--weight-regular); color: var(--color-muted); }
+.field .help { font-size: var(--text-sm); line-height: 1.45; color: var(--color-muted); max-width: var(--measure); }
+.field > label + .help { margin-top: calc(-1 * var(--space-1)); }
+/* the controls render their error after the box; the layout lifts it above the box, under the hint (3.16) */
+.field > .error { order: 1; }
+.field > :not(label):not(.help):not(.error) { order: 2; }
+.form .error, .field .error, [data-testid="return-table"] .error {
+  display: flex; align-items: flex-start; gap: var(--space-2); color: var(--form-error, #b42318); font-size: var(--text-md);
+  font-weight: var(--weight-semibold); line-height: 1.4;
+}
+.form .error::before, .field .error::before, [data-testid="return-table"] .error::before {
+  content: "!"; flex: none; width: 1.25em; height: 1.25em; margin-top: 0.05em; border-radius: 50%; background: currentColor;
+  color: var(--color-bg); font-size: var(--text-sm); line-height: 1.25em; text-align: center; font-weight: var(--weight-semibold);
+}
+.control.invalid, .control-group.invalid .control { border-color: var(--form-error, #b42318); border-width: 2px; }
+
+/* Widths by answer (3.3). The box carries 10px padding each side, a prefix or a suffix; ch is the digit width. */
+.field.w-short > .control { width: calc(6ch + var(--space-6)); max-width: 100%; }
+.field.w-percent > .control { width: calc(8ch + var(--space-6)); max-width: 100%; }
+.field.w-number > .control { width: calc(10ch + var(--space-6)); max-width: 100%; }
+.field.w-money > .control { width: calc(14ch + var(--space-6)); max-width: 100%; }
+.field.w-money.w-unit > .control { width: calc(14ch + var(--space-6) + var(--space-8)); }
+.field.w-text > .control, .field.w-text .inline > .control { width: calc(30ch + var(--space-5)); max-width: 100%; }
+.field.w-select > .control { width: calc(30ch + var(--space-6)); max-width: 100%; }
+.control.short { max-width: 100%; }
+.field.kind-yearMonth .control-group { gap: var(--space-2); }
+.control-group.yearmonth .control.select { width: calc(5ch + var(--space-7)); }
+.control-group.yearmonth .control.year { width: calc(6ch + var(--space-5)); }
+/* a year is a label, not a quantity: it reads from the left like the month beside it */
+.control.year > input { text-align: left; padding: 0 var(--space-3); }
+.control > input { font-variant-numeric: tabular-nums; }
+/* prefix and suffix never below the 14px floor (2.6) */
+.topic-forms .control .prefix, .topic-forms .control .suffix, [data-testid="scenario-form"] .control .suffix { font-size: var(--text-sm); }
+.control-group [data-role="open-ended"] { font-size: var(--text-sm); }
+
+/* Two fields that are one value share a row (3.2). A subgrid lines up their labels, hints, errors and boxes row by
+   row, so a hint under one label never pushes its neighbour's box out of line. In a narrow panel they stack. */
+.field-stack { container-type: inline-size; }
+.field-pair { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto auto auto; column-gap: var(--space-4); justify-content: start; }
+.field-pair > .field { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: var(--space-2); max-width: 100%; }
+.field-pair > .field > label { grid-row: 1; }
+.field-pair > .field > .help { grid-row: 2; margin-top: 0; }
+.field-pair > .field > .error { grid-row: 3; }
+.field-pair > .field > :not(label):not(.help):not(.error) { grid-row: 4; }
+@container (max-width: 28rem) {
+  .field-pair:not(.short-pair) { display: flex; flex-direction: column; gap: var(--space-4); }
+  .field-pair:not(.short-pair) > .field { display: flex; flex-direction: column; gap: var(--space-2); }
+}
+@container (max-width: 14rem) {
+  .field-pair.short-pair { display: flex; flex-direction: column; gap: var(--space-4); }
+  .field-pair.short-pair > .field { display: flex; flex-direction: column; gap: var(--space-2); }
+}
+.field-pair > .field.w-select > .control { width: calc(12ch + var(--space-7)); }
+
+/* Checkbox: the box and label on one 44px line, the hint under the label text. */
+.field.kind-boolean .check-field { display: flex; flex-direction: column; gap: 0; }
+.field.kind-boolean .check { min-height: var(--control-h); }
+.field.kind-boolean .check input[type="checkbox"] { width: 20px; height: 20px; }
+.field.kind-boolean .check-field .help { padding-left: calc(20px + var(--space-2)); }
+
+/* Groups: a sentence-case heading, 32px above (2.12, 3.6). */
+.field-group { border: 0; padding: 0; margin: var(--space-6) 0 0; min-width: 0; }
+.field-group > legend { padding: 0; margin: 0 0 var(--space-3); font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: 1.25; color: var(--color-ink); }
+
+/* "More options" (3.20): a plain disclosure, 44px tall, underlined so it reads as something to press (6.9). */
+details.advanced { margin-top: var(--space-5); }
+details.advanced > summary {
+  cursor: pointer; font-size: var(--text-md); color: var(--color-primary-700); font-weight: var(--weight-semibold); list-style: none;
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-h); text-decoration: underline;
+  text-underline-offset: 3px;
+}
+details.advanced > summary::-webkit-details-marker { display: none; }
+details.advanced > summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 120ms; }
+details.advanced[open] > summary::before { transform: rotate(45deg); }
+details.advanced > summary + * { margin-top: var(--space-3); }
+details.advanced .more-body { padding-left: var(--space-4); border-left: 2px solid var(--color-line); }
+details.advanced .more-body > .field-group:first-child { margin-top: 0; }
+
+.field.flash .control, .field.flash .check { animation: flash 2s ease-out; }
+.inline { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.order-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); max-width: calc(30ch + var(--space-8) * 3); }
+.order-list li { display: grid; grid-template-columns: var(--space-5) 1fr auto auto; gap: var(--space-2); align-items: center; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-button); background: var(--color-bg); }
+.order-list .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; }
+.order-rank { font-size: var(--text-sm); text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Cards in the preview: 24px inside on desktop, 16px on phone (2.5); one left edge for heading, text and fields (2.4). */
+.topic-forms > .card, [data-testid="scenario-form"], [data-testid="checklist"] { padding: var(--space-5); }
+.topic-forms > * + * { margin-top: var(--space-5); }
+.form-card > h3, .list-card > h3 { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); }
+.form-card > .intro, .list-card > .intro { margin-bottom: var(--space-4); max-width: var(--measure); }
+.form-card > h3 + .form { margin-top: var(--space-4); }
+.form-card > .form + .form, .form-card > table + .form, .form-card > div + .form { margin-top: var(--space-4); }
+.form-card > .form + div { margin-top: var(--space-5); }
+.list-card .count-pill { font-size: var(--text-sm); line-height: 1.5; min-width: var(--space-5); }
+
+/* Assumptions tables: numbers right-aligned under right-aligned headers, tabular figures (2.19, 2.20), sentence case (2.12). */
+.topic-forms table.data { font-size: var(--text-md); }
+.topic-forms table.data thead th { font-size: var(--text-sm); letter-spacing: 0; text-transform: none; vertical-align: bottom; }
+.topic-forms table.data th, .topic-forms table.data td { padding: var(--space-2); }
+.topic-forms table.data th:first-child, .topic-forms table.data td:first-child { padding-left: 0; }
+.topic-forms table.data th:last-child, .topic-forms table.data td:last-child { padding-right: 0; }
+.topic-forms table.data.rates td.num .control { width: calc(5ch + var(--space-6)); margin-left: auto; }
+.topic-forms table.data.rates th[scope="row"] label { font-weight: var(--weight-regular); }
+table.data.inflation { width: auto; min-width: min(100%, calc(30ch + var(--space-8) * 2)); margin-bottom: var(--space-4); }
+[data-testid="inflation-table"] [data-role="preset-note"] { max-width: var(--measure); margin-bottom: var(--space-3); }
+[data-testid="return-table"] > p { margin-top: var(--space-3); }
+[data-testid="return-table"] .field { margin-top: var(--space-4); }
+[data-testid="fill-to-bracket"] .field-stack { margin: var(--space-4) 0; }
+[data-testid="fill-to-bracket"] .fact-card { margin-top: var(--space-4); }
+
+/* Itinerary leg spend: fourteen small money boxes in a grid; each still has its label above. */
+.field-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(14ch + var(--space-6)), 1fr)); gap: var(--space-4); align-items: end; }
+.field-row.compact { gap: var(--space-3) var(--space-4); }
+.field-row .field > label { font-weight: var(--weight-regular); }
+
+/* Entity lists as summary lists (3.23): the summary on the left, Change and Remove always visible on the right (6.7),
+   "Add another" below the list (3.24). Rows are separated by a rule, not boxes inside boxes (2.13). */
+.list-card, .nested { container-type: inline-size; }
+.entity-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+.entity-row { border-bottom: 1px solid var(--color-line); min-width: 0; }
+.entity-row.flash { animation: flash 2s ease-out; }
+.entity-head { display: flex; align-items: center; gap: var(--space-4); min-height: calc(var(--control-h) + var(--space-3)); padding: var(--space-1) 0; }
+.entity-head .summary { flex: 1 1 auto; min-width: 0; color: var(--color-ink); cursor: pointer; line-height: 1.4; }
+.entity-row.open .entity-head .summary { font-weight: var(--weight-semibold); }
+.entity-actions { flex: none; display: flex; gap: var(--space-2); }
+.row-action {
+  min-height: var(--control-h); min-width: var(--control-h); padding: 0 var(--space-2); border: 0; background: transparent; cursor: pointer;
+  color: var(--color-primary-700); font: inherit; text-decoration: underline; text-underline-offset: 3px; border-radius: var(--radius-button);
+}
+.row-action:hover { color: var(--color-primary-900); background: var(--color-bg-tint); }
+.entity-body { padding: var(--space-2) 0 var(--space-5) var(--space-4); border-left: 2px solid var(--color-primary-500); margin-bottom: var(--space-4); }
+.list-add { margin-top: var(--space-4); }
+.list-card > .empty { margin: 0; max-width: var(--measure); }
+.undo-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); background: var(--color-bg-tint); border-radius: var(--radius-button);
+}
+.nested { margin-top: var(--space-6); }
+.nested > h4 { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); font-size: var(--text-md); }
+.nested .entity-body { border-left-color: var(--color-line); }
+
+@keyframes flash {
+  0% { box-shadow: 0 0 0 3px var(--color-primary-500); background: var(--color-primary-50); }
+  70% { box-shadow: 0 0 0 3px var(--color-primary-500); background: var(--color-primary-50); }
+  100% { box-shadow: 0 0 0 0 transparent; background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .entity-row.flash, .field.flash .control, .field.flash .check { animation: none; } }
+
+/* A narrow list (phone, or the preview panel at tablet width): the summary takes the whole line, actions under it. */
+@container (max-width: 30rem) {
+  .entity-head { flex-wrap: wrap; gap: 0 var(--space-4); }
+  .entity-head .summary { flex-basis: 100%; padding-top: var(--space-2); }
+  .entity-actions { margin-left: calc(-1 * var(--space-2)); }
+  .entity-body { padding-left: var(--space-3); }
+}
+@media (max-width: 767px) {
+  .topic-forms > .card, [data-testid="scenario-form"], [data-testid="checklist"] { padding: var(--space-4); }
+  details.advanced .more-body { padding-left: var(--space-3); }
+}
+
+/* A goal's backing: the linked entries as rows with Remove, then one select that adds a link on choice. */
+.backing-list { display: grid; gap: var(--space-2); }
+.backing-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.backing-links li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-button); background: var(--color-bg-tint); font-size: var(--text-sm); }
+.backing-links li[data-dangling="true"] .backing-label { color: var(--color-muted); font-style: italic; }
+.goal-chips .chips { list-style: none; margin: 0 0 var(--space-1); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.goal-chips .chip { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-1) 2px var(--space-3); border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-bg-tint); font-size: var(--text-sm); }
+.chip-x { border: 0; background: none; color: var(--color-muted); font-size: 1.1em; line-height: 1; padding: 2px 6px; cursor: pointer; border-radius: 999px; min-width: 28px; min-height: 28px; }
+.chip-x:hover, .chip-x:focus-visible { color: var(--color-text); background: var(--color-line); }
+.healthcare-costs .hc-segments { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.healthcare-costs h4 { margin: 0 0 var(--space-2); font-size: var(--text-md, 1rem); }
+.hc-figure { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
+.hc-figure p { margin: 0; }
+.source-list { list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); display: grid; gap: 2px; }
+.source-list li::before { content: "Source: "; color: var(--color-muted); }
+.source-list a { overflow-wrap: anywhere; }
+
+/* Strategy phases edited field by field (Decision 85). */
+.phase-editor { margin-block: var(--space-3); }
+.phase-slot { border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: var(--space-3); margin: 0 0 var(--space-3); min-width: 0; }
+.phase-slot > legend { font-weight: 600; padding-inline: var(--space-1); }
+.phase-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.phase-item { display: grid; gap: var(--space-2); padding-block-end: var(--space-3); border-block-end: 1px solid var(--color-line); min-width: 0; }
+.field-pair.wrap { grid-template-columns: repeat(auto-fill, minmax(11rem, max-content)); row-gap: var(--space-3); }
+.phase-item > .btn, .phase-slot > .btn { justify-self: start; }
+.phase-editor .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Conversion options (Decision 103): while a search runs, only this section is greyed out and inert under a spinning
+   indicator with the progress and Cancel; the rest of the app stays usable. */
+.conversion-options { position: relative; }
+.conversion-options.is-running .co-body { opacity: 0.45; filter: grayscale(1); pointer-events: none; user-select: none; }
+.conversion-options .co-overlay {
+  position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center;
+  gap: var(--space-3); padding: var(--space-4); text-align: center;
+}
+.conversion-options .co-overlay [data-role="progress"] { font-variant-numeric: tabular-nums; font-weight: 600; }
+.conversion-options .spinner {
+  width: 28px; height: 28px; border-radius: 50%; flex: none;
+  border: 3px solid var(--color-line); border-top-color: var(--color-primary-500);
+  animation: co-spin 0.9s linear infinite;
+}
+@keyframes co-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .conversion-options .spinner { animation-duration: 2.4s; } }
+.conversion-options fieldset { border: 0; padding: 0; margin: 0 0 var(--space-3); }
+.conversion-options fieldset .check { display: flex; gap: var(--space-2); align-items: center; }
+.conversion-options .co-list { list-style: none; padding: 0; margin: var(--space-3) 0; display: grid; gap: var(--space-3); }
+.conversion-options .co-list > li { border: 1px solid var(--color-line); border-radius: 8px; padding: var(--space-3); min-width: 0; }
+.conversion-options .co-list > li.is-chosen { border-color: var(--color-primary-500); box-shadow: 0 0 0 1px var(--color-primary-500); }
+.conversion-options .co-list > li > p { margin: 0 0 var(--space-2); overflow-wrap: anywhere; }

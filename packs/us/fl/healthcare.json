@@ -1,0 +1,862 @@
+{
+  "validUntil": "2028-01-31",
+  "sectionsValidUntil": {
+    "supplemental": "2027-03-31"
+  },
+  "system": "aca-marketplace",
+  "marketplace": {
+    "ratingAreas": [
+      {
+        "id": "us-fl-statewide",
+        "name": "Florida statewide average",
+        "counties": [],
+        "statewide": true
+      }
+    ],
+    "ageCurve": {
+      "points": [
+        {
+          "age": 0,
+          "factor": 0.765
+        },
+        {
+          "age": 1,
+          "factor": 0.765
+        },
+        {
+          "age": 2,
+          "factor": 0.765
+        },
+        {
+          "age": 3,
+          "factor": 0.765
+        },
+        {
+          "age": 4,
+          "factor": 0.765
+        },
+        {
+          "age": 5,
+          "factor": 0.765
+        },
+        {
+          "age": 6,
+          "factor": 0.765
+        },
+        {
+          "age": 7,
+          "factor": 0.765
+        },
+        {
+          "age": 8,
+          "factor": 0.765
+        },
+        {
+          "age": 9,
+          "factor": 0.765
+        },
+        {
+          "age": 10,
+          "factor": 0.765
+        },
+        {
+          "age": 11,
+          "factor": 0.765
+        },
+        {
+          "age": 12,
+          "factor": 0.765
+        },
+        {
+          "age": 13,
+          "factor": 0.765
+        },
+        {
+          "age": 14,
+          "factor": 0.765
+        },
+        {
+          "age": 15,
+          "factor": 0.833
+        },
+        {
+          "age": 16,
+          "factor": 0.859
+        },
+        {
+          "age": 17,
+          "factor": 0.885
+        },
+        {
+          "age": 18,
+          "factor": 0.913
+        },
+        {
+          "age": 19,
+          "factor": 0.941
+        },
+        {
+          "age": 20,
+          "factor": 0.97
+        },
+        {
+          "age": 21,
+          "factor": 1
+        },
+        {
+          "age": 22,
+          "factor": 1
+        },
+        {
+          "age": 23,
+          "factor": 1
+        },
+        {
+          "age": 24,
+          "factor": 1
+        },
+        {
+          "age": 25,
+          "factor": 1.004
+        },
+        {
+          "age": 26,
+          "factor": 1.024
+        },
+        {
+          "age": 27,
+          "factor": 1.048
+        },
+        {
+          "age": 28,
+          "factor": 1.087
+        },
+        {
+          "age": 29,
+          "factor": 1.119
+        },
+        {
+          "age": 30,
+          "factor": 1.135
+        },
+        {
+          "age": 31,
+          "factor": 1.159
+        },
+        {
+          "age": 32,
+          "factor": 1.183
+        },
+        {
+          "age": 33,
+          "factor": 1.198
+        },
+        {
+          "age": 34,
+          "factor": 1.214
+        },
+        {
+          "age": 35,
+          "factor": 1.222
+        },
+        {
+          "age": 36,
+          "factor": 1.23
+        },
+        {
+          "age": 37,
+          "factor": 1.238
+        },
+        {
+          "age": 38,
+          "factor": 1.246
+        },
+        {
+          "age": 39,
+          "factor": 1.262
+        },
+        {
+          "age": 40,
+          "factor": 1.278
+        },
+        {
+          "age": 41,
+          "factor": 1.302
+        },
+        {
+          "age": 42,
+          "factor": 1.325
+        },
+        {
+          "age": 43,
+          "factor": 1.357
+        },
+        {
+          "age": 44,
+          "factor": 1.397
+        },
+        {
+          "age": 45,
+          "factor": 1.444
+        },
+        {
+          "age": 46,
+          "factor": 1.5
+        },
+        {
+          "age": 47,
+          "factor": 1.563
+        },
+        {
+          "age": 48,
+          "factor": 1.635
+        },
+        {
+          "age": 49,
+          "factor": 1.706
+        },
+        {
+          "age": 50,
+          "factor": 1.786
+        },
+        {
+          "age": 51,
+          "factor": 1.865
+        },
+        {
+          "age": 52,
+          "factor": 1.952
+        },
+        {
+          "age": 53,
+          "factor": 2.04
+        },
+        {
+          "age": 54,
+          "factor": 2.135
+        },
+        {
+          "age": 55,
+          "factor": 2.23
+        },
+        {
+          "age": 56,
+          "factor": 2.333
+        },
+        {
+          "age": 57,
+          "factor": 2.437
+        },
+        {
+          "age": 58,
+          "factor": 2.548
+        },
+        {
+          "age": 59,
+          "factor": 2.603
+        },
+        {
+          "age": 60,
+          "factor": 2.714
+        },
+        {
+          "age": 61,
+          "factor": 2.81
+        },
+        {
+          "age": 62,
+          "factor": 2.873
+        },
+        {
+          "age": 63,
+          "factor": 2.952
+        },
+        {
+          "age": 64,
+          "factor": 3
+        }
+      ],
+      "source": "Centers for Medicare & Medicaid Services, federal default standard age curve (45 CFR 147.102), as listed in CCIIO State Specific Age Curve Variations; checked against the plan-year 2026 QHP landscape file, where every plan prices age 40 at 1.278 and age 60 at 2.714 times age 21. CMS Market Rating Reforms lists no state curve for this state.",
+      "sourceUrl": "https://www.cms.gov/cciio/programs-and-initiatives/health-insurance-market-reforms/state-rating",
+      "asOf": "2026-08-04",
+      "licence": "public-domain-us-gov"
+    },
+    "plans": [
+      {
+        "id": "us-fl-statewide-2026-bronze-average",
+        "issuer": "Statewide average across issuers",
+        "metal": "bronze",
+        "ratingAreaId": "us-fl-statewide",
+        "year": 2026,
+        "baseRate21": {
+          "value": 395.1,
+          "source": "Centers for Medicare & Medicaid Services, Plan Year 2026 QHP Landscape, individual market medical (HealthCare.gov), with county plan selections from the 2026 Open Enrollment Period County-Level Public Use File",
+          "sourceUrl": "https://data.healthcare.gov/datafile/py2026/individual_market_medical.zip",
+          "asOf": "2026-08-04",
+          "licence": "public-domain-us-gov",
+          "note": "Derived by the project: in each county the lowest-cost bronze plan by the age-40 premium, averaged over Florida counties weighted by 2026 plan selections; $504.94 a month at age 40 before credits, baseRate21 = that / 1.278 (federal default curve at 40). Deductible and out-of-pocket maximums are the same plans' standard individual and family medical figures, averaged the same way."
+        },
+        "tobaccoFactor": 1,
+        "deductible": 9003,
+        "oopMax": 10497,
+        "oopMaxFamily": 20994,
+        "benchmark": false
+      },
+      {
+        "id": "us-fl-statewide-2026-silver-average",
+        "issuer": "Statewide average across issuers",
+        "metal": "silver",
+        "ratingAreaId": "us-fl-statewide",
+        "year": 2026,
+        "baseRate21": {
+          "value": 536.01,
+          "source": "Centers for Medicare & Medicaid Services, Plan Year 2026 QHP Landscape, individual market medical (HealthCare.gov), with county plan selections from the 2026 Open Enrollment Period County-Level Public Use File",
+          "sourceUrl": "https://data.healthcare.gov/datafile/py2026/individual_market_medical.zip",
+          "asOf": "2026-08-04",
+          "licence": "public-domain-us-gov",
+          "note": "Derived by the project: in each county the second-lowest-cost silver (benchmark) plan by the age-40 premium, averaged over Florida counties weighted by 2026 plan selections; $685.02 a month at age 40 before credits, baseRate21 = that / 1.278 (federal default curve at 40). Deductible and out-of-pocket maximums are the same plans' standard individual and family medical figures, averaged the same way."
+        },
+        "tobaccoFactor": 1,
+        "deductible": 6255,
+        "oopMax": 9198,
+        "oopMaxFamily": 18396,
+        "benchmark": true
+      },
+      {
+        "id": "us-fl-statewide-2026-gold-average",
+        "issuer": "Statewide average across issuers",
+        "metal": "gold",
+        "ratingAreaId": "us-fl-statewide",
+        "year": 2026,
+        "baseRate21": {
+          "value": 500.56,
+          "source": "Centers for Medicare & Medicaid Services, Plan Year 2026 QHP Landscape, individual market medical (HealthCare.gov), with county plan selections from the 2026 Open Enrollment Period County-Level Public Use File",
+          "sourceUrl": "https://data.healthcare.gov/datafile/py2026/individual_market_medical.zip",
+          "asOf": "2026-08-04",
+          "licence": "public-domain-us-gov",
+          "note": "Derived by the project: in each county the lowest-cost gold plan by the age-40 premium, averaged over Florida counties weighted by 2026 plan selections; $639.71 a month at age 40 before credits, baseRate21 = that / 1.278 (federal default curve at 40). Deductible and out-of-pocket maximums are the same plans' standard individual and family medical figures, averaged the same way."
+        },
+        "tobaccoFactor": 1,
+        "deductible": 2820,
+        "oopMax": 9630,
+        "oopMaxFamily": 19260,
+        "benchmark": false
+      },
+      {
+        "id": "us-fl-statewide-2027-bronze-average",
+        "issuer": "Statewide average across issuers",
+        "metal": "bronze",
+        "ratingAreaId": "us-fl-statewide",
+        "year": 2027,
+        "baseRate21": {
+          "value": 434.02,
+          "source": "Centers for Medicare & Medicaid Services, Plan Year 2027 QHP Landscape, individual market medical (HealthCare.gov), with county plan selections from the 2026 Open Enrollment Period County-Level Public Use File",
+          "sourceUrl": "https://data.healthcare.gov/datafile/py2027/individual_market_medical.zip",
+          "asOf": "2026-10-20",
+          "licence": "public-domain-us-gov",
+          "note": "Derived by the project: in each county the lowest-cost bronze plan by the age-40 premium, averaged over Florida counties weighted by 2026 plan selections; $554.68 a month at age 40 before credits, baseRate21 = that / 1.278 (federal default curve at 40). Deductible and out-of-pocket maximums are the same plans' standard individual and family medical figures, averaged the same way."
+        },
+        "tobaccoFactor": 1,
+        "deductible": 10721,
+        "oopMax": 11987,
+        "oopMaxFamily": 23973,
+        "benchmark": false
+      },
+      {
+        "id": "us-fl-statewide-2027-silver-average",
+        "issuer": "Statewide average across issuers",
+        "metal": "silver",
+        "ratingAreaId": "us-fl-statewide",
+        "year": 2027,
+        "baseRate21": {
+          "value": 578.66,
+          "source": "Centers for Medicare & Medicaid Services, Plan Year 2027 QHP Landscape, individual market medical (HealthCare.gov), with county plan selections from the 2026 Open Enrollment Period County-Level Public Use File",
+          "sourceUrl": "https://data.healthcare.gov/datafile/py2027/individual_market_medical.zip",
+          "asOf": "2026-10-20",
+          "licence": "public-domain-us-gov",
+          "note": "Derived by the project: in each county the second-lowest-cost silver (benchmark) plan by the age-40 premium, averaged over Florida counties weighted by 2026 plan selections; $739.53 a month at age 40 before credits, baseRate21 = that / 1.278 (federal default curve at 40). Deductible and out-of-pocket maximums are the same plans' standard individual and family medical figures, averaged the same way."
+        },
+        "tobaccoFactor": 1,
+        "deductible": 8541,
+        "oopMax": 10876,
+        "oopMaxFamily": 21753,
+        "benchmark": true
+      },
+      {
+        "id": "us-fl-statewide-2027-gold-average",
+        "issuer": "Statewide average across issuers",
+        "metal": "gold",
+        "ratingAreaId": "us-fl-statewide",
+        "year": 2027,
+        "baseRate21": {
+          "value": 556.1,
+          "source": "Centers for Medicare & Medicaid Services, Plan Year 2027 QHP Landscape, individual market medical (HealthCare.gov), with county plan selections from the 2026 Open Enrollment Period County-Level Public Use File",
+          "sourceUrl": "https://data.healthcare.gov/datafile/py2027/individual_market_medical.zip",
+          "asOf": "2026-10-20",
+          "licence": "public-domain-us-gov",
+          "note": "Derived by the project: in each county the lowest-cost gold plan by the age-40 premium, averaged over Florida counties weighted by 2026 plan selections; $710.70 a month at age 40 before credits, baseRate21 = that / 1.278 (federal default curve at 40). Deductible and out-of-pocket maximums are the same plans' standard individual and family medical figures, averaged the same way."
+        },
+        "tobaccoFactor": 1,
+        "deductible": 341,
+        "oopMax": 11017,
+        "oopMaxFamily": 22034,
+        "benchmark": false
+      }
+    ]
+  },
+  "supplemental": {
+    "areas": [
+      {
+        "id": "fl-miami-broward",
+        "name": "Miami-Dade and Broward counties",
+        "counties": [
+          "miami-dade",
+          "broward"
+        ]
+      },
+      {
+        "id": "fl-palm-beach",
+        "name": "Palm Beach County",
+        "counties": [
+          "palm beach"
+        ]
+      },
+      {
+        "id": "fl-rest",
+        "name": "rest of Florida",
+        "counties": [],
+        "rest": true
+      }
+    ],
+    "rates": [
+      {
+        "letter": "G",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 384.42,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 70,
+        "ageTo": 74,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 418.88,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 75,
+        "ageTo": 79,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 469.09,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 80,
+        "ageTo": 84,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 535.3,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 85,
+        "ageTo": 120,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 600.81,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 295.39,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 70,
+        "ageTo": 74,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 329.81,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 75,
+        "ageTo": 79,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 370.63,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 80,
+        "ageTo": 84,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 423.09,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 85,
+        "ageTo": 120,
+        "areaId": "fl-miami-broward",
+        "monthly": {
+          "value": 479.16,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Miami-Dade and Broward counties",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 2 sampled ZIP codes (33125, 33301)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 335.35,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 70,
+        "ageTo": 74,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 380.73,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 75,
+        "ageTo": 79,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 426.96,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 80,
+        "ageTo": 84,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 468.62,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 85,
+        "ageTo": 120,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 512.25,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 263.3,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 70,
+        "ageTo": 74,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 293.49,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 75,
+        "ageTo": 79,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 333.34,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 80,
+        "ageTo": 84,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 369.38,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 85,
+        "ageTo": 120,
+        "areaId": "fl-palm-beach",
+        "monthly": {
+          "value": 409.51,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, Palm Beach County",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 1 sampled ZIP code (33401)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 251.05,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 70,
+        "ageTo": 74,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 274.0,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 75,
+        "ageTo": 79,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 307.62,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 80,
+        "ageTo": 84,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 346.68,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      },
+      {
+        "letter": "G",
+        "ageFrom": 85,
+        "ageTo": 120,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 391.26,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 189.91,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 70,
+        "ageTo": 74,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 210.62,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 75,
+        "ageTo": 79,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 239.75,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 80,
+        "ageTo": 84,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 272.01,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 85,
+        "ageTo": 120,
+        "areaId": "fl-rest",
+        "monthly": {
+          "value": 308.33,
+          "source": "Florida Office of Insurance Regulation, CHOICES Medicare Supplement Rates tool, rest of Florida",
+          "sourceUrl": "https://choices.floir.gov/mcws/CWSSearch",
+          "asOf": "2026-11-07",
+          "licence": "gov-open-data",
+          "note": "Insurers price by groups of counties. Each ZIP code: the median monthly premium across the insurers offering the standard plan, non-smoker, midpoint of the female and male medians; yearly rates divided by 12, policy fees not added. Derived by the project. This area: the median of 8 sampled ZIP codes (32801, 33602, 32202, 32301, 32601, 33901, 32162, 32501)."
+        }
+      }
+    ]
+  },
+  "medicaid": {
+    "expanded": false,
+    "source": "Centers for Medicare & Medicaid Services, Medicaid, CHIP and BHP eligibility levels by state, expansion to adults column",
+    "sourceUrl": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+    "asOf": "2026-11-15",
+    "licence": "gov-open-data",
+    "note": "Florida has not expanded Medicaid to adults without children, so under 100% of the poverty guideline there is neither Medicaid nor a premium credit."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "validUntil": "2027-12-31",
+  "jurisdiction": "us-nv",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": false,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 0,
+        "marriedJoint": 0,
+        "marriedSeparate": 0,
+        "headOfHousehold": 0
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "exempt",
+      "source": "Nevada Department of Taxation, 'Income Tax in Nevada': 'The State of Nevada does not impose a state income tax on individuals.' No tax on wages, pensions, retirement distributions, interest, dividends or capital gains.",
+      "sourceUrl": "https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada",
+      "licence": "gov-open-data"
+    }
+  ]
+}

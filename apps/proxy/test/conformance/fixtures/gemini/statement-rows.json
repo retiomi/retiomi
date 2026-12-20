@@ -1,0 +1,116 @@
+{
+  "provider": "gemini",
+  "transcript": "statement-rows",
+  "authored": "by hand from the provider's documented request and response shapes, 2026-11-15",
+  "request": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "inlineData": {
+              "mimeType": "application/pdf",
+              "data": "JVBERi0xLjcKJSBjb25mb3JtYW5jZSBkb2N1bWVudCBwYXJ0Cg=="
+            }
+          },
+          {
+            "text": "Return every transaction row on these pages."
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "maxOutputTokens": 32000
+    },
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "name": "statement_rows"
+          }
+        ]
+      }
+    ],
+    "toolConfig": {
+      "functionCallingConfig": {
+        "mode": "ANY",
+        "allowedFunctionNames": [
+          "statement_rows"
+        ]
+      }
+    }
+  },
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "statement_rows",
+                "args": {
+                  "rows": [
+                    {
+                      "date": "2026-03-02",
+                      "description": "CORNER GROCER 114",
+                      "amount": 84.1,
+                      "kind": "purchase"
+                    },
+                    {
+                      "date": "2026-03-05",
+                      "description": "CITY TRANSIT PASS",
+                      "amount": 62,
+                      "kind": "purchase"
+                    },
+                    {
+                      "date": "2026-03-09",
+                      "description": "PAYMENT RECEIVED - THANK YOU",
+                      "amount": 500,
+                      "kind": "payment"
+                    },
+                    {
+                      "date": "2026-03-14",
+                      "description": "CORNER GROCER 114 RETURN",
+                      "amount": 12.5,
+                      "kind": "refund"
+                    },
+                    {
+                      "date": "2026-03-28",
+                      "description": "LATE FEE",
+                      "amount": 25,
+                      "kind": "fee"
+                    }
+                  ],
+                  "account": {
+                    "lastFour": "0000"
+                  },
+                  "period": {
+                    "from": "2026-03-01",
+                    "to": "2026-03-31"
+                  },
+                  "printedTotals": {
+                    "purchases": 146.1,
+                    "payments": 500
+                  },
+                  "complete": true
+                }
+              },
+              "thoughtSignature": "CgYIARABGAE="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 2710,
+      "candidatesTokenCount": 205,
+      "totalTokenCount": 2975,
+      "thoughtsTokenCount": 60
+    },
+    "modelVersion": "gemini-3.1-pro-preview",
+    "responseId": "resp-gemini-rows"
+  }
+}

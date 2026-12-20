@@ -1,0 +1,104 @@
+{
+  "provider": "anthropic",
+  "transcript": "statement-rows",
+  "authored": "by hand from the provider's documented request and response shapes, 2026-11-15",
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 32000,
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "document",
+            "source": {
+              "type": "base64",
+              "media_type": "application/pdf",
+              "data": "JVBERi0xLjcKJSBjb25mb3JtYW5jZSBkb2N1bWVudCBwYXJ0Cg=="
+            }
+          },
+          {
+            "type": "text",
+            "text": "Return every transaction row on these pages."
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "name": "statement_rows"
+      }
+    ],
+    "tool_choice": {
+      "type": "auto"
+    }
+  },
+  "response": {
+    "id": "msg_01StatementRows",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Rows",
+        "name": "statement_rows",
+        "input": {
+          "rows": [
+            {
+              "date": "2026-03-02",
+              "description": "CORNER GROCER 114",
+              "amount": 84.1,
+              "kind": "purchase"
+            },
+            {
+              "date": "2026-03-05",
+              "description": "CITY TRANSIT PASS",
+              "amount": 62,
+              "kind": "purchase"
+            },
+            {
+              "date": "2026-03-09",
+              "description": "PAYMENT RECEIVED - THANK YOU",
+              "amount": 500,
+              "kind": "payment"
+            },
+            {
+              "date": "2026-03-14",
+              "description": "CORNER GROCER 114 RETURN",
+              "amount": 12.5,
+              "kind": "refund"
+            },
+            {
+              "date": "2026-03-28",
+              "description": "LATE FEE",
+              "amount": 25,
+              "kind": "fee"
+            }
+          ],
+          "account": {
+            "lastFour": "0000"
+          },
+          "period": {
+            "from": "2026-03-01",
+            "to": "2026-03-31"
+          },
+          "printedTotals": {
+            "purchases": 146.1,
+            "payments": 500
+          },
+          "complete": true
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 5120,
+      "output_tokens": 214,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  }
+}

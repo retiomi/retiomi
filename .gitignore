@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.local
+.vscode/
+.idea/
+/theme/
+apps/web/test-results/
+apps/web/playwright-report/
+apps/proxy/conformance.json

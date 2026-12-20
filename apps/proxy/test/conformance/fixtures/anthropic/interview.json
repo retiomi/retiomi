@@ -1,0 +1,31 @@
+{
+  "provider": "anthropic",
+  "transcript": "interview",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "id": "msg_01Interview",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "EqQBCkYIBxgCKkB..."
+      },
+      {
+        "type": "text",
+        "text": "Before we talk about plans, one question: does either of you have a condition a doctor manages today, such as blood pressure or diabetes? Answer in plain words and I will place it in a band."
+      }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 96,
+      "output_tokens": 61,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  }
+}

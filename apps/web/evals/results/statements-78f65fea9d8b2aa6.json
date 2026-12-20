@@ -1,0 +1,40 @@
+{
+  "hash": "78f65fea9d8b2aa6",
+  "at": "2026-11-19T05:24:15.798Z",
+  "url": "https://plan.captomi.com",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "passed": false,
+  "cases": [
+    {
+      "file": "card-march.pdf",
+      "pass": false,
+      "rows": 0,
+      "ranges": 0,
+      "seconds": 1,
+      "failures": [
+        "the file was refused: no rows could be read from it; it may be a scan with no text"
+      ]
+    },
+    {
+      "file": "checking-quarter.pdf",
+      "pass": false,
+      "rows": 0,
+      "ranges": 0,
+      "seconds": 1,
+      "failures": [
+        "the file was refused: no rows could be read from it; it may be a scan with no text"
+      ]
+    },
+    {
+      "file": "card-new-year.pdf",
+      "pass": false,
+      "rows": 0,
+      "ranges": 0,
+      "seconds": 0,
+      "failures": [
+        "the file was refused: no rows could be read from it; it may be a scan with no text"
+      ]
+    }
+  ]
+}

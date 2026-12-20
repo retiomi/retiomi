@@ -1,0 +1,327 @@
+{
+  "validUntil": "2028-12-31",
+  "fullRetirementAge": [
+    {
+      "birthYearFrom": 1900,
+      "birthYearTo": 1937,
+      "fraYears": 65,
+      "fraMonths": 0
+    },
+    {
+      "birthYearFrom": 1938,
+      "birthYearTo": 1938,
+      "fraYears": 65,
+      "fraMonths": 2
+    },
+    {
+      "birthYearFrom": 1939,
+      "birthYearTo": 1939,
+      "fraYears": 65,
+      "fraMonths": 4
+    },
+    {
+      "birthYearFrom": 1940,
+      "birthYearTo": 1940,
+      "fraYears": 65,
+      "fraMonths": 6
+    },
+    {
+      "birthYearFrom": 1941,
+      "birthYearTo": 1941,
+      "fraYears": 65,
+      "fraMonths": 8
+    },
+    {
+      "birthYearFrom": 1942,
+      "birthYearTo": 1942,
+      "fraYears": 65,
+      "fraMonths": 10
+    },
+    {
+      "birthYearFrom": 1943,
+      "birthYearTo": 1954,
+      "fraYears": 66,
+      "fraMonths": 0
+    },
+    {
+      "birthYearFrom": 1955,
+      "birthYearTo": 1955,
+      "fraYears": 66,
+      "fraMonths": 2
+    },
+    {
+      "birthYearFrom": 1956,
+      "birthYearTo": 1956,
+      "fraYears": 66,
+      "fraMonths": 4
+    },
+    {
+      "birthYearFrom": 1957,
+      "birthYearTo": 1957,
+      "fraYears": 66,
+      "fraMonths": 6
+    },
+    {
+      "birthYearFrom": 1958,
+      "birthYearTo": 1958,
+      "fraYears": 66,
+      "fraMonths": 8
+    },
+    {
+      "birthYearFrom": 1959,
+      "birthYearTo": 1959,
+      "fraYears": 66,
+      "fraMonths": 10
+    },
+    {
+      "birthYearFrom": 1960,
+      "birthYearTo": null,
+      "fraYears": 67,
+      "fraMonths": 0
+    }
+  ],
+  "earlyReductionPctPerMonthFirst36": 0.5555555555555556,
+  "earlyReductionPctPerMonthBeyond36": 0.4166666666666667,
+  "delayedCreditPctPerMonth": 0.6666666666666666,
+  "earliestClaimAge": 62,
+  "latestCreditAge": 70,
+  "spousalMaxPctOfPrimary": 50,
+  "survivorPctOfPrimary": 100,
+  "taxation": {
+    "base1": {
+      "single": 25000,
+      "marriedJoint": 32000
+    },
+    "base2": {
+      "single": 34000,
+      "marriedJoint": 44000
+    },
+    "pct1": 50,
+    "pct2": 85
+  },
+  "rmdStartAge": [
+    {
+      "birthYearFrom": 1900,
+      "birthYearTo": 1948,
+      "age": 70.5
+    },
+    {
+      "birthYearFrom": 1949,
+      "birthYearTo": 1950,
+      "age": 72
+    },
+    {
+      "birthYearFrom": 1951,
+      "birthYearTo": 1959,
+      "age": 73
+    },
+    {
+      "birthYearFrom": 1960,
+      "birthYearTo": null,
+      "age": 75
+    }
+  ],
+  "rmdDivisor": [
+    {
+      "age": 72,
+      "divisor": 27.4
+    },
+    {
+      "age": 73,
+      "divisor": 26.5
+    },
+    {
+      "age": 74,
+      "divisor": 25.5
+    },
+    {
+      "age": 75,
+      "divisor": 24.6
+    },
+    {
+      "age": 76,
+      "divisor": 23.7
+    },
+    {
+      "age": 77,
+      "divisor": 22.9
+    },
+    {
+      "age": 78,
+      "divisor": 22
+    },
+    {
+      "age": 79,
+      "divisor": 21.1
+    },
+    {
+      "age": 80,
+      "divisor": 20.2
+    },
+    {
+      "age": 81,
+      "divisor": 19.4
+    },
+    {
+      "age": 82,
+      "divisor": 18.5
+    },
+    {
+      "age": 83,
+      "divisor": 17.7
+    },
+    {
+      "age": 84,
+      "divisor": 16.8
+    },
+    {
+      "age": 85,
+      "divisor": 16
+    },
+    {
+      "age": 86,
+      "divisor": 15.2
+    },
+    {
+      "age": 87,
+      "divisor": 14.4
+    },
+    {
+      "age": 88,
+      "divisor": 13.7
+    },
+    {
+      "age": 89,
+      "divisor": 12.9
+    },
+    {
+      "age": 90,
+      "divisor": 12.2
+    },
+    {
+      "age": 91,
+      "divisor": 11.5
+    },
+    {
+      "age": 92,
+      "divisor": 10.8
+    },
+    {
+      "age": 93,
+      "divisor": 10.1
+    },
+    {
+      "age": 94,
+      "divisor": 9.5
+    },
+    {
+      "age": 95,
+      "divisor": 8.9
+    },
+    {
+      "age": 96,
+      "divisor": 8.4
+    },
+    {
+      "age": 97,
+      "divisor": 7.8
+    },
+    {
+      "age": 98,
+      "divisor": 7.3
+    },
+    {
+      "age": 99,
+      "divisor": 6.8
+    },
+    {
+      "age": 100,
+      "divisor": 6.4
+    },
+    {
+      "age": 101,
+      "divisor": 6
+    },
+    {
+      "age": 102,
+      "divisor": 5.6
+    },
+    {
+      "age": 103,
+      "divisor": 5.2
+    },
+    {
+      "age": 104,
+      "divisor": 4.9
+    },
+    {
+      "age": 105,
+      "divisor": 4.6
+    },
+    {
+      "age": 106,
+      "divisor": 4.3
+    },
+    {
+      "age": 107,
+      "divisor": 4.1
+    },
+    {
+      "age": 108,
+      "divisor": 3.9
+    },
+    {
+      "age": 109,
+      "divisor": 3.7
+    },
+    {
+      "age": 110,
+      "divisor": 3.5
+    },
+    {
+      "age": 111,
+      "divisor": 3.4
+    },
+    {
+      "age": 112,
+      "divisor": 3.3
+    },
+    {
+      "age": 113,
+      "divisor": 3.1
+    },
+    {
+      "age": 114,
+      "divisor": 3
+    },
+    {
+      "age": 115,
+      "divisor": 2.9
+    },
+    {
+      "age": 116,
+      "divisor": 2.8
+    },
+    {
+      "age": 117,
+      "divisor": 2.7
+    },
+    {
+      "age": 118,
+      "divisor": 2.5
+    },
+    {
+      "age": 119,
+      "divisor": 2.3
+    },
+    {
+      "age": 120,
+      "divisor": 2
+    }
+  ],
+  "earlyWithdrawalAge": 59.5,
+  "earlyWithdrawalPenaltyPct": 10,
+  "source": "Social Security Act as codified: 42 U.S.C. 416(l) (retirement age by year of attaining age 62; early retirement age 62), 42 U.S.C. 402(q)(1) and (q)(9) (reduction of 5/9 of 1 percent per month for 36 months and 5/12 of 1 percent beyond), 402(w)(2) and (w)(6) (delayed retirement credit of 2/3 of 1 percent per month for those eligible after 2004, months before age 70), 402(b)(2) (spouse one-half of primary insurance amount), 402(e)(2)(A) (widow(er) equal to primary insurance amount), U.S. Code 2023 edition via govinfo.gov. Benefit taxation: IRS Publication 915 (2025) base amounts $25,000/$32,000 and adjusted base amounts $34,000/$44,000, 50% and 85%. Required minimum distributions: 26 U.S.C. 401(a)(9)(C)(v) (applicable age 73 for those attaining 72 after 2022, 75 for those attaining 74 after 2032; 1959 cohort treated as 73 per the IRS 2024 proposed regulations), IRS Publication 590-B (2025) Appendix B Table III Uniform Lifetime Table. Early withdrawal: IRS Tax Topic 558 (10% additional tax before age 59 1/2). Fractions are stored as exact decimals of percent per month.",
+  "sourceUrl": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapII-sec402.htm",
+  "licence": "public-domain-us-gov"
+}

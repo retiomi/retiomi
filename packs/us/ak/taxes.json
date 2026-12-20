@@ -1,0 +1,48 @@
+{
+  "validUntil": "2027-12-31",
+  "jurisdiction": "us-ak",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": false,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 0,
+        "marriedJoint": 0,
+        "marriedSeparate": 0,
+        "headOfHousehold": 0
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "exempt",
+      "source": "Alaska Legislature, ch. 2 SSSLA 1980 (CSHB 1042), 'An Act relating to taxes; repealing the Alaska net income tax on individuals and fiduciaries', enacting AS 43.20.012: 'The tax imposed by this chapter does not apply to individuals or to fiduciaries.' No individual income tax has been enacted since; the Alaska Department of Revenue Tax Division (https://tax.alaska.gov/) administers no individual income tax programme. No tax on wages, pensions, retirement distributions, interest, dividends or capital gains.",
+      "sourceUrl": "https://www.akleg.gov/pdf/11/Bills/Final/CH%202%20SSSLA%201980.pdf",
+      "licence": "gov-open-data"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "validUntil": "2027-12-31",
+  "rows": [
+    {
+      "assetClass": "us-equity",
+      "nominalMeanPct": 12.11,
+      "realMeanPct": 9.51,
+      "deviationPct": 16.55,
+      "periodFrom": 2004,
+      "periodTo": 2025,
+      "source": "Federal Retirement Thrift Investment Board, Thrift Savings Plan C Fund daily share prices (tracks the S&P 500 index); calendar-year total returns 2004-2025 computed from year-end share prices; nominalMeanPct is the arithmetic mean of the 22 annual returns, deviationPct their sample standard deviation; realMeanPct = nominal mean minus the CPI-U average annual change December 2003 to December 2025 (2.6%, BLS CUUR0000SA0); geometric mean 10.72%",
+      "sourceUrl": "https://www.tsp.gov/fund-performance/",
+      "licence": "public-domain-us-gov"
+    },
+    {
+      "assetClass": "bonds",
+      "nominalMeanPct": 3.52,
+      "realMeanPct": 0.92,
+      "deviationPct": 4.72,
+      "periodFrom": 2004,
+      "periodTo": 2025,
+      "source": "Federal Retirement Thrift Investment Board, Thrift Savings Plan F Fund daily share prices (tracks the Bloomberg U.S. Aggregate Bond index); calendar-year total returns 2004-2025 computed from year-end share prices; nominalMeanPct is the arithmetic mean of the 22 annual returns, deviationPct their sample standard deviation; realMeanPct = nominal mean minus the CPI-U average annual change December 2003 to December 2025 (2.6%, BLS CUUR0000SA0); geometric mean 3.41%",
+      "sourceUrl": "https://www.tsp.gov/fund-performance/",
+      "licence": "public-domain-us-gov"
+    },
+    {
+      "assetClass": "intl-equity",
+      "nominalMeanPct": 8.52,
+      "realMeanPct": 5.92,
+      "deviationPct": 17.89,
+      "periodFrom": 2004,
+      "periodTo": 2025,
+      "source": "Federal Retirement Thrift Investment Board, Thrift Savings Plan I Fund daily share prices (tracks the MSCI EAFE index through 2024, MSCI ACWI IMI ex USA ex China ex Hong Kong from 2024); calendar-year total returns 2004-2025 computed from year-end share prices; nominalMeanPct is the arithmetic mean of the 22 annual returns, deviationPct their sample standard deviation; realMeanPct = nominal mean minus the CPI-U average annual change December 2003 to December 2025 (2.6%, BLS CUUR0000SA0); geometric mean 6.86%",
+      "sourceUrl": "https://www.tsp.gov/fund-performance/",
+      "licence": "public-domain-us-gov"
+    },
+    {
+      "assetClass": "cash",
+      "nominalMeanPct": 1.7,
+      "realMeanPct": -0.9,
+      "deviationPct": 1.85,
+      "periodFrom": 2004,
+      "periodTo": 2025,
+      "source": "Board of Governors of the Federal Reserve System, H.15 Selected Interest Rates, 3-Month Treasury Bill Secondary Market Rate (FRED series TB3MS, monthly); nominalMeanPct is the mean of the 22 calendar-year average yields 2004-2025, deviationPct their sample standard deviation; realMeanPct = nominal mean minus the CPI-U average annual change December 2003 to December 2025 (2.6%)",
+      "sourceUrl": "https://fred.stlouisfed.org/series/TB3MS",
+      "licence": "public-domain-us-gov"
+    },
+    {
+      "assetClass": "balanced-60-40",
+      "nominalMeanPct": 8.68,
+      "realMeanPct": 6.08,
+      "deviationPct": 10.6,
+      "periodFrom": 2004,
+      "periodTo": 2025,
+      "source": "Derived: 60% TSP C Fund plus 40% TSP F Fund, rebalanced each calendar year, from the same share-price returns as the us-equity and bonds rows; mean and sample standard deviation of the 22 blended annual returns 2004-2025; geometric mean 8.13%. The presets in this file use the same method at equity shares 20/50/60/80/100 with the F Fund as the non-equity sleeve.",
+      "sourceUrl": "https://www.tsp.gov/fund-performance/",
+      "licence": "public-domain-us-gov"
+    }
+  ],
+  "presets": [
+    {
+      "id": "conservative",
+      "label": "Conservative",
+      "equitySharePct": 20,
+      "nominalMeanPct": 5.24,
+      "deviationPct": 5.65
+    },
+    {
+      "id": "moderate",
+      "label": "Moderate",
+      "equitySharePct": 50,
+      "nominalMeanPct": 7.82,
+      "deviationPct": 9.2
+    },
+    {
+      "id": "balanced",
+      "label": "Balanced",
+      "equitySharePct": 60,
+      "nominalMeanPct": 8.68,
+      "deviationPct": 10.6
+    },
+    {
+      "id": "growth",
+      "label": "Growth",
+      "equitySharePct": 80,
+      "nominalMeanPct": 10.4,
+      "deviationPct": 13.53
+    },
+    {
+      "id": "aggressive",
+      "label": "Aggressive",
+      "equitySharePct": 100,
+      "nominalMeanPct": 12.11,
+      "deviationPct": 16.55
+    }
+  ]
+}

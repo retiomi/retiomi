@@ -1,0 +1,776 @@
+{
+  "validUntil": "2028-01-31",
+  "jurisdiction": "us",
+  "level": "national",
+  "indexBracketsAfterLastYear": true,
+  "years": [
+    {
+      "year": 2025,
+      "brackets": {
+        "single": [
+          {
+            "upTo": 11925,
+            "rate": 10
+          },
+          {
+            "upTo": 48475,
+            "rate": 12
+          },
+          {
+            "upTo": 103350,
+            "rate": 22
+          },
+          {
+            "upTo": 197300,
+            "rate": 24
+          },
+          {
+            "upTo": 250525,
+            "rate": 32
+          },
+          {
+            "upTo": 626350,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 23850,
+            "rate": 10
+          },
+          {
+            "upTo": 96950,
+            "rate": 12
+          },
+          {
+            "upTo": 206700,
+            "rate": 22
+          },
+          {
+            "upTo": 394600,
+            "rate": 24
+          },
+          {
+            "upTo": 501050,
+            "rate": 32
+          },
+          {
+            "upTo": 751600,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 11925,
+            "rate": 10
+          },
+          {
+            "upTo": 48475,
+            "rate": 12
+          },
+          {
+            "upTo": 103350,
+            "rate": 22
+          },
+          {
+            "upTo": 197300,
+            "rate": 24
+          },
+          {
+            "upTo": 250525,
+            "rate": 32
+          },
+          {
+            "upTo": 375800,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 17000,
+            "rate": 10
+          },
+          {
+            "upTo": 64850,
+            "rate": 12
+          },
+          {
+            "upTo": 103350,
+            "rate": 22
+          },
+          {
+            "upTo": 197300,
+            "rate": 24
+          },
+          {
+            "upTo": 250500,
+            "rate": 32
+          },
+          {
+            "upTo": 626350,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 15000,
+        "marriedJoint": 30000,
+        "marriedSeparate": 15000,
+        "headOfHousehold": 22500
+      },
+      "additionalSeniorDeduction": {
+        "single": 2000,
+        "marriedJoint": 1600,
+        "marriedSeparate": 1600,
+        "headOfHousehold": 2000
+      },
+      "seniorBonusDeduction": {
+        "amount": 6000,
+        "phaseOutStart": {
+          "single": 75000,
+          "marriedJoint": 150000,
+          "marriedSeparate": 75000,
+          "headOfHousehold": 75000
+        },
+        "phaseOutRatePct": 6,
+        "appliesToYear": 2028
+      },
+      "capitalGainsBrackets": {
+        "single": [
+          {
+            "upTo": 48350,
+            "rate": 0
+          },
+          {
+            "upTo": 533400,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 96700,
+            "rate": 0
+          },
+          {
+            "upTo": 600050,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 48350,
+            "rate": 0
+          },
+          {
+            "upTo": 300000,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 64750,
+            "rate": 0
+          },
+          {
+            "upTo": 566700,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ]
+      },
+      "netInvestmentIncomeTax": {
+        "rate": 3.8,
+        "threshold": {
+          "single": 200000,
+          "marriedJoint": 250000,
+          "marriedSeparate": 125000,
+          "headOfHousehold": 200000
+        }
+      },
+      "selfEmploymentTax": {
+        "netEarningsPct": 92.35,
+        "socialSecurityRatePct": 12.4,
+        "medicareRatePct": 2.9,
+        "wageBase": 176100,
+        "source": "Rates: Internal Revenue Service, Topic no. 554, Self-employment tax (12.4% social security and 2.9% Medicare on 92.35% of net earnings from self-employment). Wage base: Social Security Administration, Cost-of-Living Increase and Other Determinations, Federal Register 89 FR 85276, FR Doc. 2024-24871 (October 25, 2024): the OASDI contribution and benefit base is $176,100 for 2025. Additional Medicare Tax (the additionalMedicareTax section of this row): Internal Revenue Service, Topic no. 560, Additional Medicare tax (0.9% above $250,000 married filing jointly, $125,000 married filing separately, $200,000 for all others, the threshold reduced by Medicare wages; fixed in law, not indexed).",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2024-10-25/html/2024-24871.htm",
+        "asOf": "2026-11-23"
+      },
+      "payrollTax": {
+        "socialSecurityRatePct": 6.2,
+        "medicareRatePct": 1.45,
+        "wageBase": 176100,
+        "source": "Internal Revenue Service, Topic no. 751, Social Security and Medicare withholding rates: the employee pays 6.2% social security tax on wages up to the wage base, the same base as the selfEmploymentTax section's in this row (Social Security Administration, as cited there) and 1.45% Medicare tax on all wages (26 U.S.C. 3101(a) and (b)(1)); the employer's equal share is not the household's.",
+        "sourceUrl": "https://www.irs.gov/taxtopics/tc751",
+        "asOf": "2026-11-25"
+      },
+      "additionalMedicareTax": {
+        "rate": 0.9,
+        "threshold": {
+          "single": 200000,
+          "marriedJoint": 250000,
+          "marriedSeparate": 125000,
+          "headOfHousehold": 200000
+        }
+      },
+      "retirementPlanLimits": {
+        "electiveDeferral": 23500,
+        "catchUpAge50": 7500,
+        "catchUpAge60To63": 11250,
+        "definedContributionLimit": 70000,
+        "selfEmployedEmployerRatePct": 20,
+        "source": "Internal Revenue Service, Notice 2024-80, 2025 Amounts Relating to Retirement Plans and IRAs: sections 402(g)(1) elective deferrals, 414(v)(2)(B)(i) catch-up at age 50, 414(v)(2)(E)(i) catch-up at ages 60 to 63, 415(c)(1)(A) defined contribution limit. Employer rate: IRS Publication 560 (2025), chapter 5, Rate Table for Self-Employed: a 25% plan rate is 20% (0.200000) of net earnings less half the self-employment tax.",
+        "sourceUrl": "https://www.irs.gov/pub/irs-drop/n-24-80.pdf",
+        "asOf": "2026-11-23"
+      },
+      "socialSecurityBenefits": "federal-formula",
+      "retirementIncome": "ordinary",
+      "source": "Internal Revenue Service, Rev. Proc. 2024-40 (tax year 2025 inflation adjustments; standard deduction amounts as amended by Pub. L. 119-21 and restated in Rev. Proc. 2025-32 section 2). Senior deduction: IRS FS-2025-03 and Schedule 1-A (Form 1040) 2025 Part V line 34 (6% of MAGI over $75,000/$150,000; married must file jointly). NIIT: IRS Tax Topic 559 (thresholds not indexed). Additional Medicare Tax: IRS Instructions for Form 8959 (0.9% of wages over $250,000 joint, $125,000 married filing separately, $200,000 otherwise; thresholds not indexed).",
+      "sourceUrl": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf",
+      "licence": "public-domain-us-gov"
+    },
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": 12400,
+            "rate": 10
+          },
+          {
+            "upTo": 50400,
+            "rate": 12
+          },
+          {
+            "upTo": 105700,
+            "rate": 22
+          },
+          {
+            "upTo": 201775,
+            "rate": 24
+          },
+          {
+            "upTo": 256225,
+            "rate": 32
+          },
+          {
+            "upTo": 640600,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 24800,
+            "rate": 10
+          },
+          {
+            "upTo": 100800,
+            "rate": 12
+          },
+          {
+            "upTo": 211400,
+            "rate": 22
+          },
+          {
+            "upTo": 403550,
+            "rate": 24
+          },
+          {
+            "upTo": 512450,
+            "rate": 32
+          },
+          {
+            "upTo": 768700,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 12400,
+            "rate": 10
+          },
+          {
+            "upTo": 50400,
+            "rate": 12
+          },
+          {
+            "upTo": 105700,
+            "rate": 22
+          },
+          {
+            "upTo": 201775,
+            "rate": 24
+          },
+          {
+            "upTo": 256225,
+            "rate": 32
+          },
+          {
+            "upTo": 384350,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 17700,
+            "rate": 10
+          },
+          {
+            "upTo": 67450,
+            "rate": 12
+          },
+          {
+            "upTo": 105700,
+            "rate": 22
+          },
+          {
+            "upTo": 201750,
+            "rate": 24
+          },
+          {
+            "upTo": 256200,
+            "rate": 32
+          },
+          {
+            "upTo": 640600,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 16100,
+        "marriedJoint": 32200,
+        "marriedSeparate": 16100,
+        "headOfHousehold": 24150
+      },
+      "additionalSeniorDeduction": {
+        "single": 2050,
+        "marriedJoint": 1650,
+        "marriedSeparate": 1650,
+        "headOfHousehold": 2050
+      },
+      "seniorBonusDeduction": {
+        "amount": 6000,
+        "phaseOutStart": {
+          "single": 75000,
+          "marriedJoint": 150000,
+          "marriedSeparate": 75000,
+          "headOfHousehold": 75000
+        },
+        "phaseOutRatePct": 6,
+        "appliesToYear": 2028
+      },
+      "capitalGainsBrackets": {
+        "single": [
+          {
+            "upTo": 49450,
+            "rate": 0
+          },
+          {
+            "upTo": 545500,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 98900,
+            "rate": 0
+          },
+          {
+            "upTo": 613700,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 49450,
+            "rate": 0
+          },
+          {
+            "upTo": 306850,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 66200,
+            "rate": 0
+          },
+          {
+            "upTo": 579600,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ]
+      },
+      "netInvestmentIncomeTax": {
+        "rate": 3.8,
+        "threshold": {
+          "single": 200000,
+          "marriedJoint": 250000,
+          "marriedSeparate": 125000,
+          "headOfHousehold": 200000
+        }
+      },
+      "selfEmploymentTax": {
+        "netEarningsPct": 92.35,
+        "socialSecurityRatePct": 12.4,
+        "medicareRatePct": 2.9,
+        "wageBase": 184500,
+        "source": "Rates: Internal Revenue Service, Topic no. 554, Self-employment tax (12.4% social security and 2.9% Medicare on 92.35% of net earnings from self-employment). Wage base: Social Security Administration, Cost-of-Living Increase and Other Determinations, Federal Register 90 FR 49047, FR Doc. 2025-19763 (November 3, 2025): the OASDI contribution and benefit base is $184,500 for 2026. Additional Medicare Tax (the additionalMedicareTax section of this row): Internal Revenue Service, Topic no. 560, Additional Medicare tax (0.9% above $250,000 married filing jointly, $125,000 married filing separately, $200,000 for all others, the threshold reduced by Medicare wages; fixed in law, not indexed).",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/pdf/2025-19763.pdf",
+        "asOf": "2026-11-23"
+      },
+      "payrollTax": {
+        "socialSecurityRatePct": 6.2,
+        "medicareRatePct": 1.45,
+        "wageBase": 184500,
+        "source": "Internal Revenue Service, Topic no. 751, Social Security and Medicare withholding rates: the employee pays 6.2% social security tax on wages up to the wage base, the same base as the selfEmploymentTax section's in this row (Social Security Administration, as cited there) and 1.45% Medicare tax on all wages (26 U.S.C. 3101(a) and (b)(1)); the employer's equal share is not the household's.",
+        "sourceUrl": "https://www.irs.gov/taxtopics/tc751",
+        "asOf": "2026-11-25"
+      },
+      "additionalMedicareTax": {
+        "rate": 0.9,
+        "threshold": {
+          "single": 200000,
+          "marriedJoint": 250000,
+          "marriedSeparate": 125000,
+          "headOfHousehold": 200000
+        }
+      },
+      "retirementPlanLimits": {
+        "electiveDeferral": 24500,
+        "catchUpAge50": 8000,
+        "catchUpAge60To63": 11250,
+        "definedContributionLimit": 72000,
+        "selfEmployedEmployerRatePct": 20,
+        "source": "Internal Revenue Service, Notice 2025-67, 2026 Amounts Relating to Retirement Plans and IRAs: sections 402(g)(1) elective deferrals, 414(v)(2)(B)(i) catch-up at age 50, 414(v)(2)(E)(i) catch-up at ages 60 to 63, 415(c)(1)(A) defined contribution limit. Employer rate: IRS Publication 560 (2025), chapter 5, Rate Table for Self-Employed: a 25% plan rate is 20% (0.200000) of net earnings less half the self-employment tax.",
+        "sourceUrl": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+        "asOf": "2026-11-23"
+      },
+      "socialSecurityBenefits": "federal-formula",
+      "retirementIncome": "ordinary",
+      "source": "Internal Revenue Service, Rev. Proc. 2025-32 (tax year 2026 inflation adjustments under current law as of October 9, 2025, including Pub. L. 119-21 amendments). Senior deduction: IRS FS-2025-03 and Schedule 1-A (Form 1040) 2025 Part V line 34 (6% of MAGI over $75,000/$150,000; married must file jointly). NIIT: IRS Tax Topic 559 (thresholds not indexed). Additional Medicare Tax: IRS Instructions for Form 8959 (0.9% of wages over $250,000 joint, $125,000 married filing separately, $200,000 otherwise; thresholds not indexed).",
+      "sourceUrl": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "licence": "public-domain-us-gov"
+    },
+    {
+      "year": 2027,
+      "brackets": {
+        "single": [
+          {
+            "upTo": 12800,
+            "rate": 10
+          },
+          {
+            "upTo": 52025,
+            "rate": 12
+          },
+          {
+            "upTo": 109125,
+            "rate": 22
+          },
+          {
+            "upTo": 208325,
+            "rate": 24
+          },
+          {
+            "upTo": 264550,
+            "rate": 32
+          },
+          {
+            "upTo": 661375,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 25600,
+            "rate": 10
+          },
+          {
+            "upTo": 104050,
+            "rate": 12
+          },
+          {
+            "upTo": 218250,
+            "rate": 22
+          },
+          {
+            "upTo": 416650,
+            "rate": 24
+          },
+          {
+            "upTo": 529100,
+            "rate": 32
+          },
+          {
+            "upTo": 793650,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 12800,
+            "rate": 10
+          },
+          {
+            "upTo": 52025,
+            "rate": 12
+          },
+          {
+            "upTo": 109125,
+            "rate": 22
+          },
+          {
+            "upTo": 208325,
+            "rate": 24
+          },
+          {
+            "upTo": 264550,
+            "rate": 32
+          },
+          {
+            "upTo": 396825,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 18250,
+            "rate": 10
+          },
+          {
+            "upTo": 69650,
+            "rate": 12
+          },
+          {
+            "upTo": 109100,
+            "rate": 22
+          },
+          {
+            "upTo": 208300,
+            "rate": 24
+          },
+          {
+            "upTo": 264550,
+            "rate": 32
+          },
+          {
+            "upTo": 661350,
+            "rate": 35
+          },
+          {
+            "upTo": null,
+            "rate": 37
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 16600,
+        "marriedJoint": 33200,
+        "marriedSeparate": 16600,
+        "headOfHousehold": 24925
+      },
+      "additionalSeniorDeduction": {
+        "single": 2100,
+        "marriedJoint": 1700,
+        "marriedSeparate": 1700,
+        "headOfHousehold": 2100
+      },
+      "seniorBonusDeduction": {
+        "amount": 6000,
+        "phaseOutStart": {
+          "single": 75000,
+          "marriedJoint": 150000,
+          "marriedSeparate": 75000,
+          "headOfHousehold": 75000
+        },
+        "phaseOutRatePct": 6,
+        "appliesToYear": 2028
+      },
+      "capitalGainsBrackets": {
+        "single": [
+          {
+            "upTo": 51050,
+            "rate": 0
+          },
+          {
+            "upTo": 563200,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 102100,
+            "rate": 0
+          },
+          {
+            "upTo": 633600,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 51050,
+            "rate": 0
+          },
+          {
+            "upTo": 316800,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 68350,
+            "rate": 0
+          },
+          {
+            "upTo": 598400,
+            "rate": 15
+          },
+          {
+            "upTo": null,
+            "rate": 20
+          }
+        ]
+      },
+      "netInvestmentIncomeTax": {
+        "rate": 3.8,
+        "threshold": {
+          "single": 200000,
+          "marriedJoint": 250000,
+          "marriedSeparate": 125000,
+          "headOfHousehold": 200000
+        }
+      },
+      "selfEmploymentTax": {
+        "netEarningsPct": 92.35,
+        "socialSecurityRatePct": 12.4,
+        "medicareRatePct": 2.9,
+        "wageBase": 192300,
+        "source": "Rates: Internal Revenue Service, Topic no. 554, Self-employment tax (12.4% social security and 2.9% Medicare on 92.35% of net earnings from self-employment). Wage base: Social Security Administration, Cost-of-Living Increase and Other Determinations, Federal Register FR Doc. 2026-21796 (public inspection; published 2026-10-26): the OASDI contribution and benefit base is $192,300 for 2027. Additional Medicare Tax (the additionalMedicareTax section of this row): Internal Revenue Service, Topic no. 560, Additional Medicare tax (0.9% above $250,000 married filing jointly, $125,000 married filing separately, $200,000 for all others, the threshold reduced by Medicare wages; fixed in law, not indexed).",
+        "sourceUrl": "https://www.federalregister.gov/d/2026-21796",
+        "asOf": "2026-11-23"
+      },
+      "payrollTax": {
+        "socialSecurityRatePct": 6.2,
+        "medicareRatePct": 1.45,
+        "wageBase": 192300,
+        "source": "Internal Revenue Service, Topic no. 751, Social Security and Medicare withholding rates: the employee pays 6.2% social security tax on wages up to the wage base, the same base as the selfEmploymentTax section's in this row (Social Security Administration, as cited there) and 1.45% Medicare tax on all wages (26 U.S.C. 3101(a) and (b)(1)); the employer's equal share is not the household's.",
+        "sourceUrl": "https://www.irs.gov/taxtopics/tc751",
+        "asOf": "2026-11-25"
+      },
+      "additionalMedicareTax": {
+        "rate": 0.9,
+        "threshold": {
+          "single": 200000,
+          "marriedJoint": 250000,
+          "marriedSeparate": 125000,
+          "headOfHousehold": 200000
+        }
+      },
+      "retirementPlanLimits": {
+        "electiveDeferral": 25500,
+        "catchUpAge50": 8500,
+        "catchUpAge60To63": 11750,
+        "definedContributionLimit": 75000,
+        "selfEmployedEmployerRatePct": 20,
+        "source": "Internal Revenue Service, Notice 2026-66, 2027 Amounts Relating to Retirement Plans and IRAs (with IR-2026-136, November 12, 2026): sections 402(g)(1) elective deferrals, 414(v)(2)(B)(i) catch-up at age 50, 414(v)(2)(E)(i) catch-up at ages 60 to 63, 415(c)(1)(A) defined contribution limit. Employer rate: IRS Publication 560 (2025), chapter 5, Rate Table for Self-Employed: a 25% plan rate is 20% (0.200000) of net earnings less half the self-employment tax.",
+        "sourceUrl": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+        "asOf": "2026-11-23"
+      },
+      "socialSecurityBenefits": "federal-formula",
+      "retirementIncome": "ordinary",
+      "source": "Internal Revenue Service, Rev. Proc. 2026-35 (tax year 2027 inflation adjustments, released 2026-11-05 with IR-2026-133): section 3.01 rate tables for all four filing statuses; section 3.03 maximum zero-rate and 15-percent-rate amounts; section 3.15 standard deduction and the section 63(f) additional amount for the aged ($1,700 married, $2,100 unmarried). Senior deduction: $6,000 per person 65+, phased out at 6% of MAGI over $75,000/$150,000, through tax year 2028, not indexed (Pub. L. 119-21 section 70103; IRS FS-2025-03; Schedule 1-A (Form 1040) Part V); carried unchanged from the 2026 entry. NIIT: IRS Tax Topic 559 (thresholds not indexed; section 1411 is not among the items the revenue procedure adjusts); carried unchanged. Additional Medicare Tax: IRS Instructions for Form 8959 (0.9% of wages over $250,000 joint, $125,000 married filing separately, $200,000 otherwise; thresholds not indexed).",
+      "sourceUrl": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "licence": "public-domain-us-gov"
+    }
+  ]
+}

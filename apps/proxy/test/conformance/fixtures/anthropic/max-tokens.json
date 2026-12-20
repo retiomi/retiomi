@@ -1,0 +1,26 @@
+{
+  "provider": "anthropic",
+  "transcript": "max-tokens",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "id": "msg_01Truncated",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+      {
+        "type": "text",
+        "text": "The fill-to-bracket helper starts from the household's other income for the year, then finds the top of the named federal bracket and"
+      }
+    ],
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 33,
+      "output_tokens": 40,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  }
+}

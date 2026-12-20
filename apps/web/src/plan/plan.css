@@ -1,0 +1,122 @@
+/* The plan panel (plan/PlanPanel.tsx): overview, then the plan as collapsible sections with totals. */
+.layout-switch { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-muted); }
+.layout-switch .control select { height: var(--control-h-small); }
+
+.plan-panel { display: grid; gap: var(--space-4); padding-bottom: var(--space-7); }
+.plan-sections-title { margin: var(--space-4) 0 0; font-size: var(--text-md); color: var(--color-muted); font-weight: var(--weight-semibold); }
+
+/* Overview: the headline row, then the ring and the savings chart side by side when there is room. */
+.overview { display: grid; gap: var(--space-4); }
+.overview-grid { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@container plan (min-width: 760px) {
+  .overview-grid { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); }
+  .overview-grid.compact { grid-template-columns: auto minmax(0, 1fr); }
+}
+.panel.preview { container: plan / inline-size; }
+.ring-card { display: grid; justify-items: center; gap: var(--space-2); }
+.ring-card h3, .ring-card .chart-summary { justify-self: stretch; }
+.ring { max-width: 100%; height: auto; overflow: visible; }
+.ring-track { fill: none; stroke: var(--color-bg-tint); }
+.ring-given { fill: none; stroke: var(--color-primary-700); }
+.ring-card { border-top: 3px solid var(--color-accent-500); }
+.ring-hit { fill: none; stroke: transparent; cursor: pointer; }
+.ring-hit:hover, .ring-hit:focus-visible { stroke: color-mix(in srgb, var(--color-primary-500) 18%, transparent); outline: none; }
+.ring-label { fill: var(--color-ink); font-weight: 600; }
+.ring-label .ring-pct { font-weight: 400; fill: var(--color-muted); }
+.ring-center { font-size: 28px; font-weight: 700; fill: var(--color-ink); }
+.ring-sub { font-size: 14px; fill: var(--color-muted); }
+
+/* Layout B: the compact overview stays at the top of the plan panel while the sections scroll under it. */
+.plan-pinned { position: sticky; top: 57px; z-index: 4; background: var(--color-warm); padding-bottom: var(--space-3); }
+.overview.compact {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3) var(--space-5); align-items: center;
+  background: var(--color-bg); border: 1px solid var(--color-line); border-top: 3px solid var(--color-accent-500); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised); padding: var(--space-4);
+}
+.overview.compact .pin-main { display: grid; gap: var(--space-3); min-width: 0; }
+.overview.compact .key-hero { color: var(--color-accent-700); }
+.chart-below-pin { display: none; background: var(--color-bg); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: var(--space-4); }
+/* Narrow plan panel (a phone): the pin is the ring and the key numbers only, so the sections stay reachable; the
+   chart scrolls with the plan below it. */
+@container plan (max-width: 599px) {
+  .plan-pinned { top: 49px; }
+  .overview.compact { padding: var(--space-3); gap: var(--space-3); }
+  .overview.compact .pin-ring svg { width: 64px; height: 64px; }
+  .overview.compact .pin-chart { display: none; }
+  .overview.compact .key-numbers { gap: var(--space-1) var(--space-4); }
+  .overview.compact .key-numbers dt { font-size: 12px; line-height: 1.3; }
+  .overview.compact .key-numbers dd { font-size: var(--text-md); }
+  .chart-below-pin { display: block; }
+  .variant-b .plan-section { scroll-margin-top: 180px; }
+}
+.overview.compact .projection-bars, .chart-below-pin .projection-bars { box-shadow: none; border: 0; padding: 0; }
+.overview.compact .projection-bars h3 { display: none; }
+.key-numbers { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: 0; }
+.key-numbers dt { font-size: var(--text-sm); color: var(--color-muted); }
+.key-numbers dd { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+
+/* Sections: one header row each, the figure right-aligned. */
+.plan-sections, .subsections { list-style: none; margin: 0; padding: 0; }
+.plan-sections { border: 1px solid var(--color-line); border-radius: var(--radius-card); overflow: hidden; background: var(--color-bg); box-shadow: var(--shadow-raised); }
+.plan-section + .plan-section { border-top: 1px solid var(--color-line); }
+.section-head, .sub-head {
+  width: 100%; display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: var(--space-3) var(--space-4);
+  border: 0; background: transparent; color: var(--color-ink); text-align: left; cursor: pointer; font: inherit;
+}
+.section-head:hover, .sub-head:hover { background: var(--color-bg-tint); }
+.section-head:focus-visible, .sub-head:focus-visible { outline-offset: -3px; }
+.section-label { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+.section-figure, .sub-figure { margin-left: auto; font-variant-numeric: tabular-nums; text-align: right; }
+.section-figure { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+.plan-section .chev, .subsection .chev { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); flex: none; transition: transform 120ms; }
+.plan-section.open > .section-head .chev, .subsection.open > .sub-head .chev { transform: rotate(45deg); }
+.plan-section.open > .section-head { background: var(--color-bg-tint); border-bottom: 1px solid var(--color-line); box-shadow: inset 4px 0 0 var(--color-accent-500); }
+.plan-sections-title { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; color: var(--color-primary-700); }
+.section-body { padding: var(--space-4); display: grid; gap: var(--space-4); }
+
+.subsections { border: 1px solid var(--color-line); border-radius: var(--radius-button); }
+.subsection + .subsection { border-top: 1px solid var(--color-line); }
+.sub-head { min-height: var(--control-h); padding: var(--space-2) var(--space-3); }
+.sub-label { font-weight: var(--weight-semibold); }
+.sub-body { padding: 0 var(--space-3) var(--space-3) calc(var(--space-3) + 20px); display: grid; gap: var(--space-3); }
+.sub-body .subsections { margin-top: var(--space-1); }
+.sub-note { margin: 0; }
+.list-bare .entity-rows { margin: 0; }
+.list-bare .empty { margin: 0; }
+
+.mini-pie { flex: none; }
+.mini-pie-track { fill: var(--color-bg); stroke: var(--color-primary-700); stroke-width: 1.5; }
+.mini-pie-fill { fill: var(--color-primary-700); }
+.mini-pie-track { fill: var(--color-accent-50); }
+span.mini-pie.empty { display: inline-block; }
+@media (max-width: 839px) {
+  .app-header .layout-switch { display: none; }
+}
+.menu-section .layout-switch { display: flex; justify-content: space-between; font-size: var(--text-md); color: var(--color-ink); }
+.menu-section .layout-switch .control { width: auto; }
+.overview.compact .projection-bars .hidden-table-toggle, .overview.compact .projection-bars [data-action="show-table"] { display: none; }
+.overview.compact .key-numbers dd { font-size: var(--text-xl); }
+/* Opening a section scrolls it to the top of the plan panel, clear of the sticky scenario row (and B's overview). */
+.plan-section { scroll-margin-top: 72px; }
+.variant-b .plan-section { scroll-margin-top: 340px; }
+
+/* What the plan is for: the household's goals, a card above the figures. Must-haves in the brand colour, would-likes
+   in the accent, the priority said in words as well as colour. */
+.goals-line {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-2) var(--space-3); margin: 0;
+  background: var(--color-bg); border: 1px solid var(--color-line); border-left: 4px solid var(--color-accent-500); border-radius: var(--radius-card);
+  padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-raised);
+}
+.goals-head { grid-column: 1; font-size: var(--text-sm); color: var(--color-accent-700); font-weight: var(--weight-semibold); }
+.goals-line > .btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.goals-empty { grid-column: 1; color: var(--color-ink); }
+.goals-list { grid-column: 1; display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.goals-list li { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius-button); background: var(--color-primary-50); color: var(--color-primary-900); font-size: var(--text-sm); line-height: 1.4; max-width: 100%; }
+.goals-list li[data-priority="want"] { background: var(--color-accent-50); color: var(--color-ink); }
+.goals-priority { font-size: 12px; font-weight: var(--weight-semibold); color: var(--color-primary-700); text-transform: uppercase; letter-spacing: 0.06em; }
+.goals-list li[data-priority="want"] .goals-priority { color: var(--color-accent-700); }
+/* What backs a goal, in words. Unbacked is muted, not alarming: whether a goal needs an entry behind it is the
+   household's call. Backed takes the positive token, a link to a vanished entry the caution token. */
+.goals-backing { flex-basis: 100%; font-size: 12px; color: var(--color-muted); }
+.goals-backing[data-status="backed"] { color: var(--color-positive); }
+.goals-backing[data-status="partly"] { color: var(--color-caution); }

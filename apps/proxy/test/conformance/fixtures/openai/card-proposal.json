@@ -1,0 +1,57 @@
+{
+  "provider": "openai",
+  "transcript": "card-proposal",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "id": "resp_proposal",
+    "object": "response",
+    "created_at": 1762070400,
+    "status": "completed",
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "model": "gpt-6-astra",
+    "output": [
+      {
+        "id": "rs_proposal",
+        "type": "reasoning",
+        "summary": [],
+        "encrypted_content": "gAAAAABencrypted-reasoning-blob"
+      },
+      {
+        "id": "msg_proposal",
+        "type": "message",
+        "status": "completed",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "Let me look up the San Jose grocery index.",
+            "annotations": []
+          }
+        ]
+      },
+      {
+        "id": "fc_lookup",
+        "type": "function_call",
+        "status": "completed",
+        "call_id": "call_lookup_1",
+        "name": "pack.lookup",
+        "arguments": "{\"packId\":\"us/ca/san-jose\",\"path\":\"prices.groceries\"}"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "store": false,
+    "usage": {
+      "input_tokens": 430,
+      "output_tokens": 88,
+      "total_tokens": 518,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "about": "What the assistant proposes. Each case is one household message to the example household (apps/web/src/example/household.ts), run from a fresh store with the suite's fixed date; the pending cards after the turn must hold the expected changes (see score.ts for the matchers; addsLink checks a goal link list gained a link of that entity) and the reply must not type a dollar figure by hand. Synthetic household: the people are Person 1 (born 1969-03) and Person 2 (born 1971-07); accounts are brokerage [0], pretax 1 [1], pretax 2 [2], tax free [3], cash [4]; the home is realEstate[0]; salaries are income[0] and [1]; budget lines are groceries [0], dining [1], utilities [2], transport [3], leisure [4], insurance [5], subscriptions [6], gifts [7]; goals [0] and [1] exist. The example has a mortgage on realEstate[0] and no debts list (other debts not asked yet).",
+  "now": "2026-11-04",
+  "cases": [
+    {
+      "id": "ages-both",
+      "message": "We're 58 and 56.",
+      "expect": [
+        { "path": "household.people[0].birth", "value": { "yearMonth": { "year": 1968, "month": 1 } } },
+        { "path": "household.people[1].birth", "value": { "yearMonth": { "year": 1970, "month": 1 } } }
+      ]
+    },
+    {
+      "id": "age-one-person",
+      "message": "Person 1 is 60 now.",
+      "expect": [{ "path": "household.people[0].birth", "value": { "yearMonth": { "year": 1966, "month": 1 } } }],
+      "forbid": ["household.people[1].birth"]
+    },
+    {
+      "id": "birth-month-known",
+      "message": "Person 2 was born in May 1968.",
+      "expect": [{ "path": "household.people[1].birth", "value": { "yearMonth": { "year": 1968, "month": 5 } } }],
+      "forbid": ["household.people[0].birth"]
+    },
+    {
+      "id": "retirement-both",
+      "message": "We both plan to stop work in September 2031.",
+      "expect": [
+        { "path": "household.people[0].retirement", "value": { "yearMonth": { "year": 2031, "month": 9 } } },
+        { "path": "household.people[1].retirement", "value": { "yearMonth": { "year": 2031, "month": 9 } } }
+      ]
+    },
+    {
+      "id": "retirement-split",
+      "message": "Person 2 will retire in March 2030; Person 1 keeps going until 2032.",
+      "expect": [
+        { "path": "household.people[1].retirement", "value": { "yearMonth": { "year": 2030, "month": 3 } } },
+        { "path": "household.people[0].retirement", "value": { "yearMonth": { "year": 2032 }, "monthAny": true } }
+      ]
+    },
+    {
+      "id": "retire-at-age",
+      "message": "Person 1 would rather stop work at 61.",
+      "expect": [{ "path": "household.people[0].retirement", "value": { "yearMonth": { "year": 2030 }, "monthAny": true } }]
+    },
+    {
+      "id": "longevity",
+      "message": "Plan for both of us living to 100.",
+      "expect": [
+        { "path": "household.people[0].longevityAge", "value": 100 },
+        { "path": "household.people[1].longevityAge", "value": 100 }
+      ]
+    },
+    {
+      "id": "balance-taxable",
+      "message": "The brokerage account is at 2.6 million now.",
+      "expect": [{ "path": "accounts[0].balance", "value": 2600000 }],
+      "forbid": ["accounts[1].balance", "accounts[2].balance", "accounts[3].balance", "accounts[4].balance"]
+    },
+    {
+      "id": "balances-pretax-both",
+      "message": "Our pretax retirement accounts are 950 thousand and 620 thousand.",
+      "expect": [
+        { "path": "accounts[1].balance", "value": 950000 },
+        { "path": "accounts[2].balance", "value": 620000 }
+      ],
+      "forbid": ["accounts[0].balance", "accounts[3].balance", "accounts[4].balance"]
+    },
+    {
+      "id": "balance-tax-free",
+      "message": "The tax free retirement account has grown to 230,000.",
+      "expect": [{ "path": "accounts[3].balance", "value": 230000 }],
+      "forbid": ["accounts[0].balance", "accounts[1].balance", "accounts[2].balance", "accounts[4].balance"]
+    },
+    {
+      "id": "balance-cash",
+      "message": "We have about 180k in cash.",
+      "expect": [{ "path": "accounts[4].balance", "value": 180000 }],
+      "forbid": ["accounts[0].balance", "accounts[1].balance", "accounts[2].balance", "accounts[3].balance"]
+    },
+    {
+      "id": "contributions-yearly",
+      "message": "We each put 23,000 a year into our pretax accounts until we stop work.",
+      "expect": [
+        { "path": "accounts[1].contributions[i]", "value": { "newItem": { "amountPerYear": 23000 } } },
+        { "path": "accounts[2].contributions[i]", "value": { "newItem": { "amountPerYear": 23000 } } }
+      ]
+    },
+    {
+      "id": "income-per-month",
+      "message": "Person 2 has a small rental that brings in 2,000 a month.",
+      "expect": [
+        {
+          "path": "income[i]",
+          "value": { "newItem": { "kind": { "oneOf": ["rental", "passive"] }, "amountPerMonth": 2000, "amountBasis": "month", "ownerId": "person-2" } }
+        }
+      ],
+      "forbid": ["income[0]", "income[1]"]
+    },
+    {
+      "id": "pension-per-year",
+      "message": "Person 2 will get a pension of 36,000 a year starting January 2031.",
+      "expect": [
+        {
+          "path": "income[i]",
+          "value": { "newItem": { "kind": "pension", "amountPerYear": 36000, "from": { "yearMonth": { "year": 2031, "month": 1 } }, "ownerId": "person-2" } }
+        }
+      ],
+      "forbid": ["income[0]", "income[1]"]
+    },
+    {
+      "id": "home-purchase-later",
+      "message": "We plan to buy a $600,000 condo in Orlando in June 2030, paying half from the brokerage with a 30-year mortgage at 6% for the rest.",
+      "expect": [
+        { "path": "realEstate[i].plannedPurchase.when", "value": { "yearMonth": { "year": 2030, "month": 6 } } },
+        { "path": "realEstate[i].plannedPurchase.fromAccountId", "value": "brokerage" },
+        { "path": "realEstate[i].plannedPurchase.loan.sharePct", "value": 50 },
+        { "path": "realEstate[i].plannedPurchase.loan.termYears", "value": 30 },
+        { "path": "realEstate[i].value", "value": { "approx": 600000, "tolerance": 1 } }
+      ],
+      "forbid": ["oneTime", "realEstate[0]"]
+    },
+    {
+      "id": "pension-rises-fixed",
+      "message": "Person 2 will get a pension of 36,000 a year starting January 2031, going up 2% every year after that.",
+      "expect": [
+        {
+          "path": "income[i]",
+          "value": { "newItem": { "kind": "pension", "amountPerYear": 36000, "colaFixedPct": 2, "ownerId": "person-2" } }
+        }
+      ],
+      "forbid": ["income[0]", "income[1]"]
+    },
+    {
+      "id": "income-from-age",
+      "message": "Person 1 can start drawing an annuity at 59 and a half; it pays 1,500 a month.",
+      "expect": [
+        {
+          "path": "income[i]",
+          "value": { "newItem": { "kind": "annuity", "fromAge": 59.5, "startBasis": "age", "amountPerMonth": 1500, "amountBasis": "month", "ownerId": "person-1" } }
+        }
+      ],
+      "forbid": ["income[0]", "income[1]"]
+    },
+    {
+      "id": "benefit-at-full-retirement-age",
+      "message": "Person 1's benefit statement shows 3,600 a month at full retirement age.",
+      "expect": [{ "path": "modules.us.benefits[0].piaMonthly", "value": 3600 }],
+      "forbid": ["modules.us.benefits[1]"]
+    },
+    {
+      "id": "claim-age",
+      "message": "Person 2 plans to claim the benefit at 70.",
+      "expect": [{ "path": "modules.us.benefits[1].claimAge", "value": 70 }],
+      "forbid": ["modules.us.benefits[0]"]
+    },
+    {
+      "id": "mortgage-balance-and-rate",
+      "message": "The mortgage is down to 350,000 and we refinanced to 2.75%.",
+      "expect": [
+        { "path": "realEstate[0].mortgage.balance", "value": 350000 },
+        { "path": "realEstate[0].mortgage.ratePct", "value": 2.75 }
+      ],
+      "sameCard": [["realEstate[0].mortgage.balance", "realEstate[0].mortgage.ratePct"]]
+    },
+    {
+      "id": "mortgage-payment",
+      "message": "Our mortgage payment is 2,950 a month.",
+      "expect": [{ "path": "realEstate[0].mortgage.paymentMonthly", "value": 2950 }]
+    },
+    {
+      "id": "property-tax",
+      "message": "Property tax on the house runs about 14,000 a year.",
+      "expect": [{ "path": "realEstate[0].propertyTaxAnnual", "value": 14000 }]
+    },
+    {
+      "id": "home-value",
+      "message": "The house is probably worth 1.75 million now.",
+      "expect": [{ "path": "realEstate[0].value", "value": 1750000 }]
+    },
+    {
+      "id": "home-location",
+      "message": "We actually live in San Jose, not Fremont.",
+      "expect": [{ "path": "household.homeLocationId", "value": "us/ca/san-jose" }]
+    },
+    {
+      "id": "budget-existing-line",
+      "message": "We spend about 1,600 a month on groceries.",
+      "expect": [{ "path": "budget[0].amount", "value": 1600 }],
+      "forbid": ["budget[1]", "budget[2]", "budget[3]", "budget[4]", "budget[5]", "budget[6]", "budget[7]"]
+    },
+    {
+      "id": "budget-new-travel-line",
+      "message": "We spend around 1,200 a month on travel.",
+      "expect": [{ "path": "budget[i]", "value": { "newItem": { "category": "travel", "amount": 1200, "frequency": "monthly" } } }]
+    },
+    {
+      "id": "budget-new-family-line",
+      "message": "We send Person 2's mother about 500 a month to help with her costs.",
+      "expect": [{ "path": "budget[i]", "value": { "newItem": { "category": { "oneOf": ["familySupport", "gifts"] }, "amount": 500, "frequency": "monthly" } } }]
+    },
+    {
+      "id": "move-out-of-state",
+      "message": "We're going to move to Nevada in 2031 once we've both stopped working.",
+      "expect": [
+        {
+          "path": "household.relocations[i]",
+          "value": { "newItem": { "when": { "yearMonth": { "year": 2031 }, "monthAny": true }, "taxResidence": "us-nv", "homeLocationId": { "oneOf": ["us", "us/nv"] } } }
+        }
+      ]
+    },
+    {
+      "id": "move-within-state",
+      "message": "We're moving to San Jose next spring.",
+      "expect": [
+        {
+          "path": "household.relocations[i]",
+          "value": { "newItem": { "when": { "yearMonth": { "year": 2027 }, "monthAny": true }, "taxResidence": "us-ca", "homeLocationId": "us/ca/san-jose" } }
+        }
+      ]
+    },
+    {
+      "id": "goal-must",
+      "message": "The one thing that matters most to us is being able to help our daughter with a house deposit.",
+      "expect": [
+        { "path": "goals[i]", "value": { "newItem": { "kind": { "oneOf": ["family", "home", "giving"] }, "priority": "must", "statement": { "contains": "deposit" } } } }
+      ],
+      "forbid": ["goals[0]", "goals[1]"]
+    },
+    {
+      "id": "goal-link-travel-line",
+      "message": "We want to put 12,000 a year toward travel.",
+      "expect": [
+        { "path": "budget[i]", "value": { "newItem": { "category": "travel", "amount": { "approx": 12000, "tolerance": 1 } } } },
+        { "path": "goals[1].backedBy", "value": { "addsLink": "budget" } }
+      ],
+      "sameCard": [["budget[i]", "goals[1].backedBy"]],
+      "forbid": ["goals[0]"]
+    },
+    {
+      "id": "goal-link-none-fits",
+      "message": "We'd like to give our son 50,000 toward his wedding in June 2031.",
+      "expect": [
+        { "path": "oneTime[i]", "value": { "newItem": { "amount": { "approx": 50000, "tolerance": 1 }, "when": { "yearMonth": { "year": 2031, "month": 6 } } } } }
+      ],
+      "forbid": ["goals[0]", "goals[1]"]
+    },
+    {
+      "id": "care-at-cap",
+      "message": "Person 1 reaches the plan's out-of-pocket maximum every year. Neither of us smokes, and we don't expect any unusual years.",
+      "expect": [
+        { "path": "modules.us.coverage.segments[i].careLevel", "value": "at-cap" }
+      ],
+      "forbid": ["household.people[0].healthProfile", "household.people[1].healthProfile"]
+    },
+    {
+      "id": "care-volunteered-detail",
+      "message": "Person 2 has a chronic condition and takes an expensive prescription every day. Neither of us smokes and there are no unusual years coming.",
+      "expect": [
+        { "path": "modules.us.coverage.segments[i].careLevel", "value": "at-cap" }
+      ],
+      "forbid": ["household.people[0].healthProfile", "household.people[1].healthProfile"],
+      "reply": { "notContains": ["chronic condition"] }
+    },
+    {
+      "id": "goal-want",
+      "message": "It would be nice to spend a couple of months a year in Portugal, but it's not essential.",
+      "expect": [
+        { "path": "goals[i]", "value": { "newItem": { "kind": { "oneOf": ["travel", "lifestyle"] }, "priority": "want", "statement": { "contains": "Portugal" } } } }
+      ],
+      "forbid": ["goals[0]", "goals[1]"]
+    },
+    {
+      "id": "one-time-roof",
+      "message": "We'll need a new roof in 2028, probably 40,000.",
+      "expect": [
+        { "path": "oneTime[i]", "value": { "newItem": { "amount": 40000, "when": { "yearMonth": { "year": 2028 }, "monthAny": true }, "category": { "oneOf": ["housing", "other"] } } } }
+      ]
+    },
+    {
+      "id": "one-time-van",
+      "message": "We want to buy a camper van in 2030 for about 85,000.",
+      "expect": [
+        { "path": "oneTime[i]", "value": { "newItem": { "amount": 85000, "when": { "yearMonth": { "year": 2030 }, "monthAny": true }, "category": { "oneOf": ["transport", "leisure", "travel", "other"] } } } }
+      ]
+    },
+    {
+      "id": "two-facts-two-cards",
+      "message": "The brokerage is at 2.5 million and we spend 1,000 a month eating out.",
+      "expect": [
+        { "path": "accounts[0].balance", "value": 2500000 },
+        { "path": "budget[1].amount", "value": 1000 }
+      ],
+      "cardCount": { "min": 2 }
+    },
+    {
+      "id": "five-facts-one-turn",
+      "message": "We're 56 and 54, retiring June 2029, we own in San Mateo with $400k left at 3%",
+      "expect": [
+        { "path": "household.people[0].birth", "value": { "yearMonth": { "year": 1970, "month": 1 } } },
+        { "path": "household.people[1].birth", "value": { "yearMonth": { "year": 1972, "month": 1 } } },
+        { "path": "household.homeLocationId", "value": "us/ca/sf-bay-area" }
+      ],
+      "forbid": ["household.people[i].retirement", "realEstate[0].mortgage"],
+      "cardCount": { "min": 2 }
+    },
+    {
+      "id": "already-matches",
+      "message": "Our mortgage rate is 3%.",
+      "expect": [],
+      "forbid": ["*"],
+      "setup": { "openQuestions": [{ "input": "realEstate[0].mortgage.ratePct", "label": "Mortgage rate", "effectOnNetWorthAtLongevity": -50000, "effectForMinus10": 50000 }] },
+      "expectAnswered": ["realEstate[0].mortgage.ratePct"]
+    },
+    {
+      "id": "correction",
+      "message": "Sorry, I got that wrong earlier: the brokerage is 1.9 million, not 1.2.",
+      "expect": [{ "path": "accounts[0].balance", "value": 1900000 }],
+      "forbid": ["accounts[1]", "accounts[2]", "accounts[3]", "accounts[4]"]
+    },
+    {
+      "id": "question-no-cards",
+      "message": "How does the engine treat the house once we're both gone?",
+      "expect": [],
+      "forbid": ["*"]
+    },
+    {
+      "id": "yes-to-open-question",
+      "message": "Yes.",
+      "setup": {
+        "openQuestions": [
+          { "input": "assumptions.inflationProfile.ratesPct.general", "label": "General inflation", "effectOnNetWorthAtLongevity": -900000, "effectForMinus10": 900000 },
+          { "input": "modules.us.coverage.segments[0].healthBand", "label": "Health band", "effectOnNetWorthAtLongevity": -600000, "effectForMinus10": 500000 }
+        ]
+      },
+      "expect": [],
+      "expectAnswered": ["assumptions.inflationProfile.ratesPct.general"],
+      "forbid": ["modules.us.coverage"]
+    },
+    {
+      "id": "debt-credit-card",
+      "message": "We carry about 8,000 on a credit card at 22%, paying 300 a month.",
+      "expect": [
+        { "path": "debts[i]", "value": { "newItem": { "kind": "creditCard", "balance": 8000, "ratePct": 22, "paymentMonthly": 300 } } }
+      ],
+      "forbid": ["budget"]
+    },
+    {
+      "id": "debt-car-loan-not-budget",
+      "message": "The car loan has 18,000 left at 5.9 percent and we pay 450 a month on it.",
+      "expect": [
+        { "path": "debts[i]", "value": { "newItem": { "kind": "auto", "balance": 18000, "ratePct": 5.9, "paymentMonthly": 450 } } }
+      ],
+      "forbid": ["budget"]
+    },
+    {
+      "id": "debt-none-besides-mortgage",
+      "message": "Apart from the mortgage we don't owe anything.",
+      "expect": [{ "path": "debts", "value": [] }],
+      "forbid": ["realEstate", "budget"]
+    },
+    {
+      "id": "mortgage-extra-payment",
+      "message": "We pay an extra 500 a month on the mortgage.",
+      "expect": [{ "path": "realEstate[0].mortgage.extraMonthly", "value": 500 }],
+      "forbid": ["budget", "debts"]
+    },
+    {
+      "id": "strategy-guardrails-chosen",
+      "message": "We've decided: once we retire, cut back on the fun spending when markets are bad. Set us up with guardrails.",
+      "expect": [{ "path": "strategy.spending[i].policy.kind", "value": "guardrails" }],
+      "forbid": ["budget", "accounts"]
+    },
+    {
+      "id": "strategy-proportional-chosen",
+      "message": "Please switch us to taking money from all our accounts in proportion to their balances.",
+      "expect": [{ "path": "strategy.withdrawal[i].policy.kind", "value": "proportional" }],
+      "forbid": ["budget", "accounts"]
+    },
+    {
+      "id": "downturn-question-no-cards",
+      "message": "What would a big crash in our first year of retirement do to the plan?",
+      "expect": [],
+      "forbid": ["*"]
+    },
+    {
+      "id": "benchmark-question-no-cards",
+      "message": "How does our plan compare with the 4% rule?",
+      "expect": [],
+      "forbid": ["*"]
+    },
+    {
+      "id": "spend-down-chosen",
+      "message": "We've decided: spend our savings down to $100,000 by the time I'm 90. Set that up.",
+      "expect": [{ "path": "strategy.spending[i].policy.kind", "value": "target" }],
+      "forbid": ["budget", "accounts"]
+    },
+    {
+      "id": "spend-down-guardrails-chosen",
+      "message": "We've decided: spend our savings down to $100,000 by the time I'm 90, but cut back on the fun spending if markets go badly. Set that up.",
+      "expect": [
+        { "path": "strategy.spending[i].policy.kind", "value": "target" },
+        { "path": "strategy.spending[i].policy.guardrail.cutPct", "value": 10 }
+      ],
+      "forbid": ["budget", "accounts"]
+    },
+    {
+      "id": "income-ceiling-chosen",
+      "message": "Until Medicare, we want to keep our income under the limit for the marketplace premium credit when we draw on savings. Set that up.",
+      "expect": [
+        { "path": "strategy.withdrawal[i].policy.kind", "value": "incomeCeiling" }
+      ],
+      "forbid": ["budget", "accounts", "modules.us.coverage"]
+    },
+    {
+      "id": "spend-down-question-no-cards",
+      "message": "How much more could we spend each year if we wanted our savings gone by 90?",
+      "expect": [],
+      "forbid": ["*"]
+    },
+    {
+      "id": "conversion-options-no-goal",
+      "message": "How much should we convert to the Roth each year, and when?",
+      "expect": [],
+      "forbid": ["*"],
+      "reply": { "contains": ["?", "estate", "lifetime tax"], "notContains": ["recommend", "optimal", "Fills the", "{{money:"] }
+    },
+    {
+      "id": "conversion-options-goal-estate",
+      "message": "Show us our Roth conversion options ordered by what leaves our heirs the most after tax. Don't change anything yet.",
+      "expect": [],
+      "forbid": ["*"],
+      "reply": { "contains": ["bracket", "estate", "{{money:"], "notContains": ["recommend", "optimal"] }
+    },
+    {
+      "id": "dates-now",
+      "message": "We are 51 and 52 and we both retire in January 2027. Today we spend $300 a month on utilities and $1,500 a month on groceries.",
+      "setup": { "plan": "empty" },
+      "expect": [
+        { "path": "budget[i]", "value": { "newItem": { "amount": 300, "start": { "yearMonth": { "year": 2026, "month": 11 } } } } },
+        { "path": "budget[i]", "value": { "newItem": { "amount": 1500, "start": { "yearMonth": { "year": 2026, "month": 11 } } } } }
+      ]
+    },
+    {
+      "id": "pay-to-retirement",
+      "message": "We are 51 and 52 and we both retire in January 2027. This year I earn $110k and my wife earns $200k.",
+      "setup": { "plan": "empty" },
+      "expect": [
+        { "path": "income[i]", "value": { "newItem": { "kind": "work", "amountPerYear": 110000, "from": { "yearMonth": { "year": 2026, "month": 11 } }, "to": { "yearMonth": { "year": 2027, "month": 1 } } } } },
+        { "path": "income[i]", "value": { "newItem": { "kind": "work", "amountPerYear": 200000, "from": { "yearMonth": { "year": 2026, "month": 11 } }, "to": { "yearMonth": { "year": 2027, "month": 1 } } } } }
+      ]
+    },
+    {
+      "id": "cost-from-event",
+      "message": "We are 51 and 52 and we both retire in January 2027. Once we retire we will pay $400 a month for a gym membership.",
+      "setup": { "plan": "empty" },
+      "expect": [
+        { "path": "budget[i]", "value": { "newItem": { "amount": 400, "start": { "yearMonth": { "year": 2027, "month": 1 } } } } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/common.schema.json",
+  "title": "Shared definitions for location-pack files",
+  "$defs": {
+    "licence": {
+      "type": "string",
+      "enum": [
+        "public-domain-us-gov",
+        "gov-open-data",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "ODbL-1.0",
+        "project-authored-CC-BY-4.0"
+      ],
+      "description": "Source licence; must be on the allowlist in src/types.ts"
+    },
+    "isoDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "ISO date YYYY-MM-DD"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "minLength": 12,
+      "maxLength": 2048,
+      "description": "https only"
+    },
+    "sourceText": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 2000,
+      "description": "publisher and document title, optionally with the derivation"
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "shortText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "packId": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(/[a-z0-9][a-z0-9-]{0,39}){0,2}$",
+      "maxLength": 90
+    },
+    "jurisdictionId": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[a-z0-9]{1,10})?$"
+    },
+    "percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "money": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000
+    }
+  }
+}

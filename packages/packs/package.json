@@ -1,0 +1,24 @@
+{
+  "name": "@planner/packs",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Location-pack schema, validator, loader and fallback resolver.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fetch": "./src/fetch-entry.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "gen": "node scripts/gen-validators.mjs",
+    "build": "pnpm gen && tsc -b && node scripts/gen-validators.mjs --into dist/src/generated",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

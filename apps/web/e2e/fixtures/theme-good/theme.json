@@ -1,0 +1,37 @@
+{
+  "$comment": "E2E fixture theme: a synthetic green palette, a fixture logo and footer. Not a brand.",
+  "productName": "Fixture Planner",
+  "footerLine": "Fixture footer line for the end-to-end suite.",
+  "logo": "logo.svg",
+  "logoDark": "logo-dark.svg",
+  "palette": {
+    "light": {
+      "primary-900": "#14321e",
+      "primary-700": "#1f5a35",
+      "primary-500": "#2f8a52",
+      "primary-50": "#f1f8f3",
+      "ink": "#15201a",
+      "muted": "#4f6657",
+      "line": "#cfdcd3",
+      "bg": "#fbfdfb",
+      "bg-tint": "#eef5f0"
+    },
+    "dark": {
+      "primary-900": "#dff1e5",
+      "primary-700": "#9fd3b2",
+      "primary-500": "#6fb88a",
+      "primary-50": "#0f2117",
+      "ink": "#e4efe8",
+      "muted": "#a9c0b1",
+      "line": "#2f4a39",
+      "bg": "#0b1a11",
+      "bg-tint": "#14281c"
+    }
+  },
+  "type": {
+    "family": "Georgia, 'Times New Roman', serif",
+    "weights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 }
+  },
+  "radii": { "button": 2, "card": 4, "pill": 999 },
+  "shadow": { "card": "0 2px 6px rgba(0, 0, 0, 0.12)" }
+}

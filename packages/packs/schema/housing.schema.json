@@ -1,0 +1,437 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/housing.schema.json",
+  "title": "housing.json (HousingFile)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "medianPurchasePrice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 1000,
+          "maximum": 100000000
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "medianRentByBedrooms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "0": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 50,
+              "maximum": 100000,
+              "description": "monthly rent"
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/sourceText"
+            },
+            "sourceUrl": {
+              "$ref": "common.schema.json#/$defs/httpsUrl"
+            },
+            "licence": {
+              "$ref": "common.schema.json#/$defs/licence"
+            },
+            "asOf": {
+              "$ref": "common.schema.json#/$defs/isoDate"
+            },
+            "note": {
+              "$ref": "common.schema.json#/$defs/note"
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "sourceUrl",
+            "asOf",
+            "licence"
+          ]
+        },
+        "1": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 50,
+              "maximum": 100000,
+              "description": "monthly rent"
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/sourceText"
+            },
+            "sourceUrl": {
+              "$ref": "common.schema.json#/$defs/httpsUrl"
+            },
+            "licence": {
+              "$ref": "common.schema.json#/$defs/licence"
+            },
+            "asOf": {
+              "$ref": "common.schema.json#/$defs/isoDate"
+            },
+            "note": {
+              "$ref": "common.schema.json#/$defs/note"
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "sourceUrl",
+            "asOf",
+            "licence"
+          ]
+        },
+        "2": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 50,
+              "maximum": 100000,
+              "description": "monthly rent"
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/sourceText"
+            },
+            "sourceUrl": {
+              "$ref": "common.schema.json#/$defs/httpsUrl"
+            },
+            "licence": {
+              "$ref": "common.schema.json#/$defs/licence"
+            },
+            "asOf": {
+              "$ref": "common.schema.json#/$defs/isoDate"
+            },
+            "note": {
+              "$ref": "common.schema.json#/$defs/note"
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "sourceUrl",
+            "asOf",
+            "licence"
+          ]
+        },
+        "3": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 50,
+              "maximum": 100000,
+              "description": "monthly rent"
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/sourceText"
+            },
+            "sourceUrl": {
+              "$ref": "common.schema.json#/$defs/httpsUrl"
+            },
+            "licence": {
+              "$ref": "common.schema.json#/$defs/licence"
+            },
+            "asOf": {
+              "$ref": "common.schema.json#/$defs/isoDate"
+            },
+            "note": {
+              "$ref": "common.schema.json#/$defs/note"
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "sourceUrl",
+            "asOf",
+            "licence"
+          ]
+        },
+        "4": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 50,
+              "maximum": 100000,
+              "description": "monthly rent"
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/sourceText"
+            },
+            "sourceUrl": {
+              "$ref": "common.schema.json#/$defs/httpsUrl"
+            },
+            "licence": {
+              "$ref": "common.schema.json#/$defs/licence"
+            },
+            "asOf": {
+              "$ref": "common.schema.json#/$defs/isoDate"
+            },
+            "note": {
+              "$ref": "common.schema.json#/$defs/note"
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "sourceUrl",
+            "asOf",
+            "licence"
+          ]
+        }
+      }
+    },
+    "propertyTax": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rate": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "description": "effective annual rate on assessed value, percent"
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/sourceText"
+            },
+            "sourceUrl": {
+              "$ref": "common.schema.json#/$defs/httpsUrl"
+            },
+            "licence": {
+              "$ref": "common.schema.json#/$defs/licence"
+            },
+            "asOf": {
+              "$ref": "common.schema.json#/$defs/isoDate"
+            },
+            "note": {
+              "$ref": "common.schema.json#/$defs/note"
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "sourceUrl",
+            "asOf",
+            "licence"
+          ]
+        },
+        "assessment": {
+          "type": "string",
+          "enum": [
+            "market-value",
+            "purchase-price-capped"
+          ]
+        },
+        "annualAssessmentCapPct": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/sourceText"
+            },
+            "sourceUrl": {
+              "$ref": "common.schema.json#/$defs/httpsUrl"
+            },
+            "licence": {
+              "$ref": "common.schema.json#/$defs/licence"
+            },
+            "asOf": {
+              "$ref": "common.schema.json#/$defs/isoDate"
+            },
+            "note": {
+              "$ref": "common.schema.json#/$defs/note"
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "sourceUrl",
+            "asOf",
+            "licence"
+          ]
+        },
+        "reassessOnSale": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rate",
+        "assessment",
+        "reassessOnSale"
+      ]
+    },
+    "insuranceAnnual": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "maintenancePctOfValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "appreciationAnnualPct": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 30
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "validUntil": {
+      "$ref": "common.schema.json#/$defs/isoDate",
+      "description": "The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."
+    },
+    "sectionsValidUntil": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).",
+      "properties": {
+        "medianPurchasePrice": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "medianRentByBedrooms": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "propertyTax": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "insuranceAnnual": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "maintenancePctOfValue": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "appreciationAnnualPct": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        }
+      }
+    }
+  },
+  "required": [
+    "validUntil"
+  ]
+}

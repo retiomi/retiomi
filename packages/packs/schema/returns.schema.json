@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/returns.schema.json",
+  "title": "returns.json: reference return table and presets (ReturnsFile)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assetClass": {
+            "type": "string",
+            "enum": [
+              "us-equity",
+              "intl-equity",
+              "bonds",
+              "cash",
+              "real-estate",
+              "balanced-60-40"
+            ]
+          },
+          "nominalMeanPct": {
+            "type": "number",
+            "minimum": -20,
+            "maximum": 30
+          },
+          "realMeanPct": {
+            "type": "number",
+            "minimum": -20,
+            "maximum": 30
+          },
+          "deviationPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "periodFrom": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2100
+          },
+          "periodTo": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2100
+          },
+          "source": {
+            "$ref": "common.schema.json#/$defs/sourceText"
+          },
+          "sourceUrl": {
+            "$ref": "common.schema.json#/$defs/httpsUrl"
+          },
+          "licence": {
+            "$ref": "common.schema.json#/$defs/licence"
+          }
+        },
+        "required": [
+          "assetClass",
+          "nominalMeanPct",
+          "realMeanPct",
+          "deviationPct",
+          "periodFrom",
+          "periodTo",
+          "source",
+          "sourceUrl",
+          "licence"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "label": {
+            "$ref": "common.schema.json#/$defs/shortText"
+          },
+          "equitySharePct": {
+            "$ref": "common.schema.json#/$defs/percent"
+          },
+          "nominalMeanPct": {
+            "type": "number",
+            "minimum": -20,
+            "maximum": 30
+          },
+          "deviationPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "equitySharePct",
+          "nominalMeanPct",
+          "deviationPct"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "validUntil": {
+      "$ref": "common.schema.json#/$defs/isoDate",
+      "description": "The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."
+    },
+    "sectionsValidUntil": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).",
+      "properties": {
+        "rows": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "presets": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        }
+      }
+    }
+  },
+  "required": [
+    "rows",
+    "presets",
+    "validUntil"
+  ]
+}

@@ -1,0 +1,563 @@
+{
+  "validUntil": "2027-12-31",
+  "jurisdiction": "us-ca",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": true,
+  "years": [
+    {
+      "year": 2024,
+      "brackets": {
+        "single": [
+          {
+            "upTo": 10756,
+            "rate": 1
+          },
+          {
+            "upTo": 25499,
+            "rate": 2
+          },
+          {
+            "upTo": 40245,
+            "rate": 4
+          },
+          {
+            "upTo": 55866,
+            "rate": 6
+          },
+          {
+            "upTo": 70606,
+            "rate": 8
+          },
+          {
+            "upTo": 360659,
+            "rate": 9.3
+          },
+          {
+            "upTo": 432787,
+            "rate": 10.3
+          },
+          {
+            "upTo": 721314,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 10756,
+            "rate": 1
+          },
+          {
+            "upTo": 25499,
+            "rate": 2
+          },
+          {
+            "upTo": 40245,
+            "rate": 4
+          },
+          {
+            "upTo": 55866,
+            "rate": 6
+          },
+          {
+            "upTo": 70606,
+            "rate": 8
+          },
+          {
+            "upTo": 360659,
+            "rate": 9.3
+          },
+          {
+            "upTo": 432787,
+            "rate": 10.3
+          },
+          {
+            "upTo": 721314,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 21512,
+            "rate": 1
+          },
+          {
+            "upTo": 50998,
+            "rate": 2
+          },
+          {
+            "upTo": 80490,
+            "rate": 4
+          },
+          {
+            "upTo": 111732,
+            "rate": 6
+          },
+          {
+            "upTo": 141212,
+            "rate": 8
+          },
+          {
+            "upTo": 721318,
+            "rate": 9.3
+          },
+          {
+            "upTo": 865574,
+            "rate": 10.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1442628,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 21527,
+            "rate": 1
+          },
+          {
+            "upTo": 51000,
+            "rate": 2
+          },
+          {
+            "upTo": 65744,
+            "rate": 4
+          },
+          {
+            "upTo": 81364,
+            "rate": 6
+          },
+          {
+            "upTo": 96107,
+            "rate": 8
+          },
+          {
+            "upTo": 490493,
+            "rate": 9.3
+          },
+          {
+            "upTo": 588593,
+            "rate": 10.3
+          },
+          {
+            "upTo": 980987,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 5540,
+        "marriedJoint": 11080,
+        "marriedSeparate": 5540,
+        "headOfHousehold": 11080
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "ordinary",
+      "earlyWithdrawalPenaltyPct": 2.5,
+      "source": "California Franchise Tax Board, 2024 California Tax Rate Schedules (Form 540 booklet); standard deduction from FTB Tax News October 2024 (2024 indexing). Brackets above $1,000,000 include the 1% Mental Health Services Tax of Revenue and Taxation Code section 17043 (rate shown as the combined marginal rate). Early distribution penalty: R&TC section 17085 (2.5%). Social security benefits exempt: R&TC section 17087.",
+      "sourceUrl": "https://www.ftb.ca.gov/forms/2024/2024-540-tax-rate-schedules.pdf",
+      "licence": "gov-open-data"
+    },
+    {
+      "year": 2025,
+      "brackets": {
+        "single": [
+          {
+            "upTo": 11079,
+            "rate": 1
+          },
+          {
+            "upTo": 26264,
+            "rate": 2
+          },
+          {
+            "upTo": 41452,
+            "rate": 4
+          },
+          {
+            "upTo": 57542,
+            "rate": 6
+          },
+          {
+            "upTo": 72724,
+            "rate": 8
+          },
+          {
+            "upTo": 371479,
+            "rate": 9.3
+          },
+          {
+            "upTo": 445771,
+            "rate": 10.3
+          },
+          {
+            "upTo": 742953,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 11079,
+            "rate": 1
+          },
+          {
+            "upTo": 26264,
+            "rate": 2
+          },
+          {
+            "upTo": 41452,
+            "rate": 4
+          },
+          {
+            "upTo": 57542,
+            "rate": 6
+          },
+          {
+            "upTo": 72724,
+            "rate": 8
+          },
+          {
+            "upTo": 371479,
+            "rate": 9.3
+          },
+          {
+            "upTo": 445771,
+            "rate": 10.3
+          },
+          {
+            "upTo": 742953,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 22158,
+            "rate": 1
+          },
+          {
+            "upTo": 52528,
+            "rate": 2
+          },
+          {
+            "upTo": 82904,
+            "rate": 4
+          },
+          {
+            "upTo": 115084,
+            "rate": 6
+          },
+          {
+            "upTo": 145448,
+            "rate": 8
+          },
+          {
+            "upTo": 742958,
+            "rate": 9.3
+          },
+          {
+            "upTo": 891542,
+            "rate": 10.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1485906,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 22173,
+            "rate": 1
+          },
+          {
+            "upTo": 52530,
+            "rate": 2
+          },
+          {
+            "upTo": 67716,
+            "rate": 4
+          },
+          {
+            "upTo": 83805,
+            "rate": 6
+          },
+          {
+            "upTo": 98990,
+            "rate": 8
+          },
+          {
+            "upTo": 505208,
+            "rate": 9.3
+          },
+          {
+            "upTo": 606251,
+            "rate": 10.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1010417,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 5706,
+        "marriedJoint": 11412,
+        "marriedSeparate": 5706,
+        "headOfHousehold": 11412
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "ordinary",
+      "earlyWithdrawalPenaltyPct": 2.5,
+      "source": "California Franchise Tax Board, 2025 California Tax Rate Schedules (Form 540 booklet); standard deduction from FTB Tax News October 2025 (2025 indexing). Brackets above $1,000,000 include the 1% Mental Health Services Tax of Revenue and Taxation Code section 17043 (rate shown as the combined marginal rate). Early distribution penalty: R&TC section 17085 (2.5%). Social security benefits exempt: R&TC section 17087.",
+      "sourceUrl": "https://www.ftb.ca.gov/forms/2025/2025-540-tax-rate-schedules.pdf",
+      "licence": "gov-open-data"
+    },
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": 11456,
+            "rate": 1
+          },
+          {
+            "upTo": 27157,
+            "rate": 2
+          },
+          {
+            "upTo": 42861,
+            "rate": 4
+          },
+          {
+            "upTo": 59498,
+            "rate": 6
+          },
+          {
+            "upTo": 75197,
+            "rate": 8
+          },
+          {
+            "upTo": 384109,
+            "rate": 9.3
+          },
+          {
+            "upTo": 460927,
+            "rate": 10.3
+          },
+          {
+            "upTo": 768213,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": 11456,
+            "rate": 1
+          },
+          {
+            "upTo": 27157,
+            "rate": 2
+          },
+          {
+            "upTo": 42861,
+            "rate": 4
+          },
+          {
+            "upTo": 59498,
+            "rate": 6
+          },
+          {
+            "upTo": 75197,
+            "rate": 8
+          },
+          {
+            "upTo": 384109,
+            "rate": 9.3
+          },
+          {
+            "upTo": 460927,
+            "rate": 10.3
+          },
+          {
+            "upTo": 768213,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": 22912,
+            "rate": 1
+          },
+          {
+            "upTo": 54314,
+            "rate": 2
+          },
+          {
+            "upTo": 85722,
+            "rate": 4
+          },
+          {
+            "upTo": 118996,
+            "rate": 6
+          },
+          {
+            "upTo": 150394,
+            "rate": 8
+          },
+          {
+            "upTo": 768218,
+            "rate": 9.3
+          },
+          {
+            "upTo": 921854,
+            "rate": 10.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1536426,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": 22927,
+            "rate": 1
+          },
+          {
+            "upTo": 54316,
+            "rate": 2
+          },
+          {
+            "upTo": 70018,
+            "rate": 4
+          },
+          {
+            "upTo": 86654,
+            "rate": 6
+          },
+          {
+            "upTo": 102356,
+            "rate": 8
+          },
+          {
+            "upTo": 522385,
+            "rate": 9.3
+          },
+          {
+            "upTo": 626864,
+            "rate": 10.3
+          },
+          {
+            "upTo": 1000000,
+            "rate": 11.3
+          },
+          {
+            "upTo": 1044771,
+            "rate": 12.3
+          },
+          {
+            "upTo": null,
+            "rate": 13.3
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 5900,
+        "marriedJoint": 11800,
+        "marriedSeparate": 5900,
+        "headOfHousehold": 11800
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "ordinary",
+      "earlyWithdrawalPenaltyPct": 2.5,
+      "source": "California Franchise Tax Board, 2026 California Tax Rate Schedules (Form 540 booklet); standard deduction from FTB Tax News October 2026 (2026 indexing). Brackets above $1,000,000 include the 1% Mental Health Services Tax of Revenue and Taxation Code section 17043 (rate shown as the combined marginal rate). Early distribution penalty: R&TC section 17085 (2.5%). Social security benefits exempt: R&TC section 17087.",
+      "sourceUrl": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf",
+      "licence": "gov-open-data"
+    }
+  ]
+}

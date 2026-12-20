@@ -1,0 +1,47 @@
+# Decision 62: every pack table expires, and an expired table is switched off. Once a week this job lists the tables
+# already switched off or due to expire within 60 days and opens one issue per table, unless an open issue for that
+# table already exists, so a contributor can refresh it from the publisher's next edition. It never fails the build.
+name: pack-expiry
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build the pack package
+        run: pnpm -F @planner/packs build
+      - name: Open an issue per expiring table
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create pack-expiry --color d93f0b --description "A pack table is expired or about to expire (Decision 62)" --force
+          node scripts/pack-expiry.mjs > "$RUNNER_TEMP/expiry.jsonl"
+          while IFS= read -r line; do
+            pack=$(jq -r .packId <<<"$line"); file=$(jq -r .file <<<"$line"); section=$(jq -r '.section // empty' <<<"$line")
+            valid_until=$(jq -r .validUntil <<<"$line"); expired=$(jq -r .expired <<<"$line")
+            table="$pack/$file${section:+ ($section)}"
+            title="Pack table due: $table, valid until $valid_until"
+            if gh issue list --state open --label pack-expiry --search "in:title \"$table\"" --json title --jq '.[].title' | grep -Fq "$table"; then
+              echo "open issue exists for $table"; continue
+            fi
+            field=$([ -n "$section" ] && echo "sectionsValidUntil.$section" || echo validUntil)
+            state=$([ "$expired" = true ] && echo "is switched off: households read the next pack up the chain, or the projection stops if none has it in date" || echo "expires on $valid_until")
+            body=$(printf '%s\n\n%s\n\n%s\n' \
+              "\`$table\` $state." \
+              "Refresh it from the publisher's next edition: replace the figures with their source, URL and date, set \`$field\` to when the edition after that is due plus a short margin, and run \`pnpm pack:check\`." \
+              "Opened by the weekly pack-expiry job (Decision 62).")
+            gh issue create --title "$title" --label pack-expiry --body "$body"
+          done < "$RUNNER_TEMP/expiry.jsonl"

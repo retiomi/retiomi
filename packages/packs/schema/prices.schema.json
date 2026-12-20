@@ -1,0 +1,393 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/prices.schema.json",
+  "title": "prices.json: price levels relative to US national average = 1.00 (PricesFile)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "housingRent1br": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "housingRent2br": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "housingRent3br": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "groceries": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "dining": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "localTransport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "utilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "leisure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "healthcareOop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "overall": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "price index, 1.00 = US national average"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ]
+    },
+    "validUntil": {
+      "$ref": "common.schema.json#/$defs/isoDate",
+      "description": "The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."
+    },
+    "sectionsValidUntil": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).",
+      "properties": {
+        "housingRent1br": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "housingRent2br": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "housingRent3br": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "groceries": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "dining": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "localTransport": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "utilities": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "leisure": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "healthcareOop": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "overall": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        }
+      }
+    }
+  },
+  "required": [
+    "validUntil"
+  ]
+}

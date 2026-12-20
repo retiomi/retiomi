@@ -1,0 +1,21 @@
+node_modules
+**/node_modules
+.git
+.githooks
+.github
+docs
+test
+**/test
+# The proxy's conformance fixtures are needed at build time to write conformance.json.
+!apps/proxy/test/conformance/fixtures
+**/dist
+**/*.tsbuildinfo
+coverage
+.env
+.env.*
+*.pem
+*.key
+theme
+.vscode
+.idea
+.DS_Store

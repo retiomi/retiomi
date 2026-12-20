@@ -1,0 +1,67 @@
+{
+  "validUntil": "2028-12-31",
+  "fullRetirementAge": [
+    {
+      "birthYearFrom": 1943,
+      "birthYearTo": 1954,
+      "fraYears": 66,
+      "fraMonths": 0
+    },
+    {
+      "birthYearFrom": 1960,
+      "birthYearTo": null,
+      "fraYears": 67,
+      "fraMonths": 0
+    }
+  ],
+  "earlyReductionPctPerMonthFirst36": 0.5556,
+  "earlyReductionPctPerMonthBeyond36": 0.4167,
+  "delayedCreditPctPerMonth": 0.6667,
+  "earliestClaimAge": 62,
+  "latestCreditAge": 70,
+  "spousalMaxPctOfPrimary": 50,
+  "survivorPctOfPrimary": 100,
+  "taxation": {
+    "base1": {
+      "single": 25000,
+      "marriedJoint": 32000
+    },
+    "base2": {
+      "single": 34000,
+      "marriedJoint": 44000
+    },
+    "pct1": 50,
+    "pct2": 85
+  },
+  "rmdStartAge": [
+    {
+      "birthYearFrom": 1951,
+      "birthYearTo": 1959,
+      "age": 73
+    },
+    {
+      "birthYearFrom": 1960,
+      "birthYearTo": null,
+      "age": 75
+    }
+  ],
+  "rmdDivisor": [
+    {
+      "age": 73,
+      "divisor": 26.5
+    },
+    {
+      "age": 74,
+      "divisor": 25.5
+    },
+    {
+      "age": 75,
+      "divisor": 24.6
+    }
+  ],
+  "earlyWithdrawalAge": 59.5,
+  "earlyWithdrawalPenaltyPct": 10,
+  "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+  "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+  "licence": "CC0-1.0"
+}

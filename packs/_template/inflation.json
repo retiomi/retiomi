@@ -1,0 +1,106 @@
+{
+  "validUntil": "2027-01-01",
+  "livedPreset": {
+    "general": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    },
+    "housing": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    },
+    "healthcare": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    },
+    "food": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    },
+    "insurance": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    },
+    "utilities": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    },
+    "travel": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    },
+    "education": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    },
+    "leisure": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    },
+    "transport": {
+      "value": 3,
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-01-01",
+      "note": "PLACEHOLDER: optional note, delete or replace"
+    }
+  },
+  "official": {
+    "value": 3,
+    "source": "PLACEHOLDER: publisher and title",
+    "sourceUrl": "https://example.com/replace-me",
+    "licence": "CC-BY-4.0",
+    "asOf": "2026-01-01",
+    "note": "PLACEHOLDER: optional note, delete or replace"
+  },
+  "series": {
+    "general": {
+      "points": [
+        {
+          "year": 2025,
+          "pct": 3
+        }
+      ],
+      "source": "PLACEHOLDER: publisher and title",
+      "sourceUrl": "https://example.com/replace-me",
+      "licence": "CC-BY-4.0"
+    }
+  }
+}

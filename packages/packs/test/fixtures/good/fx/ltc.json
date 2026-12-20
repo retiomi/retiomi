@@ -1,0 +1,24 @@
+{
+  "validUntil": "2028-12-31",
+  "homeCareMonthly": {
+    "value": 6000,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  },
+  "assistedLivingMonthly": {
+    "value": 5500,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  },
+  "nursingPrivateMonthly": {
+    "value": 11000,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  }
+}

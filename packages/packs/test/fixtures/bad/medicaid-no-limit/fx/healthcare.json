@@ -1,0 +1,11 @@
+{
+  "validUntil": "2028-01-31",
+  "system": "aca-marketplace",
+  "medicaid": {
+    "expanded": true,
+    "source": "Fixture agency, eligibility table",
+    "sourceUrl": "https://example.org/medicaid",
+    "asOf": "2026-03-01",
+    "licence": "gov-open-data"
+  }
+}

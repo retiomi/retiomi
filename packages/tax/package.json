@@ -1,0 +1,16 @@
+{
+  "name": "@planner/tax",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "United States income tax for a year, from the pack tax tables. Imports only @planner/packs.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@planner/packs": "workspace:*"
+  }
+}

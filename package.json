@@ -1,0 +1,28 @@
+{
+  "name": "retirement-planner",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.5.2",
+  "scripts": {
+    "setup:hooks": "bash scripts/setup-hooks.sh",
+    "hygiene": "bash scripts/check-hygiene.sh",
+    "export:public": "bash scripts/export-public.sh",
+    "pack:check": "pnpm -F @planner/packs build && node scripts/pack-check.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -b && pnpm -s -F @planner/web exec tsc -p tsconfig.evals.json && pnpm -s -r --workspace-concurrency=1 exec tsc -p tsconfig.test.json",
+    "e2e": "pnpm -F @planner/web e2e",
+    "build": "pnpm -r --if-present build",
+    "eval:advice": "pnpm -F @planner/web eval:advice",
+    "eval:cards": "pnpm -F @planner/web eval:cards"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

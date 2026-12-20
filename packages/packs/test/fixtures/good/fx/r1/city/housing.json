@@ -1,0 +1,37 @@
+{
+  "validUntil": "2028-12-31",
+  "medianPurchasePrice": {
+    "value": 1500000,
+    "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+    "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+    "licence": "CC0-1.0",
+    "asOf": "2026-03-01"
+  },
+  "medianRentByBedrooms": {
+    "2": {
+      "value": 3200,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    }
+  },
+  "propertyTax": {
+    "rate": {
+      "value": 1.2,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "assessment": "purchase-price-capped",
+    "annualAssessmentCapPct": {
+      "value": 2,
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "reassessOnSale": true
+  }
+}

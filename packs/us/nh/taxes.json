@@ -1,0 +1,48 @@
+{
+  "validUntil": "2027-12-31",
+  "jurisdiction": "us-nh",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": false,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 0,
+        "marriedJoint": 0,
+        "marriedSeparate": 0,
+        "headOfHousehold": 0
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "exempt",
+      "source": "New Hampshire General Court, RSA Title V chapter 77 (Taxation of Incomes, the Interest and Dividends Tax): 'Entire Chapter was repealed [Repealed by 2021, 91:99, II, eff. Jan. 1, 2025].' The interest and dividends tax ended for taxable periods beginning after December 31, 2024 (NH Department of Revenue Administration, Interest & Dividends Tax, https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax). New Hampshire has never taxed wages, pensions, retirement distributions or capital gains.",
+      "sourceUrl": "https://gc.nh.gov/rsa/html/V/77/77-mrg.htm",
+      "licence": "gov-open-data"
+    }
+  ]
+}

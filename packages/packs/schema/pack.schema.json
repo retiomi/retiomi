@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/pack.schema.json",
+  "title": "pack.json: pack metadata (PackMeta)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/packId"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/shortText"
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "region": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+    },
+    "parentId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z]{2}(/[a-z0-9][a-z0-9-]{0,39}){0,2}$",
+      "maxLength": 90
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "asOf": {
+      "$ref": "common.schema.json#/$defs/isoDate"
+    },
+    "maintainers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,38}$",
+        "description": "a handle, never a real name"
+      }
+    },
+    "licence": {
+      "$ref": "common.schema.json#/$defs/licence"
+    },
+    "taxJurisdiction": {
+      "$ref": "common.schema.json#/$defs/jurisdictionId"
+    },
+    "county": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "lower-case county name used for marketplace rating-area lookup"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "country",
+    "parentId",
+    "currency",
+    "asOf",
+    "maintainers",
+    "licence"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "intake-guide-overlay/1",
+  "id": "fixture-advisers",
+  "title": "Your plan with Fixture Advisers",
+  "steps": [
+    {
+      "op": "reword",
+      "id": "goals",
+      "title": "Your retirement picture (fixture)",
+      "ask": "Before any figures: what do you want retirement to look like, and when would you like to stop working?"
+    },
+    {
+      "op": "hide",
+      "id": "wishes"
+    },
+    {
+      "op": "add",
+      "id": "assumptions",
+      "after": "income",
+      "title": "Growth and inflation you expect",
+      "goal": "The return and inflation rates the projection runs with, if you want to set your own.",
+      "haveReady": [
+        "A view on long-run returns and inflation, or leave the defaults"
+      ],
+      "facts": [
+        "assumptions:returns",
+        "assumptions:inflation"
+      ],
+      "ask": "Do you want to set your own growth and inflation assumptions, or use the planner's defaults?",
+      "example": "Use 5 percent growth and 3 percent inflation."
+    }
+  ],
+  "order": [
+    "goals",
+    "household",
+    "where",
+    "income",
+    "accounts",
+    "assumptions",
+    "spending",
+    "home",
+    "debts",
+    "healthcare"
+  ]
+}

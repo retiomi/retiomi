@@ -1,0 +1,43 @@
+{
+  "validUntil": "2027-03-31",
+  "system": "aca-marketplace",
+  "supplemental": {
+    "rates": [
+      {
+        "letter": "G",
+        "ageFrom": 65,
+        "ageTo": 120,
+        "monthly": {
+          "value": 309.5,
+          "source": "Washington Office of the Insurance Commissioner, 2026 Approved Medicare Supplement (Medigap) plans, rates current as of 10.8.2026, statewide",
+          "sourceUrl": "https://www.insurance.wa.gov/sites/default/files/2025-04/medicare-supp-plans.pdf",
+          "asOf": "2026-10-08",
+          "licence": "gov-open-data",
+          "note": "Median monthly premium across insurers offering the plan in King County; the chart gives one rate for everyone 65 and older, with no split by age, sex or tobacco. Medicare Select rows left out. Derived by the project."
+        }
+      },
+      {
+        "letter": "N",
+        "ageFrom": 65,
+        "ageTo": 120,
+        "monthly": {
+          "value": 232.5,
+          "source": "Washington Office of the Insurance Commissioner, 2026 Approved Medicare Supplement (Medigap) plans, rates current as of 10.8.2026, statewide",
+          "sourceUrl": "https://www.insurance.wa.gov/sites/default/files/2025-04/medicare-supp-plans.pdf",
+          "asOf": "2026-10-08",
+          "licence": "gov-open-data",
+          "note": "Median monthly premium across insurers offering the plan in King County; the chart gives one rate for everyone 65 and older, with no split by age, sex or tobacco. Medicare Select rows left out. Derived by the project."
+        }
+      }
+    ]
+  },
+  "medicaid": {
+    "expanded": true,
+    "adultLimitFplPct": 138,
+    "source": "Centers for Medicare & Medicaid Services, Medicaid, CHIP and BHP eligibility levels by state, expansion to adults column",
+    "sourceUrl": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+    "asOf": "2026-11-15",
+    "licence": "gov-open-data",
+    "note": "Washington covers adults without children up to 133% of the poverty guideline; the income rule disregards a further 5 points, so the line used is 138%."
+  }
+}

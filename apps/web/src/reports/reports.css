@@ -1,0 +1,59 @@
+/* The reports (Decision 73). Spacing from the scale, text at the 14 px floor, colours from the theme tokens. */
+.reports { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; max-width: 100%; }
+.reports > * { min-width: 0; }
+.report-section h3 { margin-bottom: var(--space-2); }
+
+.reports-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); position: sticky; top: 0; z-index: 2; background: var(--color-bg); padding: var(--space-2) 0; }
+.reports-toolbar-end { margin-left: auto; }
+.reports .segmented button[aria-checked="true"] { background: var(--color-primary-700); color: var(--color-primary-50); font-weight: var(--weight-semibold); }
+.year-slider { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); color: var(--color-ink); min-width: 200px; flex: 1 1 200px; max-width: 360px; }
+.year-slider input[type="range"] { width: 100%; height: var(--control-h-small); accent-color: var(--color-primary-700); }
+.year-slider input[type="range"]:disabled { opacity: 0.4; }
+
+.chart-interactive { position: relative; }
+.chart-interactive svg:focus-visible { outline: 2px solid var(--color-primary-700); outline-offset: 2px; }
+.chart-interactive [role="button"]:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 1px; }
+.chart-tip { position: absolute; pointer-events: none; z-index: 3; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-3); background: var(--color-bg); color: var(--color-ink); border: 1px solid var(--color-line); border-radius: var(--radius-button); box-shadow: var(--shadow-card); font-size: var(--text-sm); }
+.chart-tip-line { display: flex; align-items: center; gap: var(--space-2); }
+.chart-tip-label { flex: 1; color: var(--color-muted); }
+.chart-tip-value { font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); }
+
+.legend-two .legend-group { font-weight: var(--weight-semibold); color: var(--color-muted); }
+.legend-two .legend-break { flex-basis: 100%; height: 0; }
+
+.sunburst-body { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
+.sunburst.narrow .sunburst-body { flex-direction: column; align-items: stretch; }
+.sunburst-key { list-style: none; margin: 0; padding: 0; flex: 1 1 220px; display: flex; flex-direction: column; gap: var(--space-1); }
+.sunburst-key-row { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--control-h-small); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-button); background: transparent; color: var(--color-ink); font-size: var(--text-sm); text-align: left; cursor: pointer; }
+.sunburst-key-row:hover:not(:disabled) { background: var(--color-bg-tint); }
+.sunburst-key-row:disabled { cursor: default; color: var(--color-ink); }
+.sunburst-key-label { flex: 1; }
+.sunburst-key-value, .sunburst-key-share { font-variant-numeric: tabular-nums; }
+.sunburst-key-share { color: var(--color-muted); min-width: 3.5ch; text-align: right; }
+
+.year-table-tools { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
+.year-table .table-scroll { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+.year-table table.data { min-width: 860px; }
+.year-table thead th { position: sticky; top: 0; background: var(--color-bg); z-index: 1; }
+.pinned-first th:first-child, .pinned-first td:first-child { position: sticky; left: 0; background: var(--color-bg); z-index: 1; }
+.pinned-first thead th:first-child { z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reports * { transition: none !important; }
+}
+
+/* Printing the reports alone ("Print or save as PDF"): a copy rendered at the top of the page (print-root) is all
+   that prints; on screen it never shows. */
+.print-root { display: none; }
+@media print {
+  html.print-reports body > *:not(.print-root) { display: none !important; }
+  html.print-reports .print-root { display: flex; flex-direction: column; gap: var(--space-4); width: 100%; }
+  html.print-reports .print-root .chart-table-toggle, html.print-reports .print-root .year-table-tools { display: none; }
+  html.print-reports .print-root .report-section { break-inside: avoid; box-shadow: none; border: 1px solid var(--color-line); }
+  html.print-reports .print-root .year-table .table-scroll { max-height: none; overflow: visible; }
+  html.print-reports .print-root .year-table table.data { min-width: 0; width: 100%; font-size: 8px; }
+  html.print-reports .print-root .year-table table.data th, html.print-reports .print-root .year-table table.data td { padding: 2px 4px; }
+  html.print-reports .print-root .chart-tip { display: none; }
+}
+
+.reports-rule-toggle { display: inline-flex; gap: var(--space-2); align-items: center; }

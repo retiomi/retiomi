@@ -1,0 +1,9 @@
+{
+  "validUntil": "2027-12-31",
+  "facts": [
+    {
+      "key": "home:tax",
+      "why": "Property tax here follows the purchase price, not the current value, so the planner's estimate from today's value can be far off"
+    }
+  ]
+}

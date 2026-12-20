@@ -1,0 +1,65 @@
+{
+  "validUntil": "2027-03-31",
+  "medianPurchasePrice": {
+    "value": 518100,
+    "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25077 Median Value (Dollars) of owner-occupied housing units, Miami city, Florida",
+    "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat",
+    "asOf": "2026-01-29",
+    "licence": "public-domain-us-gov",
+    "note": "Median value of owner-occupied housing units (owner-estimated), used as the purchase-price proxy."
+  },
+  "medianRentByBedrooms": {
+    "0": {
+      "value": 1355,
+      "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25031 Median Gross Rent by Bedrooms, no bedroom, Miami city, Florida",
+      "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+      "asOf": "2026-01-29",
+      "licence": "public-domain-us-gov",
+      "note": "Monthly gross rent. Bedroom counts whose estimate is top-coded ($3,500 or more) are omitted."
+    },
+    "1": {
+      "value": 1499,
+      "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25031 Median Gross Rent by Bedrooms, 1 bedroom, Miami city, Florida",
+      "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+      "asOf": "2026-01-29",
+      "licence": "public-domain-us-gov",
+      "note": "Monthly gross rent. Bedroom counts whose estimate is top-coded ($3,500 or more) are omitted."
+    },
+    "2": {
+      "value": 1885,
+      "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25031 Median Gross Rent by Bedrooms, 2 bedrooms, Miami city, Florida",
+      "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+      "asOf": "2026-01-29",
+      "licence": "public-domain-us-gov",
+      "note": "Monthly gross rent. Bedroom counts whose estimate is top-coded ($3,500 or more) are omitted."
+    },
+    "3": {
+      "value": 2158,
+      "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table B25031 Median Gross Rent by Bedrooms, 3 bedrooms, Miami city, Florida",
+      "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+      "asOf": "2026-01-29",
+      "licence": "public-domain-us-gov",
+      "note": "Monthly gross rent. Bedroom counts whose estimate is top-coded ($3,500 or more) are omitted."
+    }
+  },
+  "propertyTax": {
+    "rate": {
+      "value": 1.712,
+      "source": "Florida Department of Revenue, 2025 County Profiles, Miami-Dade County Property Tax Overview: total ad valorem taxes divided by total county assessed value",
+      "sourceUrl": "https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf",
+      "asOf": "2026-11-07",
+      "licence": "gov-open-data",
+      "note": "$9,951,364,471 of ad valorem taxes (county, school, municipal and other) on $581,218,088,140 of county assessed value, 2025. A county-wide average across homestead and other property: a homestead with its exemptions pays less, other property more. Non-ad valorem assessments are left out. Derived by the project."
+    },
+    "assessment": "purchase-price-capped",
+    "annualAssessmentCapPct": {
+      "value": 3,
+      "source": "Florida Statutes section 193.155 (Save Our Homes): a homestead's assessed value rises each year by no more than 3 percent or the change in the consumer price index, whichever is less",
+      "sourceUrl": "https://www.flsenate.gov/Laws/Statutes/2025/193.155",
+      "asOf": "2026-11-07",
+      "licence": "gov-open-data",
+      "note": "The cap applies to a homestead only; the lower CPI limit is not modelled. Other residential property is capped at 10 percent (section 193.1554)."
+    },
+    "reassessOnSale": true
+  }
+}

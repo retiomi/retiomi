@@ -1,0 +1,49 @@
+{
+  "provider": "openai",
+  "transcript": "interview",
+  "authored": "by hand from the provider's documented response shape, 2026-11-02",
+  "response": {
+    "id": "resp_interview",
+    "object": "response",
+    "created_at": 1762070400,
+    "status": "completed",
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "model": "gpt-6-astra",
+    "output": [
+      {
+        "id": "rs_interview",
+        "type": "reasoning",
+        "summary": [],
+        "encrypted_content": "gAAAAABencrypted-reasoning-blob"
+      },
+      {
+        "id": "msg_interview",
+        "type": "message",
+        "status": "completed",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "Before we talk about plans, one question: does either of you have a condition a doctor manages today, such as blood pressure or diabetes? Answer in plain words and I will place it in a band.",
+            "annotations": []
+          }
+        ]
+      }
+    ],
+    "parallel_tool_calls": true,
+    "store": false,
+    "usage": {
+      "input_tokens": 90,
+      "output_tokens": 64,
+      "total_tokens": 154,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+}

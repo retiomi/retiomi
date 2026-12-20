@@ -1,0 +1,48 @@
+{
+  "validUntil": "2027-12-31",
+  "jurisdiction": "us-tx",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": false,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 0,
+        "marriedJoint": 0,
+        "marriedSeparate": 0,
+        "headOfHousehold": 0
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "exempt",
+      "source": "Texas Constitution art. VIII s. 24-a, Individual Income Tax Prohibited (added Nov. 5, 2019): 'The legislature may not impose a tax on the net incomes of individuals, including an individual's share of partnership and unincorporated association income' (Texas Legislative Council compilation; s. 24-b likewise prohibits a tax on an individual's capital gains). The Texas Comptroller administers no individual income tax. No tax on wages, pensions, retirement distributions, interest, dividends or capital gains.",
+      "sourceUrl": "https://tlc.texas.gov/docs/legref/TxConst.pdf",
+      "licence": "gov-open-data"
+    }
+  ]
+}

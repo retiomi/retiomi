@@ -1,0 +1,160 @@
+{
+  "validUntil": "2028-12-31",
+  "system": "aca-marketplace",
+  "subsidy": {
+    "fpl": {
+      "rows": [
+        {
+          "year": 2026,
+          "base": 15650,
+          "perAdditionalPerson": 5500
+        }
+      ],
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0"
+    },
+    "laws": [
+      {
+        "lawAsOf": "2010-03-23",
+        "label": "baseline credits",
+        "appliesFromYear": 2026,
+        "appliesToYear": null,
+        "eligibilityCliffFplPct": 400,
+        "applicablePercentage": [
+          {
+            "fplFrom": 100,
+            "fplTo": 133,
+            "pctFrom": 2.1,
+            "pctTo": 2.1
+          },
+          {
+            "fplFrom": 133,
+            "fplTo": 400,
+            "pctFrom": 3.1,
+            "pctTo": 9.96
+          }
+        ],
+        "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+        "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+        "licence": "CC0-1.0"
+      }
+    ]
+  },
+  "medicare": {
+    "premiums": [
+      {
+        "year": 2026,
+        "partB": {
+          "value": 202.9,
+          "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+          "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+          "licence": "CC0-1.0",
+          "asOf": "2026-03-01"
+        },
+        "partBDeductible": {
+          "value": 283,
+          "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+          "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+          "licence": "CC0-1.0",
+          "asOf": "2026-03-01"
+        },
+        "partDBase": {
+          "value": 38.99,
+          "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+          "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+          "licence": "CC0-1.0",
+          "asOf": "2026-03-01"
+        }
+      }
+    ],
+    "irmaa": [
+      {
+        "year": 2026,
+        "filing": "single",
+        "magiUpTo": 109000,
+        "partBMonthly": 202.9,
+        "partDSurcharge": 0
+      },
+      {
+        "year": 2026,
+        "filing": "single",
+        "magiUpTo": null,
+        "partBMonthly": 689,
+        "partDSurcharge": 91
+      },
+      {
+        "year": 2026,
+        "filing": "marriedJoint",
+        "magiUpTo": 218000,
+        "partBMonthly": 202.9,
+        "partDSurcharge": 0
+      },
+      {
+        "year": 2026,
+        "filing": "marriedJoint",
+        "magiUpTo": null,
+        "partBMonthly": 689,
+        "partDSurcharge": 91
+      }
+    ],
+    "medigap": [
+      {
+        "letter": "G",
+        "ageFrom": 65,
+        "ageTo": 69,
+        "monthly": {
+          "value": 160,
+          "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+          "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+          "licence": "CC0-1.0",
+          "asOf": "2026-03-01"
+        }
+      }
+    ],
+    "eligibilityAge": 65
+  },
+  "utilisation": {
+    "rows": [
+      {
+        "band": "good",
+        "annualOopExpected": {
+          "value": 1200,
+          "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+          "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+          "licence": "CC0-1.0",
+          "asOf": "2026-03-01"
+        },
+        "annualOopLow": 400,
+        "annualOopHigh": 3000,
+        "ltcRisk": "low"
+      },
+      {
+        "band": "managed",
+        "annualOopExpected": {
+          "value": 3600,
+          "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+          "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+          "licence": "CC0-1.0",
+          "asOf": "2026-03-01"
+        },
+        "annualOopLow": 1500,
+        "annualOopHigh": 8000,
+        "ltcRisk": "medium"
+      },
+      {
+        "band": "complex",
+        "annualOopExpected": {
+          "value": 9000,
+          "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+          "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+          "licence": "CC0-1.0",
+          "asOf": "2026-03-01"
+        },
+        "annualOopLow": 4000,
+        "annualOopHigh": 18000,
+        "ltcRisk": "high"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "us/ak",
+  "name": "Alaska",
+  "country": "us",
+  "region": "ak",
+  "parentId": "us",
+  "currency": "USD",
+  "asOf": "2026-11-06",
+  "maintainers": [
+    "maintainer"
+  ],
+  "licence": "project-authored-CC-BY-4.0",
+  "taxJurisdiction": "us-ak"
+}

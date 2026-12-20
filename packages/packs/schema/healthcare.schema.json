@@ -1,0 +1,1151 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://retirement-planner.local/schema/healthcare.schema.json",
+  "title": "healthcare.json (HealthcareFile)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "system": {
+      "type": "string",
+      "enum": [
+        "aca-marketplace",
+        "medicare",
+        "national-health",
+        "private-only"
+      ]
+    },
+    "marketplace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ratingAreas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "name": {
+                "$ref": "common.schema.json#/$defs/shortText"
+              },
+              "counties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9 .'-]{0,63}$"
+                },
+                "maxItems": 10000
+              },
+              "statewide": {
+                "const": true,
+                "description": "The state's average across its rating areas: used where the location names no county or no other area lists it. Its counties may be empty."
+              },
+              "zips": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[0-9]{5}$"
+                },
+                "maxItems": 10000
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "counties"
+            ],
+            "if": {
+              "properties": {
+                "statewide": {
+                  "const": true
+                }
+              },
+              "required": [
+                "statewide"
+              ]
+            },
+            "else": {
+              "properties": {
+                "counties": {
+                  "type": "array",
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          "maxItems": 10000
+        },
+        "ageCurve": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "age": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 64
+                  },
+                  "factor": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 5
+                  }
+                },
+                "required": [
+                  "age",
+                  "factor"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/sourceText"
+            },
+            "sourceUrl": {
+              "$ref": "common.schema.json#/$defs/httpsUrl"
+            },
+            "licence": {
+              "$ref": "common.schema.json#/$defs/licence"
+            },
+            "asOf": {
+              "$ref": "common.schema.json#/$defs/isoDate"
+            }
+          },
+          "required": [
+            "points",
+            "source",
+            "sourceUrl",
+            "licence",
+            "asOf"
+          ]
+        },
+        "plans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9._-]+$"
+              },
+              "issuer": {
+                "$ref": "common.schema.json#/$defs/shortText"
+              },
+              "metal": {
+                "type": "string",
+                "enum": [
+                  "bronze",
+                  "silver",
+                  "gold",
+                  "platinum",
+                  "catastrophic"
+                ]
+              },
+              "ratingAreaId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1990,
+                "maximum": 2100
+              },
+              "baseRate21": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20000,
+                    "description": "monthly premium, age 21, non-tobacco"
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ]
+              },
+              "tobaccoFactor": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 2
+              },
+              "deductible": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "oopMax": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "oopMaxFamily": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200000
+              },
+              "benchmark": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "issuer",
+              "metal",
+              "ratingAreaId",
+              "year",
+              "baseRate21",
+              "tobaccoFactor",
+              "deductible",
+              "oopMax",
+              "oopMaxFamily",
+              "benchmark"
+            ]
+          },
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "ratingAreas",
+        "ageCurve",
+        "plans"
+      ]
+    },
+    "subsidy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fpl": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": 1990,
+                    "maximum": 2100
+                  },
+                  "base": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "perAdditionalPerson": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "year",
+                  "base",
+                  "perAdditionalPerson"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/sourceText"
+            },
+            "sourceUrl": {
+              "$ref": "common.schema.json#/$defs/httpsUrl"
+            },
+            "licence": {
+              "$ref": "common.schema.json#/$defs/licence"
+            }
+          },
+          "required": [
+            "rows",
+            "source",
+            "sourceUrl",
+            "licence"
+          ]
+        },
+        "laws": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "lawAsOf": {
+                "$ref": "common.schema.json#/$defs/isoDate"
+              },
+              "label": {
+                "$ref": "common.schema.json#/$defs/shortText"
+              },
+              "appliesFromYear": {
+                "type": "integer",
+                "minimum": 1990,
+                "maximum": 2100
+              },
+              "appliesToYear": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1990,
+                "maximum": 2100
+              },
+              "eligibilityCliffFplPct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "extendable": {
+                "type": "boolean"
+              },
+              "applicablePercentage": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fplFrom": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "fplTo": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "pctFrom": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    },
+                    "pctTo": {
+                      "$ref": "common.schema.json#/$defs/percent"
+                    }
+                  },
+                  "required": [
+                    "fplFrom",
+                    "fplTo",
+                    "pctFrom",
+                    "pctTo"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              },
+              "source": {
+                "$ref": "common.schema.json#/$defs/sourceText"
+              },
+              "sourceUrl": {
+                "$ref": "common.schema.json#/$defs/httpsUrl"
+              },
+              "licence": {
+                "$ref": "common.schema.json#/$defs/licence"
+              }
+            },
+            "required": [
+              "lawAsOf",
+              "label",
+              "appliesFromYear",
+              "appliesToYear",
+              "eligibilityCliffFplPct",
+              "applicablePercentage",
+              "source",
+              "sourceUrl",
+              "licence"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "fpl"
+      ]
+    },
+    "medicare": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "premiums": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "year": {
+                "type": "integer",
+                "minimum": 1990,
+                "maximum": 2100
+              },
+              "partB": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20000,
+                    "description": "monthly"
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ]
+              },
+              "partBDeductible": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000,
+                    "description": "annual"
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ]
+              },
+              "partDBase": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20000,
+                    "description": "monthly"
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ]
+              },
+              "partDOutOfPocketThreshold": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 50000
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ],
+                "description": "Part D annual out-of-pocket threshold: after it the enrollee pays nothing for covered drugs (Decision 59)"
+              },
+              "advantageMoopInNetwork": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 50000
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ],
+                "description": "Medicare Advantage mandatory in-network maximum out-of-pocket (Decision 59)"
+              }
+            },
+            "required": [
+              "year",
+              "partB",
+              "partBDeductible",
+              "partDBase"
+            ]
+          },
+          "maxItems": 10000
+        },
+        "irmaa": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "year": {
+                "type": "integer",
+                "minimum": 1990,
+                "maximum": 2100
+              },
+              "filing": {
+                "type": "string",
+                "enum": [
+                  "single",
+                  "marriedJoint"
+                ]
+              },
+              "magiUpTo": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "partBMonthly": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20000
+              },
+              "partDSurcharge": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20000
+              }
+            },
+            "required": [
+              "year",
+              "filing",
+              "magiUpTo",
+              "partBMonthly",
+              "partDSurcharge"
+            ]
+          },
+          "maxItems": 10000
+        },
+        "medigap": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "letter": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "D",
+                  "G",
+                  "HDG",
+                  "K",
+                  "L",
+                  "M",
+                  "N"
+                ]
+              },
+              "ageFrom": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "ageTo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "monthly": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20000
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ]
+              }
+            },
+            "required": [
+              "letter",
+              "ageFrom",
+              "ageTo",
+              "monthly"
+            ]
+          },
+          "maxItems": 10000
+        },
+        "eligibilityAge": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "irmaaSources": {
+          "type": "array",
+          "description": "Where each year of irmaa brackets comes from (Decision 60).",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "year": {
+                "type": "integer",
+                "minimum": 2000,
+                "maximum": 2200
+              },
+              "source": {
+                "$ref": "common.schema.json#/$defs/sourceText"
+              },
+              "sourceUrl": {
+                "$ref": "common.schema.json#/$defs/httpsUrl"
+              },
+              "asOf": {
+                "$ref": "common.schema.json#/$defs/isoDate"
+              },
+              "licence": {
+                "$ref": "common.schema.json#/$defs/licence"
+              }
+            },
+            "required": [
+              "year",
+              "source",
+              "sourceUrl",
+              "asOf",
+              "licence"
+            ]
+          }
+        }
+      },
+      "required": [
+        "premiums",
+        "irmaa",
+        "medigap",
+        "eligibilityAge"
+      ]
+    },
+    "utilisation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "band": {
+                "type": "string",
+                "enum": [
+                  "good",
+                  "managed",
+                  "complex"
+                ]
+              },
+              "annualOopExpected": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000,
+                    "description": "annual, at national cost index 1.00"
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ]
+              },
+              "annualOopLow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "annualOopHigh": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "ltcRisk": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            },
+            "required": [
+              "band",
+              "annualOopExpected",
+              "annualOopLow",
+              "annualOopHigh",
+              "ltcRisk"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "costIndexNote": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "rows"
+      ]
+    },
+    "privateIntl": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "byAge": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ageFrom": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "ageTo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "monthly": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20000
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ]
+              }
+            },
+            "required": [
+              "ageFrom",
+              "ageTo",
+              "monthly"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "byAge"
+      ]
+    },
+    "supplemental": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Supplemental (Medigap) rates for this place, by letter and age, optionally by pricing area: a state carries its own without repeating the national Medicare tables. Insurers price by groups of counties; a rate with an areaId applies in that area, a rate without one applies anywhere in the pack. The engine takes the nearest pack in the chain with a rate for the letter and age, then the national medicare.medigap list (Decisions 58 and 61).",
+      "properties": {
+        "rates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "letter": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "D",
+                  "G",
+                  "HDG",
+                  "K",
+                  "L",
+                  "M",
+                  "N"
+                ]
+              },
+              "ageFrom": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "ageTo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "monthly": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20000
+                  },
+                  "source": {
+                    "$ref": "common.schema.json#/$defs/sourceText"
+                  },
+                  "sourceUrl": {
+                    "$ref": "common.schema.json#/$defs/httpsUrl"
+                  },
+                  "licence": {
+                    "$ref": "common.schema.json#/$defs/licence"
+                  },
+                  "asOf": {
+                    "$ref": "common.schema.json#/$defs/isoDate"
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "sourceUrl",
+                  "asOf",
+                  "licence"
+                ]
+              },
+              "areaId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "pattern": "^[a-z0-9-]+$"
+              }
+            },
+            "required": [
+              "letter",
+              "ageFrom",
+              "ageTo",
+              "monthly"
+            ]
+          },
+          "maxItems": 10000
+        },
+        "areas": {
+          "type": "array",
+          "maxItems": 100,
+          "description": "Pricing areas, each a group of counties. The area marked rest prices every county the others do not list, and a location that names no county.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "name": {
+                "$ref": "common.schema.json#/$defs/shortText"
+              },
+              "counties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9 .'-]{0,63}$"
+                },
+                "maxItems": 10000
+              },
+              "rest": {
+                "const": true
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "counties"
+            ]
+          }
+        }
+      },
+      "required": [
+        "rates"
+      ]
+    },
+    "medicaid": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The state's own fact about Medicaid for adults without children: whether it has expanded, and to what percent of the poverty guideline. The engine prices a marketplace year under that line as Medicaid in a state that expanded, and with no credit under 100% of the guideline elsewhere (Decision 92). The section resolves up the location's chain like any other.",
+      "properties": {
+        "expanded": {
+          "type": "boolean"
+        },
+        "adultLimitFplPct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/sourceText"
+        },
+        "sourceUrl": {
+          "$ref": "common.schema.json#/$defs/httpsUrl"
+        },
+        "licence": {
+          "$ref": "common.schema.json#/$defs/licence"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      },
+      "required": [
+        "expanded",
+        "source",
+        "sourceUrl",
+        "asOf",
+        "licence"
+      ],
+      "if": {
+        "properties": {
+          "expanded": {
+            "const": true
+          }
+        },
+        "required": [
+          "expanded"
+        ]
+      },
+      "then": {
+        "properties": {
+          "adultLimitFplPct": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "adultLimitFplPct"
+        ]
+      }
+    },
+    "validUntil": {
+      "$ref": "common.schema.json#/$defs/isoDate",
+      "description": "The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."
+    },
+    "sectionsValidUntil": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).",
+      "properties": {
+        "system": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "marketplace": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "subsidy": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "medicare": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "utilisation": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "privateIntl": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "supplemental": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "medicaid": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        }
+      }
+    }
+  },
+  "required": [
+    "system",
+    "validUntil"
+  ]
+}

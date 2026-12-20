@@ -1,0 +1,48 @@
+{
+  "validUntil": "2027-12-31",
+  "jurisdiction": "us-wy",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": false,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 0,
+        "marriedJoint": 0,
+        "marriedSeparate": 0,
+        "headOfHousehold": 0
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "exempt",
+      "source": "Wyoming Business Council (state agency, W.S. 9-12-101), Why Wyoming: Business Resources, Tax Climate: 'NO personal state income tax.' Wyoming has never enacted an individual income tax; the Wyoming Department of Revenue (https://revenue.wyo.gov/) administers excise, mineral and property taxes only. No tax on wages, pensions, retirement distributions, interest, dividends or capital gains.",
+      "sourceUrl": "https://wyomingbusiness.org/why-wyoming/business-resources/",
+      "licence": "gov-open-data"
+    }
+  ]
+}

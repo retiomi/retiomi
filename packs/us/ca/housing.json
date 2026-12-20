@@ -1,0 +1,30 @@
+{
+  "validUntil": "2027-06-30",
+  "propertyTax": {
+    "rate": {
+      "value": 1,
+      "source": "California State Board of Equalization, 2024-25 Annual Report (Publication 306), 2024-25 Average Property Tax Rate by county: Proposition 13 limits the rate to one percent of assessed value plus the incremental rates for locally voter-approved bonded indebtedness",
+      "sourceUrl": "https://boe.ca.gov/legdiv/2024-2025/pub306.pdf",
+      "asOf": "2026-04-01",
+      "licence": "gov-open-data",
+      "note": "Statewide base rate. County average total rates for 2024-25 in the same report range from 1.000% to 1.248%; city packs carry their county average (Alameda 1.220%, Contra Costa 1.151%, San Francisco 1.174%, San Mateo 1.123%, Santa Clara 1.193%). Parcel taxes and special assessments are not included."
+    },
+    "assessment": "purchase-price-capped",
+    "annualAssessmentCapPct": {
+      "value": 2,
+      "source": "California State Board of Equalization, 2024-25 Annual Report: Proposition 13 limits annual increases in the base year value to a maximum of two percent",
+      "sourceUrl": "https://boe.ca.gov/legdiv/2024-2025/pub306.pdf",
+      "asOf": "2026-04-01",
+      "licence": "gov-open-data"
+    },
+    "reassessOnSale": true
+  },
+  "insuranceAnnual": {
+    "value": 1620,
+    "source": "U.S. Census Bureau, American Community Survey 2025 1-Year Estimates, table B25141 Homeowners Insurance Costs by Mortgage Status (Yearly), California",
+    "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25141.dat",
+    "asOf": "2026-10-29",
+    "licence": "public-domain-us-gov",
+    "note": "Median yearly premium of all owner-occupied homes, with and without a mortgage, interpolated within the table's cost bands. Fire, hazard and flood insurance as owners report it; condominiums and mobile homes are included."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "validUntil": "2028-12-31",
+  "system": "aca-marketplace",
+  "marketplace": {
+    "ratingAreas": [
+      {
+        "id": "fx-r1-1",
+        "name": "Rating area 1",
+        "counties": [
+          "north county"
+        ]
+      }
+    ],
+    "ageCurve": {
+      "points": [
+        {
+          "age": 21,
+          "factor": 1
+        },
+        {
+          "age": 40,
+          "factor": 1.278
+        },
+        {
+          "age": 64,
+          "factor": 3
+        }
+      ],
+      "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+      "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+      "licence": "CC0-1.0",
+      "asOf": "2026-03-01"
+    },
+    "plans": [
+      {
+        "id": "fx-r1-silver-1",
+        "issuer": "Fixture Health",
+        "metal": "silver",
+        "ratingAreaId": "fx-r1-1",
+        "year": 2026,
+        "baseRate21": {
+          "value": 420,
+          "source": "Fixture Statistics Office, Synthetic Price Report 2026",
+          "sourceUrl": "https://fixture.invalid/reports/prices-2026",
+          "licence": "CC0-1.0",
+          "asOf": "2026-03-01"
+        },
+        "tobaccoFactor": 1,
+        "deductible": 5000,
+        "oopMax": 9200,
+        "oopMaxFamily": 18400,
+        "benchmark": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "fx/r1/city",
+  "name": "Fixture City",
+  "country": "fx",
+  "region": "r1",
+  "parentId": "fx",
+  "currency": "USD",
+  "asOf": "2026-03-01",
+  "maintainers": [
+    "person-1",
+    "person-2"
+  ],
+  "licence": "CC-BY-4.0"
+}

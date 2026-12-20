@@ -1,0 +1,75 @@
+{
+  "provider": "openai",
+  "transcript": "statement-rows",
+  "authored": "by hand from the provider's documented request and response shapes, 2026-11-15",
+  "request": {
+    "model": "gpt-6-astra",
+    "max_output_tokens": 32000,
+    "store": false,
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_file",
+            "filename": "document.pdf",
+            "file_data": "data:application/pdf;base64,JVBERi0xLjcKJSBjb25mb3JtYW5jZSBkb2N1bWVudCBwYXJ0Cg=="
+          },
+          {
+            "type": "input_text",
+            "text": "Return every transaction row on these pages."
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "statement_rows"
+      }
+    ],
+    "tool_choice": {
+      "type": "function",
+      "name": "statement_rows"
+    }
+  },
+  "response": {
+    "id": "resp_rows",
+    "object": "response",
+    "created_at": 1763193600,
+    "status": "completed",
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "model": "gpt-6-astra",
+    "output": [
+      {
+        "id": "rs_rows",
+        "type": "reasoning",
+        "summary": [],
+        "encrypted_content": "gAAAAABencrypted-reasoning-blob"
+      },
+      {
+        "id": "fc_rows",
+        "type": "function_call",
+        "status": "completed",
+        "call_id": "call_rows_1",
+        "name": "statement_rows",
+        "arguments": "{\"rows\":[{\"date\":\"2026-03-02\",\"description\":\"CORNER GROCER 114\",\"amount\":84.1,\"kind\":\"purchase\"},{\"date\":\"2026-03-05\",\"description\":\"CITY TRANSIT PASS\",\"amount\":62,\"kind\":\"purchase\"},{\"date\":\"2026-03-09\",\"description\":\"PAYMENT RECEIVED - THANK YOU\",\"amount\":500,\"kind\":\"payment\"},{\"date\":\"2026-03-14\",\"description\":\"CORNER GROCER 114 RETURN\",\"amount\":12.5,\"kind\":\"refund\"},{\"date\":\"2026-03-28\",\"description\":\"LATE FEE\",\"amount\":25,\"kind\":\"fee\"}],\"account\":{\"lastFour\":\"0000\"},\"period\":{\"from\":\"2026-03-01\",\"to\":\"2026-03-31\"},\"printedTotals\":{\"purchases\":146.1,\"payments\":500},\"complete\":true}"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "store": false,
+    "usage": {
+      "input_tokens": 4890,
+      "output_tokens": 231,
+      "total_tokens": 5121,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "validUntil": "2027-12-31",
+  "jurisdiction": "us-fl",
+  "level": "subnational",
+  "indexBracketsAfterLastYear": false,
+  "years": [
+    {
+      "year": 2026,
+      "brackets": {
+        "single": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedJoint": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "marriedSeparate": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ],
+        "headOfHousehold": [
+          {
+            "upTo": null,
+            "rate": 0
+          }
+        ]
+      },
+      "standardDeduction": {
+        "single": 0,
+        "marriedJoint": 0,
+        "marriedSeparate": 0,
+        "headOfHousehold": 0
+      },
+      "socialSecurityBenefits": "exempt",
+      "retirementIncome": "exempt",
+      "source": "Florida Department of Revenue, FAQ 'Do I have to file a personal income tax return in Florida?': 'Florida does not impose a personal income tax, so there are no filing requirements.' (Florida Constitution art. VII s. 5 bars a state income tax on natural persons.) No tax on wages, pensions, retirement distributions, interest, dividends or capital gains.",
+      "sourceUrl": "https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466",
+      "licence": "gov-open-data"
+    }
+  ]
+}

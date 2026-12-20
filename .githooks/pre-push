@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Captomi pre-push STUB — thin, fail-closed delegator to the machine-installed shared gate.
+# (docs/githooks-consolidation-spec.md #208. The shared driver + libs live in the installed active
+# snapshot; the only repo-owned gate logic is .githooks/lib/run-tests.sh.)
+#
+# This file is deliberately tiny and STABLE — it should never need another per-repo sweep.
+# MIN_COMPAT is the compatibility floor: it bumps ONLY on a breaking stub<->driver interface
+# change (which is a per-repo PR by nature). It does NOT track releases — freshness is the
+# ship-time per-machine verify duty, not a stub check.
+set -u
+MIN_COMPAT=1
+GH_ROOT="${CAPTOMI_GITHOOKS_HOME:-$HOME/.captomi/githooks}"
+
+fail() {
+  printf '\033[0;31mpre-push gate: %s\033[0m\n' "$*" >&2
+  printf '  This gate FAILS CLOSED: the push is blocked until the machine is bootstrapped.\n' >&2
+  printf '  Bootstrap: bash .githooks-shared/install.sh   (from a Captomi platform clone)\n' >&2
+  exit 1
+}
+
+[ -e "$GH_ROOT/current" ] || fail "no installed gate snapshot at $GH_ROOT/current (machine not bootstrapped)"
+ACTIVE="$(cd -P "$GH_ROOT/current" 2>/dev/null && pwd)" || fail "installed snapshot at $GH_ROOT/current is unreadable"
+VER="$(cat "$ACTIVE/VERSION" 2>/dev/null || echo '')"
+case "$VER" in (''|*[!0-9]*) fail "installed VERSION is malformed ('$VER') — re-run the installer";; esac
+[ "$VER" -ge "$MIN_COMPAT" ] || fail "installed gate release $VER is below this repo's floor $MIN_COMPAT — re-run the installer"
+[ -f "$ACTIVE/pre-push" ] || fail "installed snapshot lacks the driver — re-run the installer"
+
+export CAPTOMI_GITHOOKS_ACTIVE="$ACTIVE"
+# stdin (the pushed-ref lines) passes straight through to the driver via exec.
+exec /bin/bash "$ACTIVE/pre-push" "$@"
