@@ -7376,7 +7376,7 @@ return errors === 0;
 }
 
 export const healthcare = validate14;
-const schema143 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/healthcare.schema.json","title":"healthcare.json (HealthcareFile)","type":"object","additionalProperties":false,"properties":{"system":{"type":"string","enum":["aca-marketplace","medicare","national-health","private-only"]},"marketplace":{"type":"object","additionalProperties":false,"properties":{"ratingAreas":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"},"name":{"$ref":"common.schema.json#/$defs/shortText"},"counties":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9 .'-]{0,63}$"},"maxItems":10000},"statewide":{"const":true,"description":"The state's average across its rating areas: used where the location names no county or no other area lists it. Its counties may be empty."},"zips":{"type":"array","items":{"type":"string","pattern":"^[0-9]{5}$"},"maxItems":10000}},"required":["id","name","counties"],"if":{"properties":{"statewide":{"const":true}},"required":["statewide"]},"else":{"properties":{"counties":{"type":"array","minItems":1}}}},"maxItems":10000},"ageCurve":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"age":{"type":"integer","minimum":0,"maximum":64},"factor":{"type":"number","minimum":0.5,"maximum":5}},"required":["age","factor"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"}},"required":["points","source","sourceUrl","licence","asOf"]},"plans":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","minLength":1,"maxLength":64,"pattern":"^[A-Za-z0-9._-]+$"},"issuer":{"$ref":"common.schema.json#/$defs/shortText"},"metal":{"type":"string","enum":["bronze","silver","gold","platinum","catastrophic"]},"ratingAreaId":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"},"year":{"type":"integer","minimum":1990,"maximum":2100},"baseRate21":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000,"description":"monthly premium, age 21, non-tobacco"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"tobaccoFactor":{"type":"number","minimum":1,"maximum":2},"deductible":{"type":"number","minimum":0,"maximum":100000},"oopMax":{"type":"number","minimum":0,"maximum":100000},"oopMaxFamily":{"type":"number","minimum":0,"maximum":200000},"benchmark":{"type":"boolean"}},"required":["id","issuer","metal","ratingAreaId","year","baseRate21","tobaccoFactor","deductible","oopMax","oopMaxFamily","benchmark"]},"maxItems":10000}},"required":["ratingAreas","ageCurve","plans"]},"subsidy":{"type":"object","additionalProperties":false,"properties":{"fpl":{"type":"object","additionalProperties":false,"properties":{"rows":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1990,"maximum":2100},"base":{"type":"number","minimum":0,"maximum":1000000},"perAdditionalPerson":{"type":"number","minimum":0,"maximum":1000000}},"required":["year","base","perAdditionalPerson"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["rows","source","sourceUrl","licence"]},"laws":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"lawAsOf":{"$ref":"common.schema.json#/$defs/isoDate"},"label":{"$ref":"common.schema.json#/$defs/shortText"},"appliesFromYear":{"type":"integer","minimum":1990,"maximum":2100},"appliesToYear":{"type":["integer","null"],"minimum":1990,"maximum":2100},"eligibilityCliffFplPct":{"type":["number","null"],"minimum":0,"maximum":10000},"extendable":{"type":"boolean"},"applicablePercentage":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"fplFrom":{"type":"number","minimum":0,"maximum":10000},"fplTo":{"type":["number","null"],"minimum":0,"maximum":10000},"pctFrom":{"$ref":"common.schema.json#/$defs/percent"},"pctTo":{"$ref":"common.schema.json#/$defs/percent"}},"required":["fplFrom","fplTo","pctFrom","pctTo"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["lawAsOf","label","appliesFromYear","appliesToYear","eligibilityCliffFplPct","applicablePercentage","source","sourceUrl","licence"]},"minItems":1,"maxItems":10000}},"required":["fpl"]},"medicare":{"type":"object","additionalProperties":false,"properties":{"premiums":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1990,"maximum":2100},"partB":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000,"description":"monthly"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"partBDeductible":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":100000,"description":"annual"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"partDBase":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000,"description":"monthly"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"partDOutOfPocketThreshold":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":50000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"],"description":"Part D annual out-of-pocket threshold: after it the enrollee pays nothing for covered drugs (Decision 59)"},"advantageMoopInNetwork":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":50000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"],"description":"Medicare Advantage mandatory in-network maximum out-of-pocket (Decision 59)"}},"required":["year","partB","partBDeductible","partDBase"]},"maxItems":10000},"irmaa":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1990,"maximum":2100},"filing":{"type":"string","enum":["single","marriedJoint"]},"magiUpTo":{"type":["number","null"],"minimum":0,"maximum":100000000},"partBMonthly":{"type":"number","minimum":0,"maximum":20000},"partDSurcharge":{"type":"number","minimum":0,"maximum":20000}},"required":["year","filing","magiUpTo","partBMonthly","partDSurcharge"]},"maxItems":10000},"medigap":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"letter":{"type":"string","enum":["A","B","D","G","HDG","K","L","M","N"]},"ageFrom":{"type":"integer","minimum":0,"maximum":120},"ageTo":{"type":"integer","minimum":0,"maximum":120},"monthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]}},"required":["letter","ageFrom","ageTo","monthly"]},"maxItems":10000},"eligibilityAge":{"type":"integer","minimum":0,"maximum":120},"irmaaSources":{"type":"array","description":"Where each year of irmaa brackets comes from (Decision 60).","maxItems":100,"items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":2000,"maximum":2200},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["year","source","sourceUrl","asOf","licence"]}}},"required":["premiums","irmaa","medigap","eligibilityAge"]},"utilisation":{"type":"object","additionalProperties":false,"properties":{"rows":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"band":{"type":"string","enum":["good","managed","complex"]},"annualOopExpected":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":1000000,"description":"annual, at national cost index 1.00"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"annualOopLow":{"type":"number","minimum":0,"maximum":1000000},"annualOopHigh":{"type":"number","minimum":0,"maximum":1000000},"ltcRisk":{"type":"string","enum":["low","medium","high"]}},"required":["band","annualOopExpected","annualOopLow","annualOopHigh","ltcRisk"]},"minItems":1,"maxItems":10000},"costIndexNote":{"$ref":"common.schema.json#/$defs/note"}},"required":["rows"]},"privateIntl":{"type":"object","additionalProperties":false,"properties":{"byAge":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"ageFrom":{"type":"integer","minimum":0,"maximum":120},"ageTo":{"type":"integer","minimum":0,"maximum":120},"monthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]}},"required":["ageFrom","ageTo","monthly"]},"minItems":1,"maxItems":10000}},"required":["byAge"]},"supplemental":{"type":"object","additionalProperties":false,"description":"Supplemental (Medigap) rates for this place, by letter and age, optionally by pricing area: a state carries its own without repeating the national Medicare tables. Insurers price by groups of counties; a rate with an areaId applies in that area, a rate without one applies anywhere in the pack. The engine takes the nearest pack in the chain with a rate for the letter and age, then the national medicare.medigap list (Decisions 58 and 61).","properties":{"rates":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"letter":{"type":"string","enum":["A","B","D","G","HDG","K","L","M","N"]},"ageFrom":{"type":"integer","minimum":0,"maximum":120},"ageTo":{"type":"integer","minimum":0,"maximum":120},"monthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"areaId":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"}},"required":["letter","ageFrom","ageTo","monthly"]},"maxItems":10000},"areas":{"type":"array","maxItems":100,"description":"Pricing areas, each a group of counties. The area marked rest prices every county the others do not list, and a location that names no county.","items":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"},"name":{"$ref":"common.schema.json#/$defs/shortText"},"counties":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9 .'-]{0,63}$"},"maxItems":10000},"rest":{"const":true}},"required":["id","name","counties"]}}},"required":["rates"]},"medicaid":{"type":"object","additionalProperties":false,"description":"The state's own fact about Medicaid for adults without children: whether it has expanded, and to what percent of the poverty guideline. The engine prices a marketplace year under that line as Medicaid in a state that expanded, and with no credit under 100% of the guideline elsewhere (Decision 92). The section resolves up the location's chain like any other.","properties":{"expanded":{"type":"boolean"},"adultLimitFplPct":{"type":"number","minimum":0,"maximum":400},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["expanded","source","sourceUrl","asOf","licence"],"if":{"properties":{"expanded":{"const":true}},"required":["expanded"]},"then":{"properties":{"adultLimitFplPct":{"type":"number"}},"required":["adultLimitFplPct"]}},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"system":{"$ref":"common.schema.json#/$defs/isoDate"},"marketplace":{"$ref":"common.schema.json#/$defs/isoDate"},"subsidy":{"$ref":"common.schema.json#/$defs/isoDate"},"medicare":{"$ref":"common.schema.json#/$defs/isoDate"},"utilisation":{"$ref":"common.schema.json#/$defs/isoDate"},"privateIntl":{"$ref":"common.schema.json#/$defs/isoDate"},"supplemental":{"$ref":"common.schema.json#/$defs/isoDate"},"medicaid":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["system","validUntil"]};
+const schema143 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/healthcare.schema.json","title":"healthcare.json (HealthcareFile)","type":"object","additionalProperties":false,"properties":{"system":{"type":"string","enum":["aca-marketplace","medicare","national-health","private-only"]},"marketplace":{"type":"object","additionalProperties":false,"properties":{"ratingAreas":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"},"name":{"$ref":"common.schema.json#/$defs/shortText"},"counties":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9 .'-]{0,63}$"},"maxItems":10000},"statewide":{"const":true,"description":"The state's average across its rating areas: used where the location names no county or no other area lists it. Its counties may be empty."},"zips":{"type":"array","items":{"type":"string","pattern":"^[0-9]{5}$"},"maxItems":10000}},"required":["id","name","counties"],"if":{"properties":{"statewide":{"const":true}},"required":["statewide"]},"else":{"properties":{"counties":{"type":"array","minItems":1}}}},"maxItems":10000},"ageCurve":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"age":{"type":"integer","minimum":0,"maximum":64},"factor":{"type":"number","minimum":0.5,"maximum":5}},"required":["age","factor"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"}},"required":["points","source","sourceUrl","licence","asOf"]},"plans":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","minLength":1,"maxLength":64,"pattern":"^[A-Za-z0-9._-]+$"},"issuer":{"$ref":"common.schema.json#/$defs/shortText"},"metal":{"type":"string","enum":["bronze","silver","gold","platinum","catastrophic"]},"ratingAreaId":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"},"year":{"type":"integer","minimum":1990,"maximum":2100},"baseRate21":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000,"description":"monthly premium, age 21, standard rate"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"tobaccoFactor":{"type":"number","minimum":1,"maximum":2},"deductible":{"type":"number","minimum":0,"maximum":100000},"oopMax":{"type":"number","minimum":0,"maximum":100000},"oopMaxFamily":{"type":"number","minimum":0,"maximum":200000},"benchmark":{"type":"boolean"}},"required":["id","issuer","metal","ratingAreaId","year","baseRate21","tobaccoFactor","deductible","oopMax","oopMaxFamily","benchmark"]},"maxItems":10000}},"required":["ratingAreas","ageCurve","plans"]},"subsidy":{"type":"object","additionalProperties":false,"properties":{"fpl":{"type":"object","additionalProperties":false,"properties":{"rows":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1990,"maximum":2100},"base":{"type":"number","minimum":0,"maximum":1000000},"perAdditionalPerson":{"type":"number","minimum":0,"maximum":1000000}},"required":["year","base","perAdditionalPerson"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["rows","source","sourceUrl","licence"]},"laws":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"lawAsOf":{"$ref":"common.schema.json#/$defs/isoDate"},"label":{"$ref":"common.schema.json#/$defs/shortText"},"appliesFromYear":{"type":"integer","minimum":1990,"maximum":2100},"appliesToYear":{"type":["integer","null"],"minimum":1990,"maximum":2100},"eligibilityCliffFplPct":{"type":["number","null"],"minimum":0,"maximum":10000},"extendable":{"type":"boolean"},"applicablePercentage":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"fplFrom":{"type":"number","minimum":0,"maximum":10000},"fplTo":{"type":["number","null"],"minimum":0,"maximum":10000},"pctFrom":{"$ref":"common.schema.json#/$defs/percent"},"pctTo":{"$ref":"common.schema.json#/$defs/percent"}},"required":["fplFrom","fplTo","pctFrom","pctTo"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["lawAsOf","label","appliesFromYear","appliesToYear","eligibilityCliffFplPct","applicablePercentage","source","sourceUrl","licence"]},"minItems":1,"maxItems":10000}},"required":["fpl"]},"medicare":{"type":"object","additionalProperties":false,"properties":{"premiums":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1990,"maximum":2100},"partB":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000,"description":"monthly"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"partBDeductible":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":100000,"description":"annual"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"partDBase":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000,"description":"monthly"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"partDOutOfPocketThreshold":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":50000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"],"description":"Part D annual out-of-pocket threshold: after it the enrollee pays nothing for covered drugs (Decision 59)"},"advantageMoopInNetwork":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":50000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"],"description":"Medicare Advantage mandatory in-network maximum out-of-pocket (Decision 59)"}},"required":["year","partB","partBDeductible","partDBase"]},"maxItems":10000},"irmaa":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1990,"maximum":2100},"filing":{"type":"string","enum":["single","marriedJoint"]},"magiUpTo":{"type":["number","null"],"minimum":0,"maximum":100000000},"partBMonthly":{"type":"number","minimum":0,"maximum":20000},"partDSurcharge":{"type":"number","minimum":0,"maximum":20000}},"required":["year","filing","magiUpTo","partBMonthly","partDSurcharge"]},"maxItems":10000},"medigap":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"letter":{"type":"string","enum":["A","B","D","G","HDG","K","L","M","N"]},"ageFrom":{"type":"integer","minimum":0,"maximum":120},"ageTo":{"type":"integer","minimum":0,"maximum":120},"monthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]}},"required":["letter","ageFrom","ageTo","monthly"]},"maxItems":10000},"eligibilityAge":{"type":"integer","minimum":0,"maximum":120},"irmaaSources":{"type":"array","description":"Where each year of irmaa brackets comes from (Decision 60).","maxItems":100,"items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":2000,"maximum":2200},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["year","source","sourceUrl","asOf","licence"]}}},"required":["premiums","irmaa","medigap","eligibilityAge"]},"typicalOop":{"type":"object","additionalProperties":false,"properties":{"rows":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"ageFrom":{"type":"integer","minimum":0,"maximum":130},"ageTo":{"type":"integer","minimum":0,"maximum":130},"annualOop":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":1000000,"description":"annual, at national cost index 1.00"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]}},"required":["ageFrom","ageTo","annualOop"]},"minItems":1,"maxItems":20}},"required":["rows"]},"privateIntl":{"type":"object","additionalProperties":false,"properties":{"byAge":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"ageFrom":{"type":"integer","minimum":0,"maximum":120},"ageTo":{"type":"integer","minimum":0,"maximum":120},"monthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]}},"required":["ageFrom","ageTo","monthly"]},"minItems":1,"maxItems":10000}},"required":["byAge"]},"supplemental":{"type":"object","additionalProperties":false,"description":"Supplemental (Medigap) rates for this place, by letter and age, optionally by pricing area: a state carries its own without repeating the national Medicare tables. Insurers price by groups of counties; a rate with an areaId applies in that area, a rate without one applies anywhere in the pack. The engine takes the nearest pack in the chain with a rate for the letter and age, then the national medicare.medigap list (Decisions 58 and 61).","properties":{"rates":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"letter":{"type":"string","enum":["A","B","D","G","HDG","K","L","M","N"]},"ageFrom":{"type":"integer","minimum":0,"maximum":120},"ageTo":{"type":"integer","minimum":0,"maximum":120},"monthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":20000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"areaId":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"}},"required":["letter","ageFrom","ageTo","monthly"]},"maxItems":10000},"areas":{"type":"array","maxItems":100,"description":"Pricing areas, each a group of counties. The area marked rest prices every county the others do not list, and a location that names no county.","items":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"},"name":{"$ref":"common.schema.json#/$defs/shortText"},"counties":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9 .'-]{0,63}$"},"maxItems":10000},"rest":{"const":true}},"required":["id","name","counties"]}}},"required":["rates"]},"medicaid":{"type":"object","additionalProperties":false,"description":"The state's own fact about Medicaid for adults without children: whether it has expanded, and to what percent of the poverty guideline. The engine prices a marketplace year under that line as Medicaid in a state that expanded, and with no credit under 100% of the guideline elsewhere (Decision 92). The section resolves up the location's chain like any other.","properties":{"expanded":{"type":"boolean"},"adultLimitFplPct":{"type":"number","minimum":0,"maximum":400},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["expanded","source","sourceUrl","asOf","licence"],"if":{"properties":{"expanded":{"const":true}},"required":["expanded"]},"then":{"properties":{"adultLimitFplPct":{"type":"number"}},"required":["adultLimitFplPct"]}},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"system":{"$ref":"common.schema.json#/$defs/isoDate"},"marketplace":{"$ref":"common.schema.json#/$defs/isoDate"},"subsidy":{"$ref":"common.schema.json#/$defs/isoDate"},"medicare":{"$ref":"common.schema.json#/$defs/isoDate"},"typicalOop":{"$ref":"common.schema.json#/$defs/isoDate"},"privateIntl":{"$ref":"common.schema.json#/$defs/isoDate"},"supplemental":{"$ref":"common.schema.json#/$defs/isoDate"},"medicaid":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["system","validUntil"]};
 const schema160 = {"type":"number","minimum":0,"maximum":100};
 const pattern68 = new RegExp("^[a-z0-9-]+$", "u");
 const pattern69 = new RegExp("^[a-z][a-z0-9 .'-]{0,63}$", "u");
@@ -12809,11 +12809,11 @@ vErrors.push(err470);
 errors++;
 }
 }
-if(data.utilisation !== undefined){
-let data134 = data.utilisation;
+if(data.typicalOop !== undefined){
+let data134 = data.typicalOop;
 if(data134 && typeof data134 == "object" && !Array.isArray(data134)){
 if(data134.rows === undefined){
-const err471 = {instancePath:instancePath+"/utilisation",schemaPath:"#/properties/utilisation/required",keyword:"required",params:{missingProperty: "rows"},message:"must have required property '"+"rows"+"'"};
+const err471 = {instancePath:instancePath+"/typicalOop",schemaPath:"#/properties/typicalOop/required",keyword:"required",params:{missingProperty: "rows"},message:"must have required property '"+"rows"+"'"};
 if(vErrors === null){
 vErrors = [err471];
 }
@@ -12823,8 +12823,8 @@ vErrors.push(err471);
 errors++;
 }
 for(const key23 in data134){
-if(!((key23 === "rows") || (key23 === "costIndexNote"))){
-const err472 = {instancePath:instancePath+"/utilisation",schemaPath:"#/properties/utilisation/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key23},message:"must NOT have additional properties"};
+if(!(key23 === "rows")){
+const err472 = {instancePath:instancePath+"/typicalOop",schemaPath:"#/properties/typicalOop/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key23},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err472];
 }
@@ -12837,8 +12837,8 @@ errors++;
 if(data134.rows !== undefined){
 let data135 = data134.rows;
 if(Array.isArray(data135)){
-if(data135.length > 10000){
-const err473 = {instancePath:instancePath+"/utilisation/rows",schemaPath:"#/properties/utilisation/properties/rows/maxItems",keyword:"maxItems",params:{limit: 10000},message:"must NOT have more than 10000 items"};
+if(data135.length > 20){
+const err473 = {instancePath:instancePath+"/typicalOop/rows",schemaPath:"#/properties/typicalOop/properties/rows/maxItems",keyword:"maxItems",params:{limit: 20},message:"must NOT have more than 20 items"};
 if(vErrors === null){
 vErrors = [err473];
 }
@@ -12848,7 +12848,7 @@ vErrors.push(err473);
 errors++;
 }
 if(data135.length < 1){
-const err474 = {instancePath:instancePath+"/utilisation/rows",schemaPath:"#/properties/utilisation/properties/rows/minItems",keyword:"minItems",params:{limit: 1},message:"must NOT have fewer than 1 items"};
+const err474 = {instancePath:instancePath+"/typicalOop/rows",schemaPath:"#/properties/typicalOop/properties/rows/minItems",keyword:"minItems",params:{limit: 1},message:"must NOT have fewer than 1 items"};
 if(vErrors === null){
 vErrors = [err474];
 }
@@ -12861,8 +12861,8 @@ const len12 = data135.length;
 for(let i12=0; i12<len12; i12++){
 let data136 = data135[i12];
 if(data136 && typeof data136 == "object" && !Array.isArray(data136)){
-if(data136.band === undefined){
-const err475 = {instancePath:instancePath+"/utilisation/rows/" + i12,schemaPath:"#/properties/utilisation/properties/rows/items/required",keyword:"required",params:{missingProperty: "band"},message:"must have required property '"+"band"+"'"};
+if(data136.ageFrom === undefined){
+const err475 = {instancePath:instancePath+"/typicalOop/rows/" + i12,schemaPath:"#/properties/typicalOop/properties/rows/items/required",keyword:"required",params:{missingProperty: "ageFrom"},message:"must have required property '"+"ageFrom"+"'"};
 if(vErrors === null){
 vErrors = [err475];
 }
@@ -12871,8 +12871,8 @@ vErrors.push(err475);
 }
 errors++;
 }
-if(data136.annualOopExpected === undefined){
-const err476 = {instancePath:instancePath+"/utilisation/rows/" + i12,schemaPath:"#/properties/utilisation/properties/rows/items/required",keyword:"required",params:{missingProperty: "annualOopExpected"},message:"must have required property '"+"annualOopExpected"+"'"};
+if(data136.ageTo === undefined){
+const err476 = {instancePath:instancePath+"/typicalOop/rows/" + i12,schemaPath:"#/properties/typicalOop/properties/rows/items/required",keyword:"required",params:{missingProperty: "ageTo"},message:"must have required property '"+"ageTo"+"'"};
 if(vErrors === null){
 vErrors = [err476];
 }
@@ -12881,8 +12881,8 @@ vErrors.push(err476);
 }
 errors++;
 }
-if(data136.annualOopLow === undefined){
-const err477 = {instancePath:instancePath+"/utilisation/rows/" + i12,schemaPath:"#/properties/utilisation/properties/rows/items/required",keyword:"required",params:{missingProperty: "annualOopLow"},message:"must have required property '"+"annualOopLow"+"'"};
+if(data136.annualOop === undefined){
+const err477 = {instancePath:instancePath+"/typicalOop/rows/" + i12,schemaPath:"#/properties/typicalOop/properties/rows/items/required",keyword:"required",params:{missingProperty: "annualOop"},message:"must have required property '"+"annualOop"+"'"};
 if(vErrors === null){
 vErrors = [err477];
 }
@@ -12891,8 +12891,9 @@ vErrors.push(err477);
 }
 errors++;
 }
-if(data136.annualOopHigh === undefined){
-const err478 = {instancePath:instancePath+"/utilisation/rows/" + i12,schemaPath:"#/properties/utilisation/properties/rows/items/required",keyword:"required",params:{missingProperty: "annualOopHigh"},message:"must have required property '"+"annualOopHigh"+"'"};
+for(const key24 in data136){
+if(!(((key24 === "ageFrom") || (key24 === "ageTo")) || (key24 === "annualOop"))){
+const err478 = {instancePath:instancePath+"/typicalOop/rows/" + i12,schemaPath:"#/properties/typicalOop/properties/rows/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key24},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err478];
 }
@@ -12901,8 +12902,11 @@ vErrors.push(err478);
 }
 errors++;
 }
-if(data136.ltcRisk === undefined){
-const err479 = {instancePath:instancePath+"/utilisation/rows/" + i12,schemaPath:"#/properties/utilisation/properties/rows/items/required",keyword:"required",params:{missingProperty: "ltcRisk"},message:"must have required property '"+"ltcRisk"+"'"};
+}
+if(data136.ageFrom !== undefined){
+let data137 = data136.ageFrom;
+if(!(((typeof data137 == "number") && (!(data137 % 1) && !isNaN(data137))) && (isFinite(data137)))){
+const err479 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/ageFrom",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/ageFrom/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
 if(vErrors === null){
 vErrors = [err479];
 }
@@ -12911,9 +12915,9 @@ vErrors.push(err479);
 }
 errors++;
 }
-for(const key24 in data136){
-if(!(((((key24 === "band") || (key24 === "annualOopExpected")) || (key24 === "annualOopLow")) || (key24 === "annualOopHigh")) || (key24 === "ltcRisk"))){
-const err480 = {instancePath:instancePath+"/utilisation/rows/" + i12,schemaPath:"#/properties/utilisation/properties/rows/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key24},message:"must NOT have additional properties"};
+if((typeof data137 == "number") && (isFinite(data137))){
+if(data137 > 130 || isNaN(data137)){
+const err480 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/ageFrom",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/ageFrom/maximum",keyword:"maximum",params:{comparison: "<=", limit: 130},message:"must be <= 130"};
 if(vErrors === null){
 vErrors = [err480];
 }
@@ -12922,11 +12926,8 @@ vErrors.push(err480);
 }
 errors++;
 }
-}
-if(data136.band !== undefined){
-let data137 = data136.band;
-if(typeof data137 !== "string"){
-const err481 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/band",schemaPath:"#/properties/utilisation/properties/rows/items/properties/band/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data137 < 0 || isNaN(data137)){
+const err481 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/ageFrom",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/ageFrom/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err481];
 }
@@ -12935,8 +12936,12 @@ vErrors.push(err481);
 }
 errors++;
 }
-if(!(((data137 === "good") || (data137 === "managed")) || (data137 === "complex"))){
-const err482 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/band",schemaPath:"#/properties/utilisation/properties/rows/items/properties/band/enum",keyword:"enum",params:{allowedValues: schema143.properties.utilisation.properties.rows.items.properties.band.enum},message:"must be equal to one of the allowed values"};
+}
+}
+if(data136.ageTo !== undefined){
+let data138 = data136.ageTo;
+if(!(((typeof data138 == "number") && (!(data138 % 1) && !isNaN(data138))) && (isFinite(data138)))){
+const err482 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/ageTo",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/ageTo/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
 if(vErrors === null){
 vErrors = [err482];
 }
@@ -12945,12 +12950,9 @@ vErrors.push(err482);
 }
 errors++;
 }
-}
-if(data136.annualOopExpected !== undefined){
-let data138 = data136.annualOopExpected;
-if(data138 && typeof data138 == "object" && !Array.isArray(data138)){
-if(data138.value === undefined){
-const err483 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/required",keyword:"required",params:{missingProperty: "value"},message:"must have required property '"+"value"+"'"};
+if((typeof data138 == "number") && (isFinite(data138))){
+if(data138 > 130 || isNaN(data138)){
+const err483 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/ageTo",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/ageTo/maximum",keyword:"maximum",params:{comparison: "<=", limit: 130},message:"must be <= 130"};
 if(vErrors === null){
 vErrors = [err483];
 }
@@ -12959,8 +12961,8 @@ vErrors.push(err483);
 }
 errors++;
 }
-if(data138.source === undefined){
-const err484 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/required",keyword:"required",params:{missingProperty: "source"},message:"must have required property '"+"source"+"'"};
+if(data138 < 0 || isNaN(data138)){
+const err484 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/ageTo",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/ageTo/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err484];
 }
@@ -12969,8 +12971,13 @@ vErrors.push(err484);
 }
 errors++;
 }
-if(data138.sourceUrl === undefined){
-const err485 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/required",keyword:"required",params:{missingProperty: "sourceUrl"},message:"must have required property '"+"sourceUrl"+"'"};
+}
+}
+if(data136.annualOop !== undefined){
+let data139 = data136.annualOop;
+if(data139 && typeof data139 == "object" && !Array.isArray(data139)){
+if(data139.value === undefined){
+const err485 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/required",keyword:"required",params:{missingProperty: "value"},message:"must have required property '"+"value"+"'"};
 if(vErrors === null){
 vErrors = [err485];
 }
@@ -12979,8 +12986,8 @@ vErrors.push(err485);
 }
 errors++;
 }
-if(data138.asOf === undefined){
-const err486 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/required",keyword:"required",params:{missingProperty: "asOf"},message:"must have required property '"+"asOf"+"'"};
+if(data139.source === undefined){
+const err486 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/required",keyword:"required",params:{missingProperty: "source"},message:"must have required property '"+"source"+"'"};
 if(vErrors === null){
 vErrors = [err486];
 }
@@ -12989,8 +12996,8 @@ vErrors.push(err486);
 }
 errors++;
 }
-if(data138.licence === undefined){
-const err487 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/required",keyword:"required",params:{missingProperty: "licence"},message:"must have required property '"+"licence"+"'"};
+if(data139.sourceUrl === undefined){
+const err487 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/required",keyword:"required",params:{missingProperty: "sourceUrl"},message:"must have required property '"+"sourceUrl"+"'"};
 if(vErrors === null){
 vErrors = [err487];
 }
@@ -12999,9 +13006,8 @@ vErrors.push(err487);
 }
 errors++;
 }
-for(const key25 in data138){
-if(!((((((key25 === "value") || (key25 === "source")) || (key25 === "sourceUrl")) || (key25 === "licence")) || (key25 === "asOf")) || (key25 === "note"))){
-const err488 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key25},message:"must NOT have additional properties"};
+if(data139.asOf === undefined){
+const err488 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/required",keyword:"required",params:{missingProperty: "asOf"},message:"must have required property '"+"asOf"+"'"};
 if(vErrors === null){
 vErrors = [err488];
 }
@@ -13010,12 +13016,8 @@ vErrors.push(err488);
 }
 errors++;
 }
-}
-if(data138.value !== undefined){
-let data139 = data138.value;
-if((typeof data139 == "number") && (isFinite(data139))){
-if(data139 > 1000000 || isNaN(data139)){
-const err489 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/value",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/properties/value/maximum",keyword:"maximum",params:{comparison: "<=", limit: 1000000},message:"must be <= 1000000"};
+if(data139.licence === undefined){
+const err489 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/required",keyword:"required",params:{missingProperty: "licence"},message:"must have required property '"+"licence"+"'"};
 if(vErrors === null){
 vErrors = [err489];
 }
@@ -13024,8 +13026,9 @@ vErrors.push(err489);
 }
 errors++;
 }
-if(data139 < 0 || isNaN(data139)){
-const err490 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/value",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/properties/value/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+for(const key25 in data139){
+if(!((((((key25 === "value") || (key25 === "source")) || (key25 === "sourceUrl")) || (key25 === "licence")) || (key25 === "asOf")) || (key25 === "note"))){
+const err490 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key25},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err490];
 }
@@ -13035,8 +13038,11 @@ vErrors.push(err490);
 errors++;
 }
 }
-else {
-const err491 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/value",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/properties/value/type",keyword:"type",params:{type: "number"},message:"must be number"};
+if(data139.value !== undefined){
+let data140 = data139.value;
+if((typeof data140 == "number") && (isFinite(data140))){
+if(data140 > 1000000 || isNaN(data140)){
+const err491 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/value",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/properties/value/maximum",keyword:"maximum",params:{comparison: "<=", limit: 1000000},message:"must be <= 1000000"};
 if(vErrors === null){
 vErrors = [err491];
 }
@@ -13045,12 +13051,8 @@ vErrors.push(err491);
 }
 errors++;
 }
-}
-if(data138.source !== undefined){
-let data140 = data138.source;
-if(typeof data140 === "string"){
-if(func3(data140) > 2000){
-const err492 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/source",schemaPath:"common.schema.json#/$defs/sourceText/maxLength",keyword:"maxLength",params:{limit: 2000},message:"must NOT have more than 2000 characters"};
+if(data140 < 0 || isNaN(data140)){
+const err492 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/value",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/properties/value/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err492];
 }
@@ -13059,8 +13061,9 @@ vErrors.push(err492);
 }
 errors++;
 }
-if(func3(data140) < 3){
-const err493 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/source",schemaPath:"common.schema.json#/$defs/sourceText/minLength",keyword:"minLength",params:{limit: 3},message:"must NOT have fewer than 3 characters"};
+}
+else {
+const err493 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/value",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/properties/value/type",keyword:"type",params:{type: "number"},message:"must be number"};
 if(vErrors === null){
 vErrors = [err493];
 }
@@ -13070,8 +13073,11 @@ vErrors.push(err493);
 errors++;
 }
 }
-else {
-const err494 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/source",schemaPath:"common.schema.json#/$defs/sourceText/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data139.source !== undefined){
+let data141 = data139.source;
+if(typeof data141 === "string"){
+if(func3(data141) > 2000){
+const err494 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/source",schemaPath:"common.schema.json#/$defs/sourceText/maxLength",keyword:"maxLength",params:{limit: 2000},message:"must NOT have more than 2000 characters"};
 if(vErrors === null){
 vErrors = [err494];
 }
@@ -13080,12 +13086,8 @@ vErrors.push(err494);
 }
 errors++;
 }
-}
-if(data138.sourceUrl !== undefined){
-let data141 = data138.sourceUrl;
-if(typeof data141 === "string"){
-if(func3(data141) > 2048){
-const err495 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/maxLength",keyword:"maxLength",params:{limit: 2048},message:"must NOT have more than 2048 characters"};
+if(func3(data141) < 3){
+const err495 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/source",schemaPath:"common.schema.json#/$defs/sourceText/minLength",keyword:"minLength",params:{limit: 3},message:"must NOT have fewer than 3 characters"};
 if(vErrors === null){
 vErrors = [err495];
 }
@@ -13094,8 +13096,9 @@ vErrors.push(err495);
 }
 errors++;
 }
-if(func3(data141) < 12){
-const err496 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/minLength",keyword:"minLength",params:{limit: 12},message:"must NOT have fewer than 12 characters"};
+}
+else {
+const err496 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/source",schemaPath:"common.schema.json#/$defs/sourceText/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err496];
 }
@@ -13104,8 +13107,12 @@ vErrors.push(err496);
 }
 errors++;
 }
-if(!pattern8.test(data141)){
-const err497 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/pattern",keyword:"pattern",params:{pattern: "^https://"},message:"must match pattern \""+"^https://"+"\""};
+}
+if(data139.sourceUrl !== undefined){
+let data142 = data139.sourceUrl;
+if(typeof data142 === "string"){
+if(func3(data142) > 2048){
+const err497 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/maxLength",keyword:"maxLength",params:{limit: 2048},message:"must NOT have more than 2048 characters"};
 if(vErrors === null){
 vErrors = [err497];
 }
@@ -13114,8 +13121,8 @@ vErrors.push(err497);
 }
 errors++;
 }
-if(!(formats2(data141))){
-const err498 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/format",keyword:"format",params:{format: "uri"},message:"must match format \""+"uri"+"\""};
+if(func3(data142) < 12){
+const err498 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/minLength",keyword:"minLength",params:{limit: 12},message:"must NOT have fewer than 12 characters"};
 if(vErrors === null){
 vErrors = [err498];
 }
@@ -13124,9 +13131,8 @@ vErrors.push(err498);
 }
 errors++;
 }
-}
-else {
-const err499 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(!pattern8.test(data142)){
+const err499 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/pattern",keyword:"pattern",params:{pattern: "^https://"},message:"must match pattern \""+"^https://"+"\""};
 if(vErrors === null){
 vErrors = [err499];
 }
@@ -13135,11 +13141,8 @@ vErrors.push(err499);
 }
 errors++;
 }
-}
-if(data138.licence !== undefined){
-let data142 = data138.licence;
-if(typeof data142 !== "string"){
-const err500 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/licence",schemaPath:"common.schema.json#/$defs/licence/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(!(formats2(data142))){
+const err500 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/format",keyword:"format",params:{format: "uri"},message:"must match format \""+"uri"+"\""};
 if(vErrors === null){
 vErrors = [err500];
 }
@@ -13148,8 +13151,9 @@ vErrors.push(err500);
 }
 errors++;
 }
-if(!((((((data142 === "public-domain-us-gov") || (data142 === "gov-open-data")) || (data142 === "CC0-1.0")) || (data142 === "CC-BY-4.0")) || (data142 === "ODbL-1.0")) || (data142 === "project-authored-CC-BY-4.0"))){
-const err501 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/licence",schemaPath:"common.schema.json#/$defs/licence/enum",keyword:"enum",params:{allowedValues: schema16.enum},message:"must be equal to one of the allowed values"};
+}
+else {
+const err501 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err501];
 }
@@ -13159,11 +13163,10 @@ vErrors.push(err501);
 errors++;
 }
 }
-if(data138.asOf !== undefined){
-let data143 = data138.asOf;
-if(typeof data143 === "string"){
-if(!pattern5.test(data143)){
-const err502 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/asOf",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+if(data139.licence !== undefined){
+let data143 = data139.licence;
+if(typeof data143 !== "string"){
+const err502 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/licence",schemaPath:"common.schema.json#/$defs/licence/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err502];
 }
@@ -13172,8 +13175,8 @@ vErrors.push(err502);
 }
 errors++;
 }
-if(!(formats0.validate(data143))){
-const err503 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/asOf",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+if(!((((((data143 === "public-domain-us-gov") || (data143 === "gov-open-data")) || (data143 === "CC0-1.0")) || (data143 === "CC-BY-4.0")) || (data143 === "ODbL-1.0")) || (data143 === "project-authored-CC-BY-4.0"))){
+const err503 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/licence",schemaPath:"common.schema.json#/$defs/licence/enum",keyword:"enum",params:{allowedValues: schema16.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err503];
 }
@@ -13183,8 +13186,11 @@ vErrors.push(err503);
 errors++;
 }
 }
-else {
-const err504 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/asOf",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data139.asOf !== undefined){
+let data144 = data139.asOf;
+if(typeof data144 === "string"){
+if(!pattern5.test(data144)){
+const err504 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/asOf",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err504];
 }
@@ -13193,12 +13199,8 @@ vErrors.push(err504);
 }
 errors++;
 }
-}
-if(data138.note !== undefined){
-let data144 = data138.note;
-if(typeof data144 === "string"){
-if(func3(data144) > 1000){
-const err505 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/note",schemaPath:"common.schema.json#/$defs/note/maxLength",keyword:"maxLength",params:{limit: 1000},message:"must NOT have more than 1000 characters"};
+if(!(formats0.validate(data144))){
+const err505 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/asOf",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err505];
 }
@@ -13209,7 +13211,7 @@ errors++;
 }
 }
 else {
-const err506 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected/note",schemaPath:"common.schema.json#/$defs/note/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err506 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/asOf",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err506];
 }
@@ -13219,9 +13221,11 @@ vErrors.push(err506);
 errors++;
 }
 }
-}
-else {
-const err507 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopExpected",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopExpected/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data139.note !== undefined){
+let data145 = data139.note;
+if(typeof data145 === "string"){
+if(func3(data145) > 1000){
+const err507 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/note",schemaPath:"common.schema.json#/$defs/note/maxLength",keyword:"maxLength",params:{limit: 1000},message:"must NOT have more than 1000 characters"};
 if(vErrors === null){
 vErrors = [err507];
 }
@@ -13231,11 +13235,8 @@ vErrors.push(err507);
 errors++;
 }
 }
-if(data136.annualOopLow !== undefined){
-let data145 = data136.annualOopLow;
-if((typeof data145 == "number") && (isFinite(data145))){
-if(data145 > 1000000 || isNaN(data145)){
-const err508 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopLow",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopLow/maximum",keyword:"maximum",params:{comparison: "<=", limit: 1000000},message:"must be <= 1000000"};
+else {
+const err508 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop/note",schemaPath:"common.schema.json#/$defs/note/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err508];
 }
@@ -13244,8 +13245,10 @@ vErrors.push(err508);
 }
 errors++;
 }
-if(data145 < 0 || isNaN(data145)){
-const err509 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopLow",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopLow/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+}
+}
+else {
+const err509 = {instancePath:instancePath+"/typicalOop/rows/" + i12+"/annualOop",schemaPath:"#/properties/typicalOop/properties/rows/items/properties/annualOop/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err509];
 }
@@ -13255,8 +13258,9 @@ vErrors.push(err509);
 errors++;
 }
 }
+}
 else {
-const err510 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopLow",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopLow/type",keyword:"type",params:{type: "number"},message:"must be number"};
+const err510 = {instancePath:instancePath+"/typicalOop/rows/" + i12,schemaPath:"#/properties/typicalOop/properties/rows/items/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err510];
 }
@@ -13266,11 +13270,9 @@ vErrors.push(err510);
 errors++;
 }
 }
-if(data136.annualOopHigh !== undefined){
-let data146 = data136.annualOopHigh;
-if((typeof data146 == "number") && (isFinite(data146))){
-if(data146 > 1000000 || isNaN(data146)){
-const err511 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopHigh",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopHigh/maximum",keyword:"maximum",params:{comparison: "<=", limit: 1000000},message:"must be <= 1000000"};
+}
+else {
+const err511 = {instancePath:instancePath+"/typicalOop/rows",schemaPath:"#/properties/typicalOop/properties/rows/type",keyword:"type",params:{type: "array"},message:"must be array"};
 if(vErrors === null){
 vErrors = [err511];
 }
@@ -13279,8 +13281,10 @@ vErrors.push(err511);
 }
 errors++;
 }
-if(data146 < 0 || isNaN(data146)){
-const err512 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopHigh",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopHigh/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+}
+}
+else {
+const err512 = {instancePath:instancePath+"/typicalOop",schemaPath:"#/properties/typicalOop/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err512];
 }
@@ -13290,8 +13294,11 @@ vErrors.push(err512);
 errors++;
 }
 }
-else {
-const err513 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/annualOopHigh",schemaPath:"#/properties/utilisation/properties/rows/items/properties/annualOopHigh/type",keyword:"type",params:{type: "number"},message:"must be number"};
+if(data.privateIntl !== undefined){
+let data146 = data.privateIntl;
+if(data146 && typeof data146 == "object" && !Array.isArray(data146)){
+if(data146.byAge === undefined){
+const err513 = {instancePath:instancePath+"/privateIntl",schemaPath:"#/properties/privateIntl/required",keyword:"required",params:{missingProperty: "byAge"},message:"must have required property '"+"byAge"+"'"};
 if(vErrors === null){
 vErrors = [err513];
 }
@@ -13300,11 +13307,9 @@ vErrors.push(err513);
 }
 errors++;
 }
-}
-if(data136.ltcRisk !== undefined){
-let data147 = data136.ltcRisk;
-if(typeof data147 !== "string"){
-const err514 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/ltcRisk",schemaPath:"#/properties/utilisation/properties/rows/items/properties/ltcRisk/type",keyword:"type",params:{type: "string"},message:"must be string"};
+for(const key26 in data146){
+if(!(key26 === "byAge")){
+const err514 = {instancePath:instancePath+"/privateIntl",schemaPath:"#/properties/privateIntl/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key26},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err514];
 }
@@ -13313,8 +13318,12 @@ vErrors.push(err514);
 }
 errors++;
 }
-if(!(((data147 === "low") || (data147 === "medium")) || (data147 === "high"))){
-const err515 = {instancePath:instancePath+"/utilisation/rows/" + i12+"/ltcRisk",schemaPath:"#/properties/utilisation/properties/rows/items/properties/ltcRisk/enum",keyword:"enum",params:{allowedValues: schema143.properties.utilisation.properties.rows.items.properties.ltcRisk.enum},message:"must be equal to one of the allowed values"};
+}
+if(data146.byAge !== undefined){
+let data147 = data146.byAge;
+if(Array.isArray(data147)){
+if(data147.length > 10000){
+const err515 = {instancePath:instancePath+"/privateIntl/byAge",schemaPath:"#/properties/privateIntl/properties/byAge/maxItems",keyword:"maxItems",params:{limit: 10000},message:"must NOT have more than 10000 items"};
 if(vErrors === null){
 vErrors = [err515];
 }
@@ -13323,10 +13332,8 @@ vErrors.push(err515);
 }
 errors++;
 }
-}
-}
-else {
-const err516 = {instancePath:instancePath+"/utilisation/rows/" + i12,schemaPath:"#/properties/utilisation/properties/rows/items/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data147.length < 1){
+const err516 = {instancePath:instancePath+"/privateIntl/byAge",schemaPath:"#/properties/privateIntl/properties/byAge/minItems",keyword:"minItems",params:{limit: 1},message:"must NOT have fewer than 1 items"};
 if(vErrors === null){
 vErrors = [err516];
 }
@@ -13335,10 +13342,12 @@ vErrors.push(err516);
 }
 errors++;
 }
-}
-}
-else {
-const err517 = {instancePath:instancePath+"/utilisation/rows",schemaPath:"#/properties/utilisation/properties/rows/type",keyword:"type",params:{type: "array"},message:"must be array"};
+const len13 = data147.length;
+for(let i13=0; i13<len13; i13++){
+let data148 = data147[i13];
+if(data148 && typeof data148 == "object" && !Array.isArray(data148)){
+if(data148.ageFrom === undefined){
+const err517 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/required",keyword:"required",params:{missingProperty: "ageFrom"},message:"must have required property '"+"ageFrom"+"'"};
 if(vErrors === null){
 vErrors = [err517];
 }
@@ -13347,12 +13356,8 @@ vErrors.push(err517);
 }
 errors++;
 }
-}
-if(data134.costIndexNote !== undefined){
-let data148 = data134.costIndexNote;
-if(typeof data148 === "string"){
-if(func3(data148) > 1000){
-const err518 = {instancePath:instancePath+"/utilisation/costIndexNote",schemaPath:"common.schema.json#/$defs/note/maxLength",keyword:"maxLength",params:{limit: 1000},message:"must NOT have more than 1000 characters"};
+if(data148.ageTo === undefined){
+const err518 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/required",keyword:"required",params:{missingProperty: "ageTo"},message:"must have required property '"+"ageTo"+"'"};
 if(vErrors === null){
 vErrors = [err518];
 }
@@ -13361,9 +13366,8 @@ vErrors.push(err518);
 }
 errors++;
 }
-}
-else {
-const err519 = {instancePath:instancePath+"/utilisation/costIndexNote",schemaPath:"common.schema.json#/$defs/note/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data148.monthly === undefined){
+const err519 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/required",keyword:"required",params:{missingProperty: "monthly"},message:"must have required property '"+"monthly"+"'"};
 if(vErrors === null){
 vErrors = [err519];
 }
@@ -13372,10 +13376,9 @@ vErrors.push(err519);
 }
 errors++;
 }
-}
-}
-else {
-const err520 = {instancePath:instancePath+"/utilisation",schemaPath:"#/properties/utilisation/type",keyword:"type",params:{type: "object"},message:"must be object"};
+for(const key27 in data148){
+if(!(((key27 === "ageFrom") || (key27 === "ageTo")) || (key27 === "monthly"))){
+const err520 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key27},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err520];
 }
@@ -13385,11 +13388,10 @@ vErrors.push(err520);
 errors++;
 }
 }
-if(data.privateIntl !== undefined){
-let data149 = data.privateIntl;
-if(data149 && typeof data149 == "object" && !Array.isArray(data149)){
-if(data149.byAge === undefined){
-const err521 = {instancePath:instancePath+"/privateIntl",schemaPath:"#/properties/privateIntl/required",keyword:"required",params:{missingProperty: "byAge"},message:"must have required property '"+"byAge"+"'"};
+if(data148.ageFrom !== undefined){
+let data149 = data148.ageFrom;
+if(!(((typeof data149 == "number") && (!(data149 % 1) && !isNaN(data149))) && (isFinite(data149)))){
+const err521 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageFrom",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageFrom/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
 if(vErrors === null){
 vErrors = [err521];
 }
@@ -13398,9 +13400,9 @@ vErrors.push(err521);
 }
 errors++;
 }
-for(const key26 in data149){
-if(!(key26 === "byAge")){
-const err522 = {instancePath:instancePath+"/privateIntl",schemaPath:"#/properties/privateIntl/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key26},message:"must NOT have additional properties"};
+if((typeof data149 == "number") && (isFinite(data149))){
+if(data149 > 120 || isNaN(data149)){
+const err522 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageFrom",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageFrom/maximum",keyword:"maximum",params:{comparison: "<=", limit: 120},message:"must be <= 120"};
 if(vErrors === null){
 vErrors = [err522];
 }
@@ -13409,12 +13411,8 @@ vErrors.push(err522);
 }
 errors++;
 }
-}
-if(data149.byAge !== undefined){
-let data150 = data149.byAge;
-if(Array.isArray(data150)){
-if(data150.length > 10000){
-const err523 = {instancePath:instancePath+"/privateIntl/byAge",schemaPath:"#/properties/privateIntl/properties/byAge/maxItems",keyword:"maxItems",params:{limit: 10000},message:"must NOT have more than 10000 items"};
+if(data149 < 0 || isNaN(data149)){
+const err523 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageFrom",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageFrom/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err523];
 }
@@ -13423,8 +13421,12 @@ vErrors.push(err523);
 }
 errors++;
 }
-if(data150.length < 1){
-const err524 = {instancePath:instancePath+"/privateIntl/byAge",schemaPath:"#/properties/privateIntl/properties/byAge/minItems",keyword:"minItems",params:{limit: 1},message:"must NOT have fewer than 1 items"};
+}
+}
+if(data148.ageTo !== undefined){
+let data150 = data148.ageTo;
+if(!(((typeof data150 == "number") && (!(data150 % 1) && !isNaN(data150))) && (isFinite(data150)))){
+const err524 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageTo",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageTo/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
 if(vErrors === null){
 vErrors = [err524];
 }
@@ -13433,12 +13435,9 @@ vErrors.push(err524);
 }
 errors++;
 }
-const len13 = data150.length;
-for(let i13=0; i13<len13; i13++){
-let data151 = data150[i13];
-if(data151 && typeof data151 == "object" && !Array.isArray(data151)){
-if(data151.ageFrom === undefined){
-const err525 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/required",keyword:"required",params:{missingProperty: "ageFrom"},message:"must have required property '"+"ageFrom"+"'"};
+if((typeof data150 == "number") && (isFinite(data150))){
+if(data150 > 120 || isNaN(data150)){
+const err525 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageTo",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageTo/maximum",keyword:"maximum",params:{comparison: "<=", limit: 120},message:"must be <= 120"};
 if(vErrors === null){
 vErrors = [err525];
 }
@@ -13447,8 +13446,8 @@ vErrors.push(err525);
 }
 errors++;
 }
-if(data151.ageTo === undefined){
-const err526 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/required",keyword:"required",params:{missingProperty: "ageTo"},message:"must have required property '"+"ageTo"+"'"};
+if(data150 < 0 || isNaN(data150)){
+const err526 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageTo",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageTo/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err526];
 }
@@ -13457,8 +13456,13 @@ vErrors.push(err526);
 }
 errors++;
 }
-if(data151.monthly === undefined){
-const err527 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/required",keyword:"required",params:{missingProperty: "monthly"},message:"must have required property '"+"monthly"+"'"};
+}
+}
+if(data148.monthly !== undefined){
+let data151 = data148.monthly;
+if(data151 && typeof data151 == "object" && !Array.isArray(data151)){
+if(data151.value === undefined){
+const err527 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "value"},message:"must have required property '"+"value"+"'"};
 if(vErrors === null){
 vErrors = [err527];
 }
@@ -13467,9 +13471,8 @@ vErrors.push(err527);
 }
 errors++;
 }
-for(const key27 in data151){
-if(!(((key27 === "ageFrom") || (key27 === "ageTo")) || (key27 === "monthly"))){
-const err528 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key27},message:"must NOT have additional properties"};
+if(data151.source === undefined){
+const err528 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "source"},message:"must have required property '"+"source"+"'"};
 if(vErrors === null){
 vErrors = [err528];
 }
@@ -13478,11 +13481,8 @@ vErrors.push(err528);
 }
 errors++;
 }
-}
-if(data151.ageFrom !== undefined){
-let data152 = data151.ageFrom;
-if(!(((typeof data152 == "number") && (!(data152 % 1) && !isNaN(data152))) && (isFinite(data152)))){
-const err529 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageFrom",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageFrom/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
+if(data151.sourceUrl === undefined){
+const err529 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "sourceUrl"},message:"must have required property '"+"sourceUrl"+"'"};
 if(vErrors === null){
 vErrors = [err529];
 }
@@ -13491,9 +13491,8 @@ vErrors.push(err529);
 }
 errors++;
 }
-if((typeof data152 == "number") && (isFinite(data152))){
-if(data152 > 120 || isNaN(data152)){
-const err530 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageFrom",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageFrom/maximum",keyword:"maximum",params:{comparison: "<=", limit: 120},message:"must be <= 120"};
+if(data151.asOf === undefined){
+const err530 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "asOf"},message:"must have required property '"+"asOf"+"'"};
 if(vErrors === null){
 vErrors = [err530];
 }
@@ -13502,8 +13501,8 @@ vErrors.push(err530);
 }
 errors++;
 }
-if(data152 < 0 || isNaN(data152)){
-const err531 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageFrom",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageFrom/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+if(data151.licence === undefined){
+const err531 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "licence"},message:"must have required property '"+"licence"+"'"};
 if(vErrors === null){
 vErrors = [err531];
 }
@@ -13512,12 +13511,9 @@ vErrors.push(err531);
 }
 errors++;
 }
-}
-}
-if(data151.ageTo !== undefined){
-let data153 = data151.ageTo;
-if(!(((typeof data153 == "number") && (!(data153 % 1) && !isNaN(data153))) && (isFinite(data153)))){
-const err532 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageTo",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageTo/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
+for(const key28 in data151){
+if(!((((((key28 === "value") || (key28 === "source")) || (key28 === "sourceUrl")) || (key28 === "licence")) || (key28 === "asOf")) || (key28 === "note"))){
+const err532 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key28},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err532];
 }
@@ -13526,9 +13522,12 @@ vErrors.push(err532);
 }
 errors++;
 }
-if((typeof data153 == "number") && (isFinite(data153))){
-if(data153 > 120 || isNaN(data153)){
-const err533 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageTo",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageTo/maximum",keyword:"maximum",params:{comparison: "<=", limit: 120},message:"must be <= 120"};
+}
+if(data151.value !== undefined){
+let data152 = data151.value;
+if((typeof data152 == "number") && (isFinite(data152))){
+if(data152 > 20000 || isNaN(data152)){
+const err533 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/value",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/properties/value/maximum",keyword:"maximum",params:{comparison: "<=", limit: 20000},message:"must be <= 20000"};
 if(vErrors === null){
 vErrors = [err533];
 }
@@ -13537,8 +13536,8 @@ vErrors.push(err533);
 }
 errors++;
 }
-if(data153 < 0 || isNaN(data153)){
-const err534 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/ageTo",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/ageTo/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+if(data152 < 0 || isNaN(data152)){
+const err534 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/value",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/properties/value/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err534];
 }
@@ -13548,12 +13547,8 @@ vErrors.push(err534);
 errors++;
 }
 }
-}
-if(data151.monthly !== undefined){
-let data154 = data151.monthly;
-if(data154 && typeof data154 == "object" && !Array.isArray(data154)){
-if(data154.value === undefined){
-const err535 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "value"},message:"must have required property '"+"value"+"'"};
+else {
+const err535 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/value",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/properties/value/type",keyword:"type",params:{type: "number"},message:"must be number"};
 if(vErrors === null){
 vErrors = [err535];
 }
@@ -13562,8 +13557,12 @@ vErrors.push(err535);
 }
 errors++;
 }
-if(data154.source === undefined){
-const err536 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "source"},message:"must have required property '"+"source"+"'"};
+}
+if(data151.source !== undefined){
+let data153 = data151.source;
+if(typeof data153 === "string"){
+if(func3(data153) > 2000){
+const err536 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/maxLength",keyword:"maxLength",params:{limit: 2000},message:"must NOT have more than 2000 characters"};
 if(vErrors === null){
 vErrors = [err536];
 }
@@ -13572,8 +13571,8 @@ vErrors.push(err536);
 }
 errors++;
 }
-if(data154.sourceUrl === undefined){
-const err537 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "sourceUrl"},message:"must have required property '"+"sourceUrl"+"'"};
+if(func3(data153) < 3){
+const err537 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/minLength",keyword:"minLength",params:{limit: 3},message:"must NOT have fewer than 3 characters"};
 if(vErrors === null){
 vErrors = [err537];
 }
@@ -13582,8 +13581,9 @@ vErrors.push(err537);
 }
 errors++;
 }
-if(data154.asOf === undefined){
-const err538 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "asOf"},message:"must have required property '"+"asOf"+"'"};
+}
+else {
+const err538 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err538];
 }
@@ -13592,8 +13592,12 @@ vErrors.push(err538);
 }
 errors++;
 }
-if(data154.licence === undefined){
-const err539 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/required",keyword:"required",params:{missingProperty: "licence"},message:"must have required property '"+"licence"+"'"};
+}
+if(data151.sourceUrl !== undefined){
+let data154 = data151.sourceUrl;
+if(typeof data154 === "string"){
+if(func3(data154) > 2048){
+const err539 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/maxLength",keyword:"maxLength",params:{limit: 2048},message:"must NOT have more than 2048 characters"};
 if(vErrors === null){
 vErrors = [err539];
 }
@@ -13602,9 +13606,8 @@ vErrors.push(err539);
 }
 errors++;
 }
-for(const key28 in data154){
-if(!((((((key28 === "value") || (key28 === "source")) || (key28 === "sourceUrl")) || (key28 === "licence")) || (key28 === "asOf")) || (key28 === "note"))){
-const err540 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key28},message:"must NOT have additional properties"};
+if(func3(data154) < 12){
+const err540 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/minLength",keyword:"minLength",params:{limit: 12},message:"must NOT have fewer than 12 characters"};
 if(vErrors === null){
 vErrors = [err540];
 }
@@ -13613,12 +13616,8 @@ vErrors.push(err540);
 }
 errors++;
 }
-}
-if(data154.value !== undefined){
-let data155 = data154.value;
-if((typeof data155 == "number") && (isFinite(data155))){
-if(data155 > 20000 || isNaN(data155)){
-const err541 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/value",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/properties/value/maximum",keyword:"maximum",params:{comparison: "<=", limit: 20000},message:"must be <= 20000"};
+if(!pattern8.test(data154)){
+const err541 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/pattern",keyword:"pattern",params:{pattern: "^https://"},message:"must match pattern \""+"^https://"+"\""};
 if(vErrors === null){
 vErrors = [err541];
 }
@@ -13627,8 +13626,8 @@ vErrors.push(err541);
 }
 errors++;
 }
-if(data155 < 0 || isNaN(data155)){
-const err542 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/value",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/properties/value/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+if(!(formats2(data154))){
+const err542 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/format",keyword:"format",params:{format: "uri"},message:"must match format \""+"uri"+"\""};
 if(vErrors === null){
 vErrors = [err542];
 }
@@ -13639,7 +13638,7 @@ errors++;
 }
 }
 else {
-const err543 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/value",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/properties/value/type",keyword:"type",params:{type: "number"},message:"must be number"};
+const err543 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err543];
 }
@@ -13649,11 +13648,10 @@ vErrors.push(err543);
 errors++;
 }
 }
-if(data154.source !== undefined){
-let data156 = data154.source;
-if(typeof data156 === "string"){
-if(func3(data156) > 2000){
-const err544 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/maxLength",keyword:"maxLength",params:{limit: 2000},message:"must NOT have more than 2000 characters"};
+if(data151.licence !== undefined){
+let data155 = data151.licence;
+if(typeof data155 !== "string"){
+const err544 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/licence",schemaPath:"common.schema.json#/$defs/licence/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err544];
 }
@@ -13662,8 +13660,8 @@ vErrors.push(err544);
 }
 errors++;
 }
-if(func3(data156) < 3){
-const err545 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/minLength",keyword:"minLength",params:{limit: 3},message:"must NOT have fewer than 3 characters"};
+if(!((((((data155 === "public-domain-us-gov") || (data155 === "gov-open-data")) || (data155 === "CC0-1.0")) || (data155 === "CC-BY-4.0")) || (data155 === "ODbL-1.0")) || (data155 === "project-authored-CC-BY-4.0"))){
+const err545 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/licence",schemaPath:"common.schema.json#/$defs/licence/enum",keyword:"enum",params:{allowedValues: schema16.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err545];
 }
@@ -13673,8 +13671,11 @@ vErrors.push(err545);
 errors++;
 }
 }
-else {
-const err546 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data151.asOf !== undefined){
+let data156 = data151.asOf;
+if(typeof data156 === "string"){
+if(!pattern5.test(data156)){
+const err546 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err546];
 }
@@ -13683,12 +13684,8 @@ vErrors.push(err546);
 }
 errors++;
 }
-}
-if(data154.sourceUrl !== undefined){
-let data157 = data154.sourceUrl;
-if(typeof data157 === "string"){
-if(func3(data157) > 2048){
-const err547 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/maxLength",keyword:"maxLength",params:{limit: 2048},message:"must NOT have more than 2048 characters"};
+if(!(formats0.validate(data156))){
+const err547 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err547];
 }
@@ -13697,8 +13694,9 @@ vErrors.push(err547);
 }
 errors++;
 }
-if(func3(data157) < 12){
-const err548 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/minLength",keyword:"minLength",params:{limit: 12},message:"must NOT have fewer than 12 characters"};
+}
+else {
+const err548 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err548];
 }
@@ -13707,8 +13705,12 @@ vErrors.push(err548);
 }
 errors++;
 }
-if(!pattern8.test(data157)){
-const err549 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/pattern",keyword:"pattern",params:{pattern: "^https://"},message:"must match pattern \""+"^https://"+"\""};
+}
+if(data151.note !== undefined){
+let data157 = data151.note;
+if(typeof data157 === "string"){
+if(func3(data157) > 1000){
+const err549 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/note",schemaPath:"common.schema.json#/$defs/note/maxLength",keyword:"maxLength",params:{limit: 1000},message:"must NOT have more than 1000 characters"};
 if(vErrors === null){
 vErrors = [err549];
 }
@@ -13717,8 +13719,9 @@ vErrors.push(err549);
 }
 errors++;
 }
-if(!(formats2(data157))){
-const err550 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/format",keyword:"format",params:{format: "uri"},message:"must match format \""+"uri"+"\""};
+}
+else {
+const err550 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/note",schemaPath:"common.schema.json#/$defs/note/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err550];
 }
@@ -13728,8 +13731,9 @@ vErrors.push(err550);
 errors++;
 }
 }
+}
 else {
-const err551 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err551 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err551];
 }
@@ -13739,10 +13743,9 @@ vErrors.push(err551);
 errors++;
 }
 }
-if(data154.licence !== undefined){
-let data158 = data154.licence;
-if(typeof data158 !== "string"){
-const err552 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/licence",schemaPath:"common.schema.json#/$defs/licence/type",keyword:"type",params:{type: "string"},message:"must be string"};
+}
+else {
+const err552 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err552];
 }
@@ -13751,8 +13754,10 @@ vErrors.push(err552);
 }
 errors++;
 }
-if(!((((((data158 === "public-domain-us-gov") || (data158 === "gov-open-data")) || (data158 === "CC0-1.0")) || (data158 === "CC-BY-4.0")) || (data158 === "ODbL-1.0")) || (data158 === "project-authored-CC-BY-4.0"))){
-const err553 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/licence",schemaPath:"common.schema.json#/$defs/licence/enum",keyword:"enum",params:{allowedValues: schema16.enum},message:"must be equal to one of the allowed values"};
+}
+}
+else {
+const err553 = {instancePath:instancePath+"/privateIntl/byAge",schemaPath:"#/properties/privateIntl/properties/byAge/type",keyword:"type",params:{type: "array"},message:"must be array"};
 if(vErrors === null){
 vErrors = [err553];
 }
@@ -13762,11 +13767,9 @@ vErrors.push(err553);
 errors++;
 }
 }
-if(data154.asOf !== undefined){
-let data159 = data154.asOf;
-if(typeof data159 === "string"){
-if(!pattern5.test(data159)){
-const err554 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+}
+else {
+const err554 = {instancePath:instancePath+"/privateIntl",schemaPath:"#/properties/privateIntl/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err554];
 }
@@ -13775,8 +13778,12 @@ vErrors.push(err554);
 }
 errors++;
 }
-if(!(formats0.validate(data159))){
-const err555 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+if(data.supplemental !== undefined){
+let data158 = data.supplemental;
+if(data158 && typeof data158 == "object" && !Array.isArray(data158)){
+if(data158.rates === undefined){
+const err555 = {instancePath:instancePath+"/supplemental",schemaPath:"#/properties/supplemental/required",keyword:"required",params:{missingProperty: "rates"},message:"must have required property '"+"rates"+"'"};
 if(vErrors === null){
 vErrors = [err555];
 }
@@ -13785,9 +13792,9 @@ vErrors.push(err555);
 }
 errors++;
 }
-}
-else {
-const err556 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+for(const key29 in data158){
+if(!((key29 === "rates") || (key29 === "areas"))){
+const err556 = {instancePath:instancePath+"/supplemental",schemaPath:"#/properties/supplemental/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key29},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err556];
 }
@@ -13797,11 +13804,11 @@ vErrors.push(err556);
 errors++;
 }
 }
-if(data154.note !== undefined){
-let data160 = data154.note;
-if(typeof data160 === "string"){
-if(func3(data160) > 1000){
-const err557 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/note",schemaPath:"common.schema.json#/$defs/note/maxLength",keyword:"maxLength",params:{limit: 1000},message:"must NOT have more than 1000 characters"};
+if(data158.rates !== undefined){
+let data159 = data158.rates;
+if(Array.isArray(data159)){
+if(data159.length > 10000){
+const err557 = {instancePath:instancePath+"/supplemental/rates",schemaPath:"#/properties/supplemental/properties/rates/maxItems",keyword:"maxItems",params:{limit: 10000},message:"must NOT have more than 10000 items"};
 if(vErrors === null){
 vErrors = [err557];
 }
@@ -13810,9 +13817,12 @@ vErrors.push(err557);
 }
 errors++;
 }
-}
-else {
-const err558 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly/note",schemaPath:"common.schema.json#/$defs/note/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const len14 = data159.length;
+for(let i14=0; i14<len14; i14++){
+let data160 = data159[i14];
+if(data160 && typeof data160 == "object" && !Array.isArray(data160)){
+if(data160.letter === undefined){
+const err558 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/required",keyword:"required",params:{missingProperty: "letter"},message:"must have required property '"+"letter"+"'"};
 if(vErrors === null){
 vErrors = [err558];
 }
@@ -13821,10 +13831,8 @@ vErrors.push(err558);
 }
 errors++;
 }
-}
-}
-else {
-const err559 = {instancePath:instancePath+"/privateIntl/byAge/" + i13+"/monthly",schemaPath:"#/properties/privateIntl/properties/byAge/items/properties/monthly/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data160.ageFrom === undefined){
+const err559 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/required",keyword:"required",params:{missingProperty: "ageFrom"},message:"must have required property '"+"ageFrom"+"'"};
 if(vErrors === null){
 vErrors = [err559];
 }
@@ -13833,10 +13841,8 @@ vErrors.push(err559);
 }
 errors++;
 }
-}
-}
-else {
-const err560 = {instancePath:instancePath+"/privateIntl/byAge/" + i13,schemaPath:"#/properties/privateIntl/properties/byAge/items/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data160.ageTo === undefined){
+const err560 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/required",keyword:"required",params:{missingProperty: "ageTo"},message:"must have required property '"+"ageTo"+"'"};
 if(vErrors === null){
 vErrors = [err560];
 }
@@ -13845,10 +13851,8 @@ vErrors.push(err560);
 }
 errors++;
 }
-}
-}
-else {
-const err561 = {instancePath:instancePath+"/privateIntl/byAge",schemaPath:"#/properties/privateIntl/properties/byAge/type",keyword:"type",params:{type: "array"},message:"must be array"};
+if(data160.monthly === undefined){
+const err561 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/required",keyword:"required",params:{missingProperty: "monthly"},message:"must have required property '"+"monthly"+"'"};
 if(vErrors === null){
 vErrors = [err561];
 }
@@ -13857,10 +13861,9 @@ vErrors.push(err561);
 }
 errors++;
 }
-}
-}
-else {
-const err562 = {instancePath:instancePath+"/privateIntl",schemaPath:"#/properties/privateIntl/type",keyword:"type",params:{type: "object"},message:"must be object"};
+for(const key30 in data160){
+if(!(((((key30 === "letter") || (key30 === "ageFrom")) || (key30 === "ageTo")) || (key30 === "monthly")) || (key30 === "areaId"))){
+const err562 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key30},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err562];
 }
@@ -13870,11 +13873,10 @@ vErrors.push(err562);
 errors++;
 }
 }
-if(data.supplemental !== undefined){
-let data161 = data.supplemental;
-if(data161 && typeof data161 == "object" && !Array.isArray(data161)){
-if(data161.rates === undefined){
-const err563 = {instancePath:instancePath+"/supplemental",schemaPath:"#/properties/supplemental/required",keyword:"required",params:{missingProperty: "rates"},message:"must have required property '"+"rates"+"'"};
+if(data160.letter !== undefined){
+let data161 = data160.letter;
+if(typeof data161 !== "string"){
+const err563 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/letter",schemaPath:"#/properties/supplemental/properties/rates/items/properties/letter/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err563];
 }
@@ -13883,9 +13885,8 @@ vErrors.push(err563);
 }
 errors++;
 }
-for(const key29 in data161){
-if(!((key29 === "rates") || (key29 === "areas"))){
-const err564 = {instancePath:instancePath+"/supplemental",schemaPath:"#/properties/supplemental/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key29},message:"must NOT have additional properties"};
+if(!(((((((((data161 === "A") || (data161 === "B")) || (data161 === "D")) || (data161 === "G")) || (data161 === "HDG")) || (data161 === "K")) || (data161 === "L")) || (data161 === "M")) || (data161 === "N"))){
+const err564 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/letter",schemaPath:"#/properties/supplemental/properties/rates/items/properties/letter/enum",keyword:"enum",params:{allowedValues: schema143.properties.supplemental.properties.rates.items.properties.letter.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err564];
 }
@@ -13895,11 +13896,10 @@ vErrors.push(err564);
 errors++;
 }
 }
-if(data161.rates !== undefined){
-let data162 = data161.rates;
-if(Array.isArray(data162)){
-if(data162.length > 10000){
-const err565 = {instancePath:instancePath+"/supplemental/rates",schemaPath:"#/properties/supplemental/properties/rates/maxItems",keyword:"maxItems",params:{limit: 10000},message:"must NOT have more than 10000 items"};
+if(data160.ageFrom !== undefined){
+let data162 = data160.ageFrom;
+if(!(((typeof data162 == "number") && (!(data162 % 1) && !isNaN(data162))) && (isFinite(data162)))){
+const err565 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageFrom",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageFrom/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
 if(vErrors === null){
 vErrors = [err565];
 }
@@ -13908,12 +13908,9 @@ vErrors.push(err565);
 }
 errors++;
 }
-const len14 = data162.length;
-for(let i14=0; i14<len14; i14++){
-let data163 = data162[i14];
-if(data163 && typeof data163 == "object" && !Array.isArray(data163)){
-if(data163.letter === undefined){
-const err566 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/required",keyword:"required",params:{missingProperty: "letter"},message:"must have required property '"+"letter"+"'"};
+if((typeof data162 == "number") && (isFinite(data162))){
+if(data162 > 120 || isNaN(data162)){
+const err566 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageFrom",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageFrom/maximum",keyword:"maximum",params:{comparison: "<=", limit: 120},message:"must be <= 120"};
 if(vErrors === null){
 vErrors = [err566];
 }
@@ -13922,8 +13919,8 @@ vErrors.push(err566);
 }
 errors++;
 }
-if(data163.ageFrom === undefined){
-const err567 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/required",keyword:"required",params:{missingProperty: "ageFrom"},message:"must have required property '"+"ageFrom"+"'"};
+if(data162 < 0 || isNaN(data162)){
+const err567 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageFrom",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageFrom/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err567];
 }
@@ -13932,8 +13929,12 @@ vErrors.push(err567);
 }
 errors++;
 }
-if(data163.ageTo === undefined){
-const err568 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/required",keyword:"required",params:{missingProperty: "ageTo"},message:"must have required property '"+"ageTo"+"'"};
+}
+}
+if(data160.ageTo !== undefined){
+let data163 = data160.ageTo;
+if(!(((typeof data163 == "number") && (!(data163 % 1) && !isNaN(data163))) && (isFinite(data163)))){
+const err568 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageTo",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageTo/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
 if(vErrors === null){
 vErrors = [err568];
 }
@@ -13942,8 +13943,9 @@ vErrors.push(err568);
 }
 errors++;
 }
-if(data163.monthly === undefined){
-const err569 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/required",keyword:"required",params:{missingProperty: "monthly"},message:"must have required property '"+"monthly"+"'"};
+if((typeof data163 == "number") && (isFinite(data163))){
+if(data163 > 120 || isNaN(data163)){
+const err569 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageTo",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageTo/maximum",keyword:"maximum",params:{comparison: "<=", limit: 120},message:"must be <= 120"};
 if(vErrors === null){
 vErrors = [err569];
 }
@@ -13952,9 +13954,8 @@ vErrors.push(err569);
 }
 errors++;
 }
-for(const key30 in data163){
-if(!(((((key30 === "letter") || (key30 === "ageFrom")) || (key30 === "ageTo")) || (key30 === "monthly")) || (key30 === "areaId"))){
-const err570 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key30},message:"must NOT have additional properties"};
+if(data163 < 0 || isNaN(data163)){
+const err570 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageTo",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageTo/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err570];
 }
@@ -13964,10 +13965,12 @@ vErrors.push(err570);
 errors++;
 }
 }
-if(data163.letter !== undefined){
-let data164 = data163.letter;
-if(typeof data164 !== "string"){
-const err571 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/letter",schemaPath:"#/properties/supplemental/properties/rates/items/properties/letter/type",keyword:"type",params:{type: "string"},message:"must be string"};
+}
+if(data160.monthly !== undefined){
+let data164 = data160.monthly;
+if(data164 && typeof data164 == "object" && !Array.isArray(data164)){
+if(data164.value === undefined){
+const err571 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "value"},message:"must have required property '"+"value"+"'"};
 if(vErrors === null){
 vErrors = [err571];
 }
@@ -13976,8 +13979,8 @@ vErrors.push(err571);
 }
 errors++;
 }
-if(!(((((((((data164 === "A") || (data164 === "B")) || (data164 === "D")) || (data164 === "G")) || (data164 === "HDG")) || (data164 === "K")) || (data164 === "L")) || (data164 === "M")) || (data164 === "N"))){
-const err572 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/letter",schemaPath:"#/properties/supplemental/properties/rates/items/properties/letter/enum",keyword:"enum",params:{allowedValues: schema143.properties.supplemental.properties.rates.items.properties.letter.enum},message:"must be equal to one of the allowed values"};
+if(data164.source === undefined){
+const err572 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "source"},message:"must have required property '"+"source"+"'"};
 if(vErrors === null){
 vErrors = [err572];
 }
@@ -13986,11 +13989,8 @@ vErrors.push(err572);
 }
 errors++;
 }
-}
-if(data163.ageFrom !== undefined){
-let data165 = data163.ageFrom;
-if(!(((typeof data165 == "number") && (!(data165 % 1) && !isNaN(data165))) && (isFinite(data165)))){
-const err573 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageFrom",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageFrom/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
+if(data164.sourceUrl === undefined){
+const err573 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "sourceUrl"},message:"must have required property '"+"sourceUrl"+"'"};
 if(vErrors === null){
 vErrors = [err573];
 }
@@ -13999,9 +13999,8 @@ vErrors.push(err573);
 }
 errors++;
 }
-if((typeof data165 == "number") && (isFinite(data165))){
-if(data165 > 120 || isNaN(data165)){
-const err574 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageFrom",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageFrom/maximum",keyword:"maximum",params:{comparison: "<=", limit: 120},message:"must be <= 120"};
+if(data164.asOf === undefined){
+const err574 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "asOf"},message:"must have required property '"+"asOf"+"'"};
 if(vErrors === null){
 vErrors = [err574];
 }
@@ -14010,8 +14009,8 @@ vErrors.push(err574);
 }
 errors++;
 }
-if(data165 < 0 || isNaN(data165)){
-const err575 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageFrom",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageFrom/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+if(data164.licence === undefined){
+const err575 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "licence"},message:"must have required property '"+"licence"+"'"};
 if(vErrors === null){
 vErrors = [err575];
 }
@@ -14020,12 +14019,9 @@ vErrors.push(err575);
 }
 errors++;
 }
-}
-}
-if(data163.ageTo !== undefined){
-let data166 = data163.ageTo;
-if(!(((typeof data166 == "number") && (!(data166 % 1) && !isNaN(data166))) && (isFinite(data166)))){
-const err576 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageTo",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageTo/type",keyword:"type",params:{type: "integer"},message:"must be integer"};
+for(const key31 in data164){
+if(!((((((key31 === "value") || (key31 === "source")) || (key31 === "sourceUrl")) || (key31 === "licence")) || (key31 === "asOf")) || (key31 === "note"))){
+const err576 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key31},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err576];
 }
@@ -14034,9 +14030,12 @@ vErrors.push(err576);
 }
 errors++;
 }
-if((typeof data166 == "number") && (isFinite(data166))){
-if(data166 > 120 || isNaN(data166)){
-const err577 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageTo",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageTo/maximum",keyword:"maximum",params:{comparison: "<=", limit: 120},message:"must be <= 120"};
+}
+if(data164.value !== undefined){
+let data165 = data164.value;
+if((typeof data165 == "number") && (isFinite(data165))){
+if(data165 > 20000 || isNaN(data165)){
+const err577 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/value",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/properties/value/maximum",keyword:"maximum",params:{comparison: "<=", limit: 20000},message:"must be <= 20000"};
 if(vErrors === null){
 vErrors = [err577];
 }
@@ -14045,8 +14044,8 @@ vErrors.push(err577);
 }
 errors++;
 }
-if(data166 < 0 || isNaN(data166)){
-const err578 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/ageTo",schemaPath:"#/properties/supplemental/properties/rates/items/properties/ageTo/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+if(data165 < 0 || isNaN(data165)){
+const err578 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/value",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/properties/value/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err578];
 }
@@ -14056,12 +14055,8 @@ vErrors.push(err578);
 errors++;
 }
 }
-}
-if(data163.monthly !== undefined){
-let data167 = data163.monthly;
-if(data167 && typeof data167 == "object" && !Array.isArray(data167)){
-if(data167.value === undefined){
-const err579 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "value"},message:"must have required property '"+"value"+"'"};
+else {
+const err579 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/value",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/properties/value/type",keyword:"type",params:{type: "number"},message:"must be number"};
 if(vErrors === null){
 vErrors = [err579];
 }
@@ -14070,8 +14065,12 @@ vErrors.push(err579);
 }
 errors++;
 }
-if(data167.source === undefined){
-const err580 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "source"},message:"must have required property '"+"source"+"'"};
+}
+if(data164.source !== undefined){
+let data166 = data164.source;
+if(typeof data166 === "string"){
+if(func3(data166) > 2000){
+const err580 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/maxLength",keyword:"maxLength",params:{limit: 2000},message:"must NOT have more than 2000 characters"};
 if(vErrors === null){
 vErrors = [err580];
 }
@@ -14080,8 +14079,8 @@ vErrors.push(err580);
 }
 errors++;
 }
-if(data167.sourceUrl === undefined){
-const err581 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "sourceUrl"},message:"must have required property '"+"sourceUrl"+"'"};
+if(func3(data166) < 3){
+const err581 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/minLength",keyword:"minLength",params:{limit: 3},message:"must NOT have fewer than 3 characters"};
 if(vErrors === null){
 vErrors = [err581];
 }
@@ -14090,8 +14089,9 @@ vErrors.push(err581);
 }
 errors++;
 }
-if(data167.asOf === undefined){
-const err582 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "asOf"},message:"must have required property '"+"asOf"+"'"};
+}
+else {
+const err582 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err582];
 }
@@ -14100,8 +14100,12 @@ vErrors.push(err582);
 }
 errors++;
 }
-if(data167.licence === undefined){
-const err583 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/required",keyword:"required",params:{missingProperty: "licence"},message:"must have required property '"+"licence"+"'"};
+}
+if(data164.sourceUrl !== undefined){
+let data167 = data164.sourceUrl;
+if(typeof data167 === "string"){
+if(func3(data167) > 2048){
+const err583 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/maxLength",keyword:"maxLength",params:{limit: 2048},message:"must NOT have more than 2048 characters"};
 if(vErrors === null){
 vErrors = [err583];
 }
@@ -14110,9 +14114,8 @@ vErrors.push(err583);
 }
 errors++;
 }
-for(const key31 in data167){
-if(!((((((key31 === "value") || (key31 === "source")) || (key31 === "sourceUrl")) || (key31 === "licence")) || (key31 === "asOf")) || (key31 === "note"))){
-const err584 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key31},message:"must NOT have additional properties"};
+if(func3(data167) < 12){
+const err584 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/minLength",keyword:"minLength",params:{limit: 12},message:"must NOT have fewer than 12 characters"};
 if(vErrors === null){
 vErrors = [err584];
 }
@@ -14121,12 +14124,8 @@ vErrors.push(err584);
 }
 errors++;
 }
-}
-if(data167.value !== undefined){
-let data168 = data167.value;
-if((typeof data168 == "number") && (isFinite(data168))){
-if(data168 > 20000 || isNaN(data168)){
-const err585 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/value",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/properties/value/maximum",keyword:"maximum",params:{comparison: "<=", limit: 20000},message:"must be <= 20000"};
+if(!pattern8.test(data167)){
+const err585 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/pattern",keyword:"pattern",params:{pattern: "^https://"},message:"must match pattern \""+"^https://"+"\""};
 if(vErrors === null){
 vErrors = [err585];
 }
@@ -14135,8 +14134,8 @@ vErrors.push(err585);
 }
 errors++;
 }
-if(data168 < 0 || isNaN(data168)){
-const err586 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/value",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/properties/value/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+if(!(formats2(data167))){
+const err586 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/format",keyword:"format",params:{format: "uri"},message:"must match format \""+"uri"+"\""};
 if(vErrors === null){
 vErrors = [err586];
 }
@@ -14147,7 +14146,7 @@ errors++;
 }
 }
 else {
-const err587 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/value",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/properties/value/type",keyword:"type",params:{type: "number"},message:"must be number"};
+const err587 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err587];
 }
@@ -14157,11 +14156,10 @@ vErrors.push(err587);
 errors++;
 }
 }
-if(data167.source !== undefined){
-let data169 = data167.source;
-if(typeof data169 === "string"){
-if(func3(data169) > 2000){
-const err588 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/maxLength",keyword:"maxLength",params:{limit: 2000},message:"must NOT have more than 2000 characters"};
+if(data164.licence !== undefined){
+let data168 = data164.licence;
+if(typeof data168 !== "string"){
+const err588 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/licence",schemaPath:"common.schema.json#/$defs/licence/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err588];
 }
@@ -14170,8 +14168,8 @@ vErrors.push(err588);
 }
 errors++;
 }
-if(func3(data169) < 3){
-const err589 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/minLength",keyword:"minLength",params:{limit: 3},message:"must NOT have fewer than 3 characters"};
+if(!((((((data168 === "public-domain-us-gov") || (data168 === "gov-open-data")) || (data168 === "CC0-1.0")) || (data168 === "CC-BY-4.0")) || (data168 === "ODbL-1.0")) || (data168 === "project-authored-CC-BY-4.0"))){
+const err589 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/licence",schemaPath:"common.schema.json#/$defs/licence/enum",keyword:"enum",params:{allowedValues: schema16.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err589];
 }
@@ -14181,8 +14179,11 @@ vErrors.push(err589);
 errors++;
 }
 }
-else {
-const err590 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/source",schemaPath:"common.schema.json#/$defs/sourceText/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data164.asOf !== undefined){
+let data169 = data164.asOf;
+if(typeof data169 === "string"){
+if(!pattern5.test(data169)){
+const err590 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err590];
 }
@@ -14191,12 +14192,8 @@ vErrors.push(err590);
 }
 errors++;
 }
-}
-if(data167.sourceUrl !== undefined){
-let data170 = data167.sourceUrl;
-if(typeof data170 === "string"){
-if(func3(data170) > 2048){
-const err591 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/maxLength",keyword:"maxLength",params:{limit: 2048},message:"must NOT have more than 2048 characters"};
+if(!(formats0.validate(data169))){
+const err591 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err591];
 }
@@ -14205,8 +14202,9 @@ vErrors.push(err591);
 }
 errors++;
 }
-if(func3(data170) < 12){
-const err592 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/minLength",keyword:"minLength",params:{limit: 12},message:"must NOT have fewer than 12 characters"};
+}
+else {
+const err592 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err592];
 }
@@ -14215,8 +14213,12 @@ vErrors.push(err592);
 }
 errors++;
 }
-if(!pattern8.test(data170)){
-const err593 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/pattern",keyword:"pattern",params:{pattern: "^https://"},message:"must match pattern \""+"^https://"+"\""};
+}
+if(data164.note !== undefined){
+let data170 = data164.note;
+if(typeof data170 === "string"){
+if(func3(data170) > 1000){
+const err593 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/note",schemaPath:"common.schema.json#/$defs/note/maxLength",keyword:"maxLength",params:{limit: 1000},message:"must NOT have more than 1000 characters"};
 if(vErrors === null){
 vErrors = [err593];
 }
@@ -14225,8 +14227,9 @@ vErrors.push(err593);
 }
 errors++;
 }
-if(!(formats2(data170))){
-const err594 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/format",keyword:"format",params:{format: "uri"},message:"must match format \""+"uri"+"\""};
+}
+else {
+const err594 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/note",schemaPath:"common.schema.json#/$defs/note/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err594];
 }
@@ -14236,8 +14239,9 @@ vErrors.push(err594);
 errors++;
 }
 }
+}
 else {
-const err595 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err595 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err595];
 }
@@ -14247,10 +14251,11 @@ vErrors.push(err595);
 errors++;
 }
 }
-if(data167.licence !== undefined){
-let data171 = data167.licence;
-if(typeof data171 !== "string"){
-const err596 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/licence",schemaPath:"common.schema.json#/$defs/licence/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data160.areaId !== undefined){
+let data171 = data160.areaId;
+if(typeof data171 === "string"){
+if(func3(data171) > 32){
+const err596 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/areaId",schemaPath:"#/properties/supplemental/properties/rates/items/properties/areaId/maxLength",keyword:"maxLength",params:{limit: 32},message:"must NOT have more than 32 characters"};
 if(vErrors === null){
 vErrors = [err596];
 }
@@ -14259,8 +14264,8 @@ vErrors.push(err596);
 }
 errors++;
 }
-if(!((((((data171 === "public-domain-us-gov") || (data171 === "gov-open-data")) || (data171 === "CC0-1.0")) || (data171 === "CC-BY-4.0")) || (data171 === "ODbL-1.0")) || (data171 === "project-authored-CC-BY-4.0"))){
-const err597 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/licence",schemaPath:"common.schema.json#/$defs/licence/enum",keyword:"enum",params:{allowedValues: schema16.enum},message:"must be equal to one of the allowed values"};
+if(func3(data171) < 1){
+const err597 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/areaId",schemaPath:"#/properties/supplemental/properties/rates/items/properties/areaId/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
 if(vErrors === null){
 vErrors = [err597];
 }
@@ -14269,12 +14274,8 @@ vErrors.push(err597);
 }
 errors++;
 }
-}
-if(data167.asOf !== undefined){
-let data172 = data167.asOf;
-if(typeof data172 === "string"){
-if(!pattern5.test(data172)){
-const err598 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+if(!pattern68.test(data171)){
+const err598 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/areaId",schemaPath:"#/properties/supplemental/properties/rates/items/properties/areaId/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9-]+$"},message:"must match pattern \""+"^[a-z0-9-]+$"+"\""};
 if(vErrors === null){
 vErrors = [err598];
 }
@@ -14283,8 +14284,9 @@ vErrors.push(err598);
 }
 errors++;
 }
-if(!(formats0.validate(data172))){
-const err599 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+else {
+const err599 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/areaId",schemaPath:"#/properties/supplemental/properties/rates/items/properties/areaId/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err599];
 }
@@ -14294,8 +14296,9 @@ vErrors.push(err599);
 errors++;
 }
 }
+}
 else {
-const err600 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/asOf",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err600 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err600];
 }
@@ -14305,11 +14308,9 @@ vErrors.push(err600);
 errors++;
 }
 }
-if(data167.note !== undefined){
-let data173 = data167.note;
-if(typeof data173 === "string"){
-if(func3(data173) > 1000){
-const err601 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/note",schemaPath:"common.schema.json#/$defs/note/maxLength",keyword:"maxLength",params:{limit: 1000},message:"must NOT have more than 1000 characters"};
+}
+else {
+const err601 = {instancePath:instancePath+"/supplemental/rates",schemaPath:"#/properties/supplemental/properties/rates/type",keyword:"type",params:{type: "array"},message:"must be array"};
 if(vErrors === null){
 vErrors = [err601];
 }
@@ -14319,8 +14320,11 @@ vErrors.push(err601);
 errors++;
 }
 }
-else {
-const err602 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly/note",schemaPath:"common.schema.json#/$defs/note/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data158.areas !== undefined){
+let data172 = data158.areas;
+if(Array.isArray(data172)){
+if(data172.length > 100){
+const err602 = {instancePath:instancePath+"/supplemental/areas",schemaPath:"#/properties/supplemental/properties/areas/maxItems",keyword:"maxItems",params:{limit: 100},message:"must NOT have more than 100 items"};
 if(vErrors === null){
 vErrors = [err602];
 }
@@ -14329,10 +14333,12 @@ vErrors.push(err602);
 }
 errors++;
 }
-}
-}
-else {
-const err603 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/monthly",schemaPath:"#/properties/supplemental/properties/rates/items/properties/monthly/type",keyword:"type",params:{type: "object"},message:"must be object"};
+const len15 = data172.length;
+for(let i15=0; i15<len15; i15++){
+let data173 = data172[i15];
+if(data173 && typeof data173 == "object" && !Array.isArray(data173)){
+if(data173.id === undefined){
+const err603 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/required",keyword:"required",params:{missingProperty: "id"},message:"must have required property '"+"id"+"'"};
 if(vErrors === null){
 vErrors = [err603];
 }
@@ -14341,12 +14347,8 @@ vErrors.push(err603);
 }
 errors++;
 }
-}
-if(data163.areaId !== undefined){
-let data174 = data163.areaId;
-if(typeof data174 === "string"){
-if(func3(data174) > 32){
-const err604 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/areaId",schemaPath:"#/properties/supplemental/properties/rates/items/properties/areaId/maxLength",keyword:"maxLength",params:{limit: 32},message:"must NOT have more than 32 characters"};
+if(data173.name === undefined){
+const err604 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/required",keyword:"required",params:{missingProperty: "name"},message:"must have required property '"+"name"+"'"};
 if(vErrors === null){
 vErrors = [err604];
 }
@@ -14355,8 +14357,8 @@ vErrors.push(err604);
 }
 errors++;
 }
-if(func3(data174) < 1){
-const err605 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/areaId",schemaPath:"#/properties/supplemental/properties/rates/items/properties/areaId/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+if(data173.counties === undefined){
+const err605 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/required",keyword:"required",params:{missingProperty: "counties"},message:"must have required property '"+"counties"+"'"};
 if(vErrors === null){
 vErrors = [err605];
 }
@@ -14365,8 +14367,9 @@ vErrors.push(err605);
 }
 errors++;
 }
-if(!pattern68.test(data174)){
-const err606 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/areaId",schemaPath:"#/properties/supplemental/properties/rates/items/properties/areaId/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9-]+$"},message:"must match pattern \""+"^[a-z0-9-]+$"+"\""};
+for(const key32 in data173){
+if(!((((key32 === "id") || (key32 === "name")) || (key32 === "counties")) || (key32 === "rest"))){
+const err606 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key32},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err606];
 }
@@ -14376,8 +14379,11 @@ vErrors.push(err606);
 errors++;
 }
 }
-else {
-const err607 = {instancePath:instancePath+"/supplemental/rates/" + i14+"/areaId",schemaPath:"#/properties/supplemental/properties/rates/items/properties/areaId/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data173.id !== undefined){
+let data174 = data173.id;
+if(typeof data174 === "string"){
+if(func3(data174) > 32){
+const err607 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/id",schemaPath:"#/properties/supplemental/properties/areas/items/properties/id/maxLength",keyword:"maxLength",params:{limit: 32},message:"must NOT have more than 32 characters"};
 if(vErrors === null){
 vErrors = [err607];
 }
@@ -14386,10 +14392,8 @@ vErrors.push(err607);
 }
 errors++;
 }
-}
-}
-else {
-const err608 = {instancePath:instancePath+"/supplemental/rates/" + i14,schemaPath:"#/properties/supplemental/properties/rates/items/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(func3(data174) < 1){
+const err608 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/id",schemaPath:"#/properties/supplemental/properties/areas/items/properties/id/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
 if(vErrors === null){
 vErrors = [err608];
 }
@@ -14398,10 +14402,8 @@ vErrors.push(err608);
 }
 errors++;
 }
-}
-}
-else {
-const err609 = {instancePath:instancePath+"/supplemental/rates",schemaPath:"#/properties/supplemental/properties/rates/type",keyword:"type",params:{type: "array"},message:"must be array"};
+if(!pattern68.test(data174)){
+const err609 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/id",schemaPath:"#/properties/supplemental/properties/areas/items/properties/id/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9-]+$"},message:"must match pattern \""+"^[a-z0-9-]+$"+"\""};
 if(vErrors === null){
 vErrors = [err609];
 }
@@ -14411,11 +14413,8 @@ vErrors.push(err609);
 errors++;
 }
 }
-if(data161.areas !== undefined){
-let data175 = data161.areas;
-if(Array.isArray(data175)){
-if(data175.length > 100){
-const err610 = {instancePath:instancePath+"/supplemental/areas",schemaPath:"#/properties/supplemental/properties/areas/maxItems",keyword:"maxItems",params:{limit: 100},message:"must NOT have more than 100 items"};
+else {
+const err610 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/id",schemaPath:"#/properties/supplemental/properties/areas/items/properties/id/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err610];
 }
@@ -14424,12 +14423,12 @@ vErrors.push(err610);
 }
 errors++;
 }
-const len15 = data175.length;
-for(let i15=0; i15<len15; i15++){
-let data176 = data175[i15];
-if(data176 && typeof data176 == "object" && !Array.isArray(data176)){
-if(data176.id === undefined){
-const err611 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/required",keyword:"required",params:{missingProperty: "id"},message:"must have required property '"+"id"+"'"};
+}
+if(data173.name !== undefined){
+let data175 = data173.name;
+if(typeof data175 === "string"){
+if(func3(data175) > 120){
+const err611 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/name",schemaPath:"common.schema.json#/$defs/shortText/maxLength",keyword:"maxLength",params:{limit: 120},message:"must NOT have more than 120 characters"};
 if(vErrors === null){
 vErrors = [err611];
 }
@@ -14438,8 +14437,8 @@ vErrors.push(err611);
 }
 errors++;
 }
-if(data176.name === undefined){
-const err612 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/required",keyword:"required",params:{missingProperty: "name"},message:"must have required property '"+"name"+"'"};
+if(func3(data175) < 1){
+const err612 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/name",schemaPath:"common.schema.json#/$defs/shortText/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
 if(vErrors === null){
 vErrors = [err612];
 }
@@ -14448,8 +14447,9 @@ vErrors.push(err612);
 }
 errors++;
 }
-if(data176.counties === undefined){
-const err613 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/required",keyword:"required",params:{missingProperty: "counties"},message:"must have required property '"+"counties"+"'"};
+}
+else {
+const err613 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/name",schemaPath:"common.schema.json#/$defs/shortText/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err613];
 }
@@ -14458,9 +14458,12 @@ vErrors.push(err613);
 }
 errors++;
 }
-for(const key32 in data176){
-if(!((((key32 === "id") || (key32 === "name")) || (key32 === "counties")) || (key32 === "rest"))){
-const err614 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key32},message:"must NOT have additional properties"};
+}
+if(data173.counties !== undefined){
+let data176 = data173.counties;
+if(Array.isArray(data176)){
+if(data176.length > 10000){
+const err614 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/counties",schemaPath:"#/properties/supplemental/properties/areas/items/properties/counties/maxItems",keyword:"maxItems",params:{limit: 10000},message:"must NOT have more than 10000 items"};
 if(vErrors === null){
 vErrors = [err614];
 }
@@ -14469,12 +14472,12 @@ vErrors.push(err614);
 }
 errors++;
 }
-}
-if(data176.id !== undefined){
-let data177 = data176.id;
+const len16 = data176.length;
+for(let i16=0; i16<len16; i16++){
+let data177 = data176[i16];
 if(typeof data177 === "string"){
-if(func3(data177) > 32){
-const err615 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/id",schemaPath:"#/properties/supplemental/properties/areas/items/properties/id/maxLength",keyword:"maxLength",params:{limit: 32},message:"must NOT have more than 32 characters"};
+if(!pattern69.test(data177)){
+const err615 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/counties/" + i16,schemaPath:"#/properties/supplemental/properties/areas/items/properties/counties/items/pattern",keyword:"pattern",params:{pattern: "^[a-z][a-z0-9 .'-]{0,63}$"},message:"must match pattern \""+"^[a-z][a-z0-9 .'-]{0,63}$"+"\""};
 if(vErrors === null){
 vErrors = [err615];
 }
@@ -14483,8 +14486,9 @@ vErrors.push(err615);
 }
 errors++;
 }
-if(func3(data177) < 1){
-const err616 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/id",schemaPath:"#/properties/supplemental/properties/areas/items/properties/id/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+}
+else {
+const err616 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/counties/" + i16,schemaPath:"#/properties/supplemental/properties/areas/items/properties/counties/items/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err616];
 }
@@ -14493,8 +14497,10 @@ vErrors.push(err616);
 }
 errors++;
 }
-if(!pattern68.test(data177)){
-const err617 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/id",schemaPath:"#/properties/supplemental/properties/areas/items/properties/id/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9-]+$"},message:"must match pattern \""+"^[a-z0-9-]+$"+"\""};
+}
+}
+else {
+const err617 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/counties",schemaPath:"#/properties/supplemental/properties/areas/items/properties/counties/type",keyword:"type",params:{type: "array"},message:"must be array"};
 if(vErrors === null){
 vErrors = [err617];
 }
@@ -14504,8 +14510,9 @@ vErrors.push(err617);
 errors++;
 }
 }
-else {
-const err618 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/id",schemaPath:"#/properties/supplemental/properties/areas/items/properties/id/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data173.rest !== undefined){
+if(true !== data173.rest){
+const err618 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/rest",schemaPath:"#/properties/supplemental/properties/areas/items/properties/rest/const",keyword:"const",params:{allowedValue: true},message:"must be equal to constant"};
 if(vErrors === null){
 vErrors = [err618];
 }
@@ -14515,11 +14522,9 @@ vErrors.push(err618);
 errors++;
 }
 }
-if(data176.name !== undefined){
-let data178 = data176.name;
-if(typeof data178 === "string"){
-if(func3(data178) > 120){
-const err619 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/name",schemaPath:"common.schema.json#/$defs/shortText/maxLength",keyword:"maxLength",params:{limit: 120},message:"must NOT have more than 120 characters"};
+}
+else {
+const err619 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err619];
 }
@@ -14528,8 +14533,10 @@ vErrors.push(err619);
 }
 errors++;
 }
-if(func3(data178) < 1){
-const err620 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/name",schemaPath:"common.schema.json#/$defs/shortText/minLength",keyword:"minLength",params:{limit: 1},message:"must NOT have fewer than 1 characters"};
+}
+}
+else {
+const err620 = {instancePath:instancePath+"/supplemental/areas",schemaPath:"#/properties/supplemental/properties/areas/type",keyword:"type",params:{type: "array"},message:"must be array"};
 if(vErrors === null){
 vErrors = [err620];
 }
@@ -14539,8 +14546,9 @@ vErrors.push(err620);
 errors++;
 }
 }
+}
 else {
-const err621 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/name",schemaPath:"common.schema.json#/$defs/shortText/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err621 = {instancePath:instancePath+"/supplemental",schemaPath:"#/properties/supplemental/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err621];
 }
@@ -14550,11 +14558,15 @@ vErrors.push(err621);
 errors++;
 }
 }
-if(data176.counties !== undefined){
-let data179 = data176.counties;
-if(Array.isArray(data179)){
-if(data179.length > 10000){
-const err622 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/counties",schemaPath:"#/properties/supplemental/properties/areas/items/properties/counties/maxItems",keyword:"maxItems",params:{limit: 10000},message:"must NOT have more than 10000 items"};
+if(data.medicaid !== undefined){
+let data179 = data.medicaid;
+const _errs465 = errors;
+let valid141 = true;
+const _errs466 = errors;
+if(data179 && typeof data179 == "object" && !Array.isArray(data179)){
+let missing1;
+if((data179.expanded === undefined) && (missing1 = "expanded")){
+const err622 = {};
 if(vErrors === null){
 vErrors = [err622];
 }
@@ -14563,12 +14575,10 @@ vErrors.push(err622);
 }
 errors++;
 }
-const len16 = data179.length;
-for(let i16=0; i16<len16; i16++){
-let data180 = data179[i16];
-if(typeof data180 === "string"){
-if(!pattern69.test(data180)){
-const err623 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/counties/" + i16,schemaPath:"#/properties/supplemental/properties/areas/items/properties/counties/items/pattern",keyword:"pattern",params:{pattern: "^[a-z][a-z0-9 .'-]{0,63}$"},message:"must match pattern \""+"^[a-z][a-z0-9 .'-]{0,63}$"+"\""};
+else {
+if(data179.expanded !== undefined){
+if(true !== data179.expanded){
+const err623 = {};
 if(vErrors === null){
 vErrors = [err623];
 }
@@ -14578,8 +14588,23 @@ vErrors.push(err623);
 errors++;
 }
 }
+}
+}
+var _valid1 = _errs466 === errors;
+errors = _errs465;
+if(vErrors !== null){
+if(_errs465){
+vErrors.length = _errs465;
+}
 else {
-const err624 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/counties/" + i16,schemaPath:"#/properties/supplemental/properties/areas/items/properties/counties/items/type",keyword:"type",params:{type: "string"},message:"must be string"};
+vErrors = null;
+}
+}
+if(_valid1){
+const _errs468 = errors;
+if(data179 && typeof data179 == "object" && !Array.isArray(data179)){
+if(data179.adultLimitFplPct === undefined){
+const err624 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/then/required",keyword:"required",params:{missingProperty: "adultLimitFplPct"},message:"must have required property '"+"adultLimitFplPct"+"'"};
 if(vErrors === null){
 vErrors = [err624];
 }
@@ -14588,10 +14613,10 @@ vErrors.push(err624);
 }
 errors++;
 }
-}
-}
-else {
-const err625 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/counties",schemaPath:"#/properties/supplemental/properties/areas/items/properties/counties/type",keyword:"type",params:{type: "array"},message:"must be array"};
+if(data179.adultLimitFplPct !== undefined){
+let data181 = data179.adultLimitFplPct;
+if(!((typeof data181 == "number") && (isFinite(data181)))){
+const err625 = {instancePath:instancePath+"/medicaid/adultLimitFplPct",schemaPath:"#/properties/medicaid/then/properties/adultLimitFplPct/type",keyword:"type",params:{type: "number"},message:"must be number"};
 if(vErrors === null){
 vErrors = [err625];
 }
@@ -14601,9 +14626,12 @@ vErrors.push(err625);
 errors++;
 }
 }
-if(data176.rest !== undefined){
-if(true !== data176.rest){
-const err626 = {instancePath:instancePath+"/supplemental/areas/" + i15+"/rest",schemaPath:"#/properties/supplemental/properties/areas/items/properties/rest/const",keyword:"const",params:{allowedValue: true},message:"must be equal to constant"};
+}
+var _valid1 = _errs468 === errors;
+valid141 = _valid1;
+}
+if(!valid141){
+const err626 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/if",keyword:"if",params:{failingKeyword: "then"},message:"must match \"then\" schema"};
 if(vErrors === null){
 vErrors = [err626];
 }
@@ -14612,10 +14640,9 @@ vErrors.push(err626);
 }
 errors++;
 }
-}
-}
-else {
-const err627 = {instancePath:instancePath+"/supplemental/areas/" + i15,schemaPath:"#/properties/supplemental/properties/areas/items/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data179 && typeof data179 == "object" && !Array.isArray(data179)){
+if(data179.expanded === undefined){
+const err627 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "expanded"},message:"must have required property '"+"expanded"+"'"};
 if(vErrors === null){
 vErrors = [err627];
 }
@@ -14624,10 +14651,8 @@ vErrors.push(err627);
 }
 errors++;
 }
-}
-}
-else {
-const err628 = {instancePath:instancePath+"/supplemental/areas",schemaPath:"#/properties/supplemental/properties/areas/type",keyword:"type",params:{type: "array"},message:"must be array"};
+if(data179.source === undefined){
+const err628 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "source"},message:"must have required property '"+"source"+"'"};
 if(vErrors === null){
 vErrors = [err628];
 }
@@ -14636,10 +14661,8 @@ vErrors.push(err628);
 }
 errors++;
 }
-}
-}
-else {
-const err629 = {instancePath:instancePath+"/supplemental",schemaPath:"#/properties/supplemental/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data179.sourceUrl === undefined){
+const err629 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "sourceUrl"},message:"must have required property '"+"sourceUrl"+"'"};
 if(vErrors === null){
 vErrors = [err629];
 }
@@ -14648,16 +14671,8 @@ vErrors.push(err629);
 }
 errors++;
 }
-}
-if(data.medicaid !== undefined){
-let data182 = data.medicaid;
-const _errs472 = errors;
-let valid142 = true;
-const _errs473 = errors;
-if(data182 && typeof data182 == "object" && !Array.isArray(data182)){
-let missing1;
-if((data182.expanded === undefined) && (missing1 = "expanded")){
-const err630 = {};
+if(data179.asOf === undefined){
+const err630 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "asOf"},message:"must have required property '"+"asOf"+"'"};
 if(vErrors === null){
 vErrors = [err630];
 }
@@ -14666,10 +14681,8 @@ vErrors.push(err630);
 }
 errors++;
 }
-else {
-if(data182.expanded !== undefined){
-if(true !== data182.expanded){
-const err631 = {};
+if(data179.licence === undefined){
+const err631 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "licence"},message:"must have required property '"+"licence"+"'"};
 if(vErrors === null){
 vErrors = [err631];
 }
@@ -14678,24 +14691,9 @@ vErrors.push(err631);
 }
 errors++;
 }
-}
-}
-}
-var _valid1 = _errs473 === errors;
-errors = _errs472;
-if(vErrors !== null){
-if(_errs472){
-vErrors.length = _errs472;
-}
-else {
-vErrors = null;
-}
-}
-if(_valid1){
-const _errs475 = errors;
-if(data182 && typeof data182 == "object" && !Array.isArray(data182)){
-if(data182.adultLimitFplPct === undefined){
-const err632 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/then/required",keyword:"required",params:{missingProperty: "adultLimitFplPct"},message:"must have required property '"+"adultLimitFplPct"+"'"};
+for(const key33 in data179){
+if(!(((((((key33 === "expanded") || (key33 === "adultLimitFplPct")) || (key33 === "source")) || (key33 === "sourceUrl")) || (key33 === "licence")) || (key33 === "asOf")) || (key33 === "note"))){
+const err632 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key33},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err632];
 }
@@ -14704,10 +14702,10 @@ vErrors.push(err632);
 }
 errors++;
 }
-if(data182.adultLimitFplPct !== undefined){
-let data184 = data182.adultLimitFplPct;
-if(!((typeof data184 == "number") && (isFinite(data184)))){
-const err633 = {instancePath:instancePath+"/medicaid/adultLimitFplPct",schemaPath:"#/properties/medicaid/then/properties/adultLimitFplPct/type",keyword:"type",params:{type: "number"},message:"must be number"};
+}
+if(data179.expanded !== undefined){
+if(typeof data179.expanded !== "boolean"){
+const err633 = {instancePath:instancePath+"/medicaid/expanded",schemaPath:"#/properties/medicaid/properties/expanded/type",keyword:"type",params:{type: "boolean"},message:"must be boolean"};
 if(vErrors === null){
 vErrors = [err633];
 }
@@ -14717,12 +14715,11 @@ vErrors.push(err633);
 errors++;
 }
 }
-}
-var _valid1 = _errs475 === errors;
-valid142 = _valid1;
-}
-if(!valid142){
-const err634 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/if",keyword:"if",params:{failingKeyword: "then"},message:"must match \"then\" schema"};
+if(data179.adultLimitFplPct !== undefined){
+let data183 = data179.adultLimitFplPct;
+if((typeof data183 == "number") && (isFinite(data183))){
+if(data183 > 400 || isNaN(data183)){
+const err634 = {instancePath:instancePath+"/medicaid/adultLimitFplPct",schemaPath:"#/properties/medicaid/properties/adultLimitFplPct/maximum",keyword:"maximum",params:{comparison: "<=", limit: 400},message:"must be <= 400"};
 if(vErrors === null){
 vErrors = [err634];
 }
@@ -14731,9 +14728,8 @@ vErrors.push(err634);
 }
 errors++;
 }
-if(data182 && typeof data182 == "object" && !Array.isArray(data182)){
-if(data182.expanded === undefined){
-const err635 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "expanded"},message:"must have required property '"+"expanded"+"'"};
+if(data183 < 0 || isNaN(data183)){
+const err635 = {instancePath:instancePath+"/medicaid/adultLimitFplPct",schemaPath:"#/properties/medicaid/properties/adultLimitFplPct/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
 if(vErrors === null){
 vErrors = [err635];
 }
@@ -14742,8 +14738,9 @@ vErrors.push(err635);
 }
 errors++;
 }
-if(data182.source === undefined){
-const err636 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "source"},message:"must have required property '"+"source"+"'"};
+}
+else {
+const err636 = {instancePath:instancePath+"/medicaid/adultLimitFplPct",schemaPath:"#/properties/medicaid/properties/adultLimitFplPct/type",keyword:"type",params:{type: "number"},message:"must be number"};
 if(vErrors === null){
 vErrors = [err636];
 }
@@ -14752,8 +14749,12 @@ vErrors.push(err636);
 }
 errors++;
 }
-if(data182.sourceUrl === undefined){
-const err637 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "sourceUrl"},message:"must have required property '"+"sourceUrl"+"'"};
+}
+if(data179.source !== undefined){
+let data184 = data179.source;
+if(typeof data184 === "string"){
+if(func3(data184) > 2000){
+const err637 = {instancePath:instancePath+"/medicaid/source",schemaPath:"common.schema.json#/$defs/sourceText/maxLength",keyword:"maxLength",params:{limit: 2000},message:"must NOT have more than 2000 characters"};
 if(vErrors === null){
 vErrors = [err637];
 }
@@ -14762,8 +14763,8 @@ vErrors.push(err637);
 }
 errors++;
 }
-if(data182.asOf === undefined){
-const err638 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "asOf"},message:"must have required property '"+"asOf"+"'"};
+if(func3(data184) < 3){
+const err638 = {instancePath:instancePath+"/medicaid/source",schemaPath:"common.schema.json#/$defs/sourceText/minLength",keyword:"minLength",params:{limit: 3},message:"must NOT have fewer than 3 characters"};
 if(vErrors === null){
 vErrors = [err638];
 }
@@ -14772,8 +14773,9 @@ vErrors.push(err638);
 }
 errors++;
 }
-if(data182.licence === undefined){
-const err639 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/required",keyword:"required",params:{missingProperty: "licence"},message:"must have required property '"+"licence"+"'"};
+}
+else {
+const err639 = {instancePath:instancePath+"/medicaid/source",schemaPath:"common.schema.json#/$defs/sourceText/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err639];
 }
@@ -14782,9 +14784,12 @@ vErrors.push(err639);
 }
 errors++;
 }
-for(const key33 in data182){
-if(!(((((((key33 === "expanded") || (key33 === "adultLimitFplPct")) || (key33 === "source")) || (key33 === "sourceUrl")) || (key33 === "licence")) || (key33 === "asOf")) || (key33 === "note"))){
-const err640 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key33},message:"must NOT have additional properties"};
+}
+if(data179.sourceUrl !== undefined){
+let data185 = data179.sourceUrl;
+if(typeof data185 === "string"){
+if(func3(data185) > 2048){
+const err640 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/maxLength",keyword:"maxLength",params:{limit: 2048},message:"must NOT have more than 2048 characters"};
 if(vErrors === null){
 vErrors = [err640];
 }
@@ -14793,10 +14798,8 @@ vErrors.push(err640);
 }
 errors++;
 }
-}
-if(data182.expanded !== undefined){
-if(typeof data182.expanded !== "boolean"){
-const err641 = {instancePath:instancePath+"/medicaid/expanded",schemaPath:"#/properties/medicaid/properties/expanded/type",keyword:"type",params:{type: "boolean"},message:"must be boolean"};
+if(func3(data185) < 12){
+const err641 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/minLength",keyword:"minLength",params:{limit: 12},message:"must NOT have fewer than 12 characters"};
 if(vErrors === null){
 vErrors = [err641];
 }
@@ -14805,12 +14808,8 @@ vErrors.push(err641);
 }
 errors++;
 }
-}
-if(data182.adultLimitFplPct !== undefined){
-let data186 = data182.adultLimitFplPct;
-if((typeof data186 == "number") && (isFinite(data186))){
-if(data186 > 400 || isNaN(data186)){
-const err642 = {instancePath:instancePath+"/medicaid/adultLimitFplPct",schemaPath:"#/properties/medicaid/properties/adultLimitFplPct/maximum",keyword:"maximum",params:{comparison: "<=", limit: 400},message:"must be <= 400"};
+if(!pattern8.test(data185)){
+const err642 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/pattern",keyword:"pattern",params:{pattern: "^https://"},message:"must match pattern \""+"^https://"+"\""};
 if(vErrors === null){
 vErrors = [err642];
 }
@@ -14819,8 +14818,8 @@ vErrors.push(err642);
 }
 errors++;
 }
-if(data186 < 0 || isNaN(data186)){
-const err643 = {instancePath:instancePath+"/medicaid/adultLimitFplPct",schemaPath:"#/properties/medicaid/properties/adultLimitFplPct/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0},message:"must be >= 0"};
+if(!(formats2(data185))){
+const err643 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/format",keyword:"format",params:{format: "uri"},message:"must match format \""+"uri"+"\""};
 if(vErrors === null){
 vErrors = [err643];
 }
@@ -14831,7 +14830,7 @@ errors++;
 }
 }
 else {
-const err644 = {instancePath:instancePath+"/medicaid/adultLimitFplPct",schemaPath:"#/properties/medicaid/properties/adultLimitFplPct/type",keyword:"type",params:{type: "number"},message:"must be number"};
+const err644 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err644];
 }
@@ -14841,11 +14840,10 @@ vErrors.push(err644);
 errors++;
 }
 }
-if(data182.source !== undefined){
-let data187 = data182.source;
-if(typeof data187 === "string"){
-if(func3(data187) > 2000){
-const err645 = {instancePath:instancePath+"/medicaid/source",schemaPath:"common.schema.json#/$defs/sourceText/maxLength",keyword:"maxLength",params:{limit: 2000},message:"must NOT have more than 2000 characters"};
+if(data179.licence !== undefined){
+let data186 = data179.licence;
+if(typeof data186 !== "string"){
+const err645 = {instancePath:instancePath+"/medicaid/licence",schemaPath:"common.schema.json#/$defs/licence/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err645];
 }
@@ -14854,8 +14852,8 @@ vErrors.push(err645);
 }
 errors++;
 }
-if(func3(data187) < 3){
-const err646 = {instancePath:instancePath+"/medicaid/source",schemaPath:"common.schema.json#/$defs/sourceText/minLength",keyword:"minLength",params:{limit: 3},message:"must NOT have fewer than 3 characters"};
+if(!((((((data186 === "public-domain-us-gov") || (data186 === "gov-open-data")) || (data186 === "CC0-1.0")) || (data186 === "CC-BY-4.0")) || (data186 === "ODbL-1.0")) || (data186 === "project-authored-CC-BY-4.0"))){
+const err646 = {instancePath:instancePath+"/medicaid/licence",schemaPath:"common.schema.json#/$defs/licence/enum",keyword:"enum",params:{allowedValues: schema16.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err646];
 }
@@ -14865,8 +14863,11 @@ vErrors.push(err646);
 errors++;
 }
 }
-else {
-const err647 = {instancePath:instancePath+"/medicaid/source",schemaPath:"common.schema.json#/$defs/sourceText/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data179.asOf !== undefined){
+let data187 = data179.asOf;
+if(typeof data187 === "string"){
+if(!pattern5.test(data187)){
+const err647 = {instancePath:instancePath+"/medicaid/asOf",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err647];
 }
@@ -14875,12 +14876,8 @@ vErrors.push(err647);
 }
 errors++;
 }
-}
-if(data182.sourceUrl !== undefined){
-let data188 = data182.sourceUrl;
-if(typeof data188 === "string"){
-if(func3(data188) > 2048){
-const err648 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/maxLength",keyword:"maxLength",params:{limit: 2048},message:"must NOT have more than 2048 characters"};
+if(!(formats0.validate(data187))){
+const err648 = {instancePath:instancePath+"/medicaid/asOf",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err648];
 }
@@ -14889,8 +14886,9 @@ vErrors.push(err648);
 }
 errors++;
 }
-if(func3(data188) < 12){
-const err649 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/minLength",keyword:"minLength",params:{limit: 12},message:"must NOT have fewer than 12 characters"};
+}
+else {
+const err649 = {instancePath:instancePath+"/medicaid/asOf",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err649];
 }
@@ -14899,8 +14897,12 @@ vErrors.push(err649);
 }
 errors++;
 }
-if(!pattern8.test(data188)){
-const err650 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/pattern",keyword:"pattern",params:{pattern: "^https://"},message:"must match pattern \""+"^https://"+"\""};
+}
+if(data179.note !== undefined){
+let data188 = data179.note;
+if(typeof data188 === "string"){
+if(func3(data188) > 1000){
+const err650 = {instancePath:instancePath+"/medicaid/note",schemaPath:"common.schema.json#/$defs/note/maxLength",keyword:"maxLength",params:{limit: 1000},message:"must NOT have more than 1000 characters"};
 if(vErrors === null){
 vErrors = [err650];
 }
@@ -14909,8 +14911,9 @@ vErrors.push(err650);
 }
 errors++;
 }
-if(!(formats2(data188))){
-const err651 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/format",keyword:"format",params:{format: "uri"},message:"must match format \""+"uri"+"\""};
+}
+else {
+const err651 = {instancePath:instancePath+"/medicaid/note",schemaPath:"common.schema.json#/$defs/note/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err651];
 }
@@ -14920,8 +14923,9 @@ vErrors.push(err651);
 errors++;
 }
 }
+}
 else {
-const err652 = {instancePath:instancePath+"/medicaid/sourceUrl",schemaPath:"common.schema.json#/$defs/httpsUrl/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err652 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err652];
 }
@@ -14931,10 +14935,11 @@ vErrors.push(err652);
 errors++;
 }
 }
-if(data182.licence !== undefined){
-let data189 = data182.licence;
-if(typeof data189 !== "string"){
-const err653 = {instancePath:instancePath+"/medicaid/licence",schemaPath:"common.schema.json#/$defs/licence/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data.validUntil !== undefined){
+let data189 = data.validUntil;
+if(typeof data189 === "string"){
+if(!pattern5.test(data189)){
+const err653 = {instancePath:instancePath+"/validUntil",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err653];
 }
@@ -14943,8 +14948,8 @@ vErrors.push(err653);
 }
 errors++;
 }
-if(!((((((data189 === "public-domain-us-gov") || (data189 === "gov-open-data")) || (data189 === "CC0-1.0")) || (data189 === "CC-BY-4.0")) || (data189 === "ODbL-1.0")) || (data189 === "project-authored-CC-BY-4.0"))){
-const err654 = {instancePath:instancePath+"/medicaid/licence",schemaPath:"common.schema.json#/$defs/licence/enum",keyword:"enum",params:{allowedValues: schema16.enum},message:"must be equal to one of the allowed values"};
+if(!(formats0.validate(data189))){
+const err654 = {instancePath:instancePath+"/validUntil",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err654];
 }
@@ -14954,11 +14959,8 @@ vErrors.push(err654);
 errors++;
 }
 }
-if(data182.asOf !== undefined){
-let data190 = data182.asOf;
-if(typeof data190 === "string"){
-if(!pattern5.test(data190)){
-const err655 = {instancePath:instancePath+"/medicaid/asOf",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+else {
+const err655 = {instancePath:instancePath+"/validUntil",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err655];
 }
@@ -14967,8 +14969,13 @@ vErrors.push(err655);
 }
 errors++;
 }
-if(!(formats0.validate(data190))){
-const err656 = {instancePath:instancePath+"/medicaid/asOf",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+if(data.sectionsValidUntil !== undefined){
+let data190 = data.sectionsValidUntil;
+if(data190 && typeof data190 == "object" && !Array.isArray(data190)){
+for(const key34 in data190){
+if(!((((((((key34 === "system") || (key34 === "marketplace")) || (key34 === "subsidy")) || (key34 === "medicare")) || (key34 === "typicalOop")) || (key34 === "privateIntl")) || (key34 === "supplemental")) || (key34 === "medicaid"))){
+const err656 = {instancePath:instancePath+"/sectionsValidUntil",schemaPath:"#/properties/sectionsValidUntil/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key34},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err656];
 }
@@ -14978,8 +14985,11 @@ vErrors.push(err656);
 errors++;
 }
 }
-else {
-const err657 = {instancePath:instancePath+"/medicaid/asOf",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data190.system !== undefined){
+let data191 = data190.system;
+if(typeof data191 === "string"){
+if(!pattern5.test(data191)){
+const err657 = {instancePath:instancePath+"/sectionsValidUntil/system",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err657];
 }
@@ -14988,12 +14998,8 @@ vErrors.push(err657);
 }
 errors++;
 }
-}
-if(data182.note !== undefined){
-let data191 = data182.note;
-if(typeof data191 === "string"){
-if(func3(data191) > 1000){
-const err658 = {instancePath:instancePath+"/medicaid/note",schemaPath:"common.schema.json#/$defs/note/maxLength",keyword:"maxLength",params:{limit: 1000},message:"must NOT have more than 1000 characters"};
+if(!(formats0.validate(data191))){
+const err658 = {instancePath:instancePath+"/sectionsValidUntil/system",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err658];
 }
@@ -15004,7 +15010,7 @@ errors++;
 }
 }
 else {
-const err659 = {instancePath:instancePath+"/medicaid/note",schemaPath:"common.schema.json#/$defs/note/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err659 = {instancePath:instancePath+"/sectionsValidUntil/system",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err659];
 }
@@ -15014,9 +15020,11 @@ vErrors.push(err659);
 errors++;
 }
 }
-}
-else {
-const err660 = {instancePath:instancePath+"/medicaid",schemaPath:"#/properties/medicaid/type",keyword:"type",params:{type: "object"},message:"must be object"};
+if(data190.marketplace !== undefined){
+let data192 = data190.marketplace;
+if(typeof data192 === "string"){
+if(!pattern5.test(data192)){
+const err660 = {instancePath:instancePath+"/sectionsValidUntil/marketplace",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err660];
 }
@@ -15025,12 +15033,8 @@ vErrors.push(err660);
 }
 errors++;
 }
-}
-if(data.validUntil !== undefined){
-let data192 = data.validUntil;
-if(typeof data192 === "string"){
-if(!pattern5.test(data192)){
-const err661 = {instancePath:instancePath+"/validUntil",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+if(!(formats0.validate(data192))){
+const err661 = {instancePath:instancePath+"/sectionsValidUntil/marketplace",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err661];
 }
@@ -15039,8 +15043,9 @@ vErrors.push(err661);
 }
 errors++;
 }
-if(!(formats0.validate(data192))){
-const err662 = {instancePath:instancePath+"/validUntil",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+else {
+const err662 = {instancePath:instancePath+"/sectionsValidUntil/marketplace",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err662];
 }
@@ -15050,8 +15055,11 @@ vErrors.push(err662);
 errors++;
 }
 }
-else {
-const err663 = {instancePath:instancePath+"/validUntil",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(data190.subsidy !== undefined){
+let data193 = data190.subsidy;
+if(typeof data193 === "string"){
+if(!pattern5.test(data193)){
+const err663 = {instancePath:instancePath+"/sectionsValidUntil/subsidy",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err663];
 }
@@ -15060,13 +15068,8 @@ vErrors.push(err663);
 }
 errors++;
 }
-}
-if(data.sectionsValidUntil !== undefined){
-let data193 = data.sectionsValidUntil;
-if(data193 && typeof data193 == "object" && !Array.isArray(data193)){
-for(const key34 in data193){
-if(!((((((((key34 === "system") || (key34 === "marketplace")) || (key34 === "subsidy")) || (key34 === "medicare")) || (key34 === "utilisation")) || (key34 === "privateIntl")) || (key34 === "supplemental")) || (key34 === "medicaid"))){
-const err664 = {instancePath:instancePath+"/sectionsValidUntil",schemaPath:"#/properties/sectionsValidUntil/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key34},message:"must NOT have additional properties"};
+if(!(formats0.validate(data193))){
+const err664 = {instancePath:instancePath+"/sectionsValidUntil/subsidy",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err664];
 }
@@ -15076,11 +15079,8 @@ vErrors.push(err664);
 errors++;
 }
 }
-if(data193.system !== undefined){
-let data194 = data193.system;
-if(typeof data194 === "string"){
-if(!pattern5.test(data194)){
-const err665 = {instancePath:instancePath+"/sectionsValidUntil/system",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+else {
+const err665 = {instancePath:instancePath+"/sectionsValidUntil/subsidy",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err665];
 }
@@ -15089,8 +15089,12 @@ vErrors.push(err665);
 }
 errors++;
 }
-if(!(formats0.validate(data194))){
-const err666 = {instancePath:instancePath+"/sectionsValidUntil/system",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+if(data190.medicare !== undefined){
+let data194 = data190.medicare;
+if(typeof data194 === "string"){
+if(!pattern5.test(data194)){
+const err666 = {instancePath:instancePath+"/sectionsValidUntil/medicare",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err666];
 }
@@ -15099,9 +15103,8 @@ vErrors.push(err666);
 }
 errors++;
 }
-}
-else {
-const err667 = {instancePath:instancePath+"/sectionsValidUntil/system",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(!(formats0.validate(data194))){
+const err667 = {instancePath:instancePath+"/sectionsValidUntil/medicare",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err667];
 }
@@ -15111,11 +15114,8 @@ vErrors.push(err667);
 errors++;
 }
 }
-if(data193.marketplace !== undefined){
-let data195 = data193.marketplace;
-if(typeof data195 === "string"){
-if(!pattern5.test(data195)){
-const err668 = {instancePath:instancePath+"/sectionsValidUntil/marketplace",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+else {
+const err668 = {instancePath:instancePath+"/sectionsValidUntil/medicare",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err668];
 }
@@ -15124,8 +15124,12 @@ vErrors.push(err668);
 }
 errors++;
 }
-if(!(formats0.validate(data195))){
-const err669 = {instancePath:instancePath+"/sectionsValidUntil/marketplace",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+if(data190.typicalOop !== undefined){
+let data195 = data190.typicalOop;
+if(typeof data195 === "string"){
+if(!pattern5.test(data195)){
+const err669 = {instancePath:instancePath+"/sectionsValidUntil/typicalOop",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err669];
 }
@@ -15134,9 +15138,8 @@ vErrors.push(err669);
 }
 errors++;
 }
-}
-else {
-const err670 = {instancePath:instancePath+"/sectionsValidUntil/marketplace",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(!(formats0.validate(data195))){
+const err670 = {instancePath:instancePath+"/sectionsValidUntil/typicalOop",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err670];
 }
@@ -15146,11 +15149,8 @@ vErrors.push(err670);
 errors++;
 }
 }
-if(data193.subsidy !== undefined){
-let data196 = data193.subsidy;
-if(typeof data196 === "string"){
-if(!pattern5.test(data196)){
-const err671 = {instancePath:instancePath+"/sectionsValidUntil/subsidy",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+else {
+const err671 = {instancePath:instancePath+"/sectionsValidUntil/typicalOop",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err671];
 }
@@ -15159,8 +15159,12 @@ vErrors.push(err671);
 }
 errors++;
 }
-if(!(formats0.validate(data196))){
-const err672 = {instancePath:instancePath+"/sectionsValidUntil/subsidy",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+if(data190.privateIntl !== undefined){
+let data196 = data190.privateIntl;
+if(typeof data196 === "string"){
+if(!pattern5.test(data196)){
+const err672 = {instancePath:instancePath+"/sectionsValidUntil/privateIntl",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err672];
 }
@@ -15169,9 +15173,8 @@ vErrors.push(err672);
 }
 errors++;
 }
-}
-else {
-const err673 = {instancePath:instancePath+"/sectionsValidUntil/subsidy",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(!(formats0.validate(data196))){
+const err673 = {instancePath:instancePath+"/sectionsValidUntil/privateIntl",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err673];
 }
@@ -15181,11 +15184,8 @@ vErrors.push(err673);
 errors++;
 }
 }
-if(data193.medicare !== undefined){
-let data197 = data193.medicare;
-if(typeof data197 === "string"){
-if(!pattern5.test(data197)){
-const err674 = {instancePath:instancePath+"/sectionsValidUntil/medicare",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+else {
+const err674 = {instancePath:instancePath+"/sectionsValidUntil/privateIntl",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err674];
 }
@@ -15194,8 +15194,12 @@ vErrors.push(err674);
 }
 errors++;
 }
-if(!(formats0.validate(data197))){
-const err675 = {instancePath:instancePath+"/sectionsValidUntil/medicare",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+if(data190.supplemental !== undefined){
+let data197 = data190.supplemental;
+if(typeof data197 === "string"){
+if(!pattern5.test(data197)){
+const err675 = {instancePath:instancePath+"/sectionsValidUntil/supplemental",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err675];
 }
@@ -15204,9 +15208,8 @@ vErrors.push(err675);
 }
 errors++;
 }
-}
-else {
-const err676 = {instancePath:instancePath+"/sectionsValidUntil/medicare",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(!(formats0.validate(data197))){
+const err676 = {instancePath:instancePath+"/sectionsValidUntil/supplemental",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err676];
 }
@@ -15216,11 +15219,8 @@ vErrors.push(err676);
 errors++;
 }
 }
-if(data193.utilisation !== undefined){
-let data198 = data193.utilisation;
-if(typeof data198 === "string"){
-if(!pattern5.test(data198)){
-const err677 = {instancePath:instancePath+"/sectionsValidUntil/utilisation",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+else {
+const err677 = {instancePath:instancePath+"/sectionsValidUntil/supplemental",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err677];
 }
@@ -15229,8 +15229,12 @@ vErrors.push(err677);
 }
 errors++;
 }
-if(!(formats0.validate(data198))){
-const err678 = {instancePath:instancePath+"/sectionsValidUntil/utilisation",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+if(data190.medicaid !== undefined){
+let data198 = data190.medicaid;
+if(typeof data198 === "string"){
+if(!pattern5.test(data198)){
+const err678 = {instancePath:instancePath+"/sectionsValidUntil/medicaid",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
 if(vErrors === null){
 vErrors = [err678];
 }
@@ -15239,9 +15243,8 @@ vErrors.push(err678);
 }
 errors++;
 }
-}
-else {
-const err679 = {instancePath:instancePath+"/sectionsValidUntil/utilisation",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+if(!(formats0.validate(data198))){
+const err679 = {instancePath:instancePath+"/sectionsValidUntil/medicaid",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
 if(vErrors === null){
 vErrors = [err679];
 }
@@ -15251,11 +15254,8 @@ vErrors.push(err679);
 errors++;
 }
 }
-if(data193.privateIntl !== undefined){
-let data199 = data193.privateIntl;
-if(typeof data199 === "string"){
-if(!pattern5.test(data199)){
-const err680 = {instancePath:instancePath+"/sectionsValidUntil/privateIntl",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
+else {
+const err680 = {instancePath:instancePath+"/sectionsValidUntil/medicaid",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
 if(vErrors === null){
 vErrors = [err680];
 }
@@ -15264,8 +15264,10 @@ vErrors.push(err680);
 }
 errors++;
 }
-if(!(formats0.validate(data199))){
-const err681 = {instancePath:instancePath+"/sectionsValidUntil/privateIntl",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
+}
+}
+else {
+const err681 = {instancePath:instancePath+"/sectionsValidUntil",schemaPath:"#/properties/sectionsValidUntil/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err681];
 }
@@ -15275,8 +15277,9 @@ vErrors.push(err681);
 errors++;
 }
 }
+}
 else {
-const err682 = {instancePath:instancePath+"/sectionsValidUntil/privateIntl",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
+const err682 = {instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"},message:"must be object"};
 if(vErrors === null){
 vErrors = [err682];
 }
@@ -15285,106 +15288,12 @@ vErrors.push(err682);
 }
 errors++;
 }
-}
-if(data193.supplemental !== undefined){
-let data200 = data193.supplemental;
-if(typeof data200 === "string"){
-if(!pattern5.test(data200)){
-const err683 = {instancePath:instancePath+"/sectionsValidUntil/supplemental",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
-if(vErrors === null){
-vErrors = [err683];
-}
-else {
-vErrors.push(err683);
-}
-errors++;
-}
-if(!(formats0.validate(data200))){
-const err684 = {instancePath:instancePath+"/sectionsValidUntil/supplemental",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
-if(vErrors === null){
-vErrors = [err684];
-}
-else {
-vErrors.push(err684);
-}
-errors++;
-}
-}
-else {
-const err685 = {instancePath:instancePath+"/sectionsValidUntil/supplemental",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
-if(vErrors === null){
-vErrors = [err685];
-}
-else {
-vErrors.push(err685);
-}
-errors++;
-}
-}
-if(data193.medicaid !== undefined){
-let data201 = data193.medicaid;
-if(typeof data201 === "string"){
-if(!pattern5.test(data201)){
-const err686 = {instancePath:instancePath+"/sectionsValidUntil/medicaid",schemaPath:"common.schema.json#/$defs/isoDate/pattern",keyword:"pattern",params:{pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},message:"must match pattern \""+"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"+"\""};
-if(vErrors === null){
-vErrors = [err686];
-}
-else {
-vErrors.push(err686);
-}
-errors++;
-}
-if(!(formats0.validate(data201))){
-const err687 = {instancePath:instancePath+"/sectionsValidUntil/medicaid",schemaPath:"common.schema.json#/$defs/isoDate/format",keyword:"format",params:{format: "date"},message:"must match format \""+"date"+"\""};
-if(vErrors === null){
-vErrors = [err687];
-}
-else {
-vErrors.push(err687);
-}
-errors++;
-}
-}
-else {
-const err688 = {instancePath:instancePath+"/sectionsValidUntil/medicaid",schemaPath:"common.schema.json#/$defs/isoDate/type",keyword:"type",params:{type: "string"},message:"must be string"};
-if(vErrors === null){
-vErrors = [err688];
-}
-else {
-vErrors.push(err688);
-}
-errors++;
-}
-}
-}
-else {
-const err689 = {instancePath:instancePath+"/sectionsValidUntil",schemaPath:"#/properties/sectionsValidUntil/type",keyword:"type",params:{type: "object"},message:"must be object"};
-if(vErrors === null){
-vErrors = [err689];
-}
-else {
-vErrors.push(err689);
-}
-errors++;
-}
-}
-}
-else {
-const err690 = {instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"},message:"must be object"};
-if(vErrors === null){
-vErrors = [err690];
-}
-else {
-vErrors.push(err690);
-}
-errors++;
-}
 validate14.errors = vErrors;
 return errors === 0;
 }
 
 export const inflation = validate15;
-const schema230 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/inflation.schema.json","title":"inflation.json (InflationFile)","type":"object","additionalProperties":false,"properties":{"livedPreset":{"type":"object","additionalProperties":false,"properties":{"general":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"housing":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"healthcare":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"food":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"insurance":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"utilities":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"travel":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"education":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"leisure":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"transport":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]}}},"official":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"series":{"type":"object","additionalProperties":false,"properties":{"general":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"housing":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"healthcare":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"food":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"insurance":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"utilities":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"travel":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"education":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"leisure":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"transport":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]}}},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"livedPreset":{"$ref":"common.schema.json#/$defs/isoDate"},"official":{"$ref":"common.schema.json#/$defs/isoDate"},"series":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["validUntil"]};
+const schema229 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/inflation.schema.json","title":"inflation.json (InflationFile)","type":"object","additionalProperties":false,"properties":{"livedPreset":{"type":"object","additionalProperties":false,"properties":{"general":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"housing":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"healthcare":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"food":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"insurance":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"utilities":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"travel":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"education":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"leisure":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"transport":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]}}},"official":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":-5,"maximum":50,"description":"percent per year"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"series":{"type":"object","additionalProperties":false,"properties":{"general":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"housing":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"healthcare":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"food":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"insurance":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"utilities":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"travel":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"education":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"leisure":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]},"transport":{"type":"object","additionalProperties":false,"properties":{"points":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1900,"maximum":2100},"pct":{"type":"number","minimum":-50,"maximum":100}},"required":["year","pct"]},"minItems":1,"maxItems":10000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["points","source","sourceUrl","licence"]}}},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"livedPreset":{"$ref":"common.schema.json#/$defs/isoDate"},"official":{"$ref":"common.schema.json#/$defs/isoDate"},"series":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["validUntil"]};
 
 function validate15(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 /*# sourceURL="https://retirement-planner.local/schema/inflation.schema.json" */;
@@ -15417,7 +15326,7 @@ if(data.livedPreset !== undefined){
 let data0 = data.livedPreset;
 if(data0 && typeof data0 == "object" && !Array.isArray(data0)){
 for(const key1 in data0){
-if(!(func2.call(schema230.properties.livedPreset.properties, key1))){
+if(!(func2.call(schema229.properties.livedPreset.properties, key1))){
 const err2 = {instancePath:instancePath+"/livedPreset",schemaPath:"#/properties/livedPreset/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err2];
@@ -18579,7 +18488,7 @@ if(data.series !== undefined){
 let data78 = data.series;
 if(data78 && typeof data78 == "object" && !Array.isArray(data78)){
 for(const key13 in data78){
-if(!(func2.call(schema230.properties.series.properties, key13))){
+if(!(func2.call(schema229.properties.series.properties, key13))){
 const err279 = {instancePath:instancePath+"/series",schemaPath:"#/properties/series/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key13},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err279];
@@ -22115,7 +22024,7 @@ return errors === 0;
 }
 
 export const taxes = validate16;
-const schema320 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/taxes.schema.json","title":"taxes.json (TaxesFile)","type":"object","additionalProperties":false,"properties":{"jurisdiction":{"$ref":"common.schema.json#/$defs/jurisdictionId"},"level":{"type":"string","enum":["national","subnational"]},"indexBracketsAfterLastYear":{"type":"boolean"},"years":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1990,"maximum":2100},"brackets":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"marriedJoint":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"marriedSeparate":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"headOfHousehold":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"standardDeduction":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"additionalSeniorDeduction":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"seniorBonusDeduction":{"type":"object","additionalProperties":false,"properties":{"amount":{"type":"number","minimum":0,"maximum":1000000},"phaseOutStart":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"phaseOutRatePct":{"$ref":"common.schema.json#/$defs/percent"},"appliesToYear":{"type":"integer","minimum":1990,"maximum":2100}},"required":["amount","phaseOutStart","phaseOutRatePct","appliesToYear"]},"capitalGainsBrackets":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"marriedJoint":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"marriedSeparate":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"headOfHousehold":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"netInvestmentIncomeTax":{"type":"object","additionalProperties":false,"properties":{"rate":{"$ref":"common.schema.json#/$defs/percent"},"threshold":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]}},"required":["rate","threshold"]},"payrollTax":{"type":"object","additionalProperties":false,"description":"National only (Decision 101): the employee's social security and Medicare tax on wages. The wage base grows with general inflation after the last year that carries this section and equals the selfEmploymentTax section's.","properties":{"socialSecurityRatePct":{"$ref":"common.schema.json#/$defs/percent"},"medicareRatePct":{"$ref":"common.schema.json#/$defs/percent"},"wageBase":{"type":"number","minimum":0,"maximum":10000000,"description":"Wages above this pay no social security part."},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"}},"required":["socialSecurityRatePct","medicareRatePct","wageBase","source","sourceUrl","asOf"]},"selfEmploymentTax":{"type":"object","additionalProperties":false,"description":"National only (Decision 99): the self-employment tax on net profit. The wage base grows with general inflation after the last year that carries this section.","properties":{"netEarningsPct":{"$ref":"common.schema.json#/$defs/percent","description":"The share of net profit that is net earnings from self-employment."},"socialSecurityRatePct":{"$ref":"common.schema.json#/$defs/percent"},"medicareRatePct":{"$ref":"common.schema.json#/$defs/percent"},"wageBase":{"type":"number","minimum":0,"maximum":10000000,"description":"Earnings above this, wages first, pay no social security part."},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"}},"required":["netEarningsPct","socialSecurityRatePct","medicareRatePct","wageBase","source","sourceUrl","asOf"]},"additionalMedicareTax":{"type":"object","additionalProperties":false,"properties":{"rate":{"$ref":"common.schema.json#/$defs/percent"},"threshold":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]}},"required":["rate","threshold"],"description":"Additional Medicare Tax on wages over a fixed threshold by filing status (not indexed)."},"retirementPlanLimits":{"type":"object","additionalProperties":false,"description":"National only (Decision 99): the yearly limits of a 401(k) plan. They grow with general inflation after the last year that carries this section.","properties":{"electiveDeferral":{"type":"number","minimum":0,"maximum":1000000},"catchUpAge50":{"type":"number","minimum":0,"maximum":1000000},"catchUpAge60To63":{"type":"number","minimum":0,"maximum":1000000,"description":"In place of catchUpAge50 for a person aged 60 to 63 at the end of the year."},"definedContributionLimit":{"type":"number","minimum":0,"maximum":1000000,"description":"Employee and employer together, before any catch-up."},"selfEmployedEmployerRatePct":{"$ref":"common.schema.json#/$defs/percent","description":"The employer contribution of a self-employed person, as a percent of net profit less half the self-employment tax."},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"}},"required":["electiveDeferral","catchUpAge50","catchUpAge60To63","definedContributionLimit","selfEmployedEmployerRatePct","source","sourceUrl","asOf"]},"socialSecurityBenefits":{"type":"string","enum":["federal-formula","exempt","ordinary"]},"retirementIncome":{"type":"string","enum":["ordinary","exempt"]},"earlyWithdrawalPenaltyPct":{"$ref":"common.schema.json#/$defs/percent"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"primaryHomeGainExclusion":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"],"description":"capital-gain exclusion on a primary-home sale by filing status"},"realEstateGainsExempt":{"type":"boolean","description":"State only: gains from selling real estate are left out of the state income base and of any capital gains excise."},"capitalGainsExcise":{"type":"object","additionalProperties":false,"description":"State only: a tax on long-term capital gains alone, above its own household deduction (Washington).","properties":{"standardDeduction":{"type":"number","minimum":0,"maximum":10000000,"description":"One deduction per household, whatever the filing status."},"deductionAsOfYear":{"type":"integer","minimum":2000,"maximum":2100,"description":"The year the deduction amount is for."},"deductionIndexed":{"type":"boolean","description":"The deduction grows by general inflation after deductionAsOfYear."},"brackets":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"creditAgainstIncomeTax":{"type":"boolean","description":"The excise paid is credited against the state income tax, so the household pays the larger of the two."}},"required":["standardDeduction","deductionAsOfYear","deductionIndexed","brackets","creditAgainstIncomeTax"]}},"required":["year","brackets","standardDeduction","socialSecurityBenefits","retirementIncome","source","sourceUrl","licence"]},"minItems":1,"maxItems":10000},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"jurisdiction":{"$ref":"common.schema.json#/$defs/isoDate"},"level":{"$ref":"common.schema.json#/$defs/isoDate"},"indexBracketsAfterLastYear":{"$ref":"common.schema.json#/$defs/isoDate"},"years":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["jurisdiction","level","indexBracketsAfterLastYear","years","validUntil"]};
+const schema319 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/taxes.schema.json","title":"taxes.json (TaxesFile)","type":"object","additionalProperties":false,"properties":{"jurisdiction":{"$ref":"common.schema.json#/$defs/jurisdictionId"},"level":{"type":"string","enum":["national","subnational"]},"indexBracketsAfterLastYear":{"type":"boolean"},"years":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"year":{"type":"integer","minimum":1990,"maximum":2100},"brackets":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"marriedJoint":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"marriedSeparate":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"headOfHousehold":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"standardDeduction":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"additionalSeniorDeduction":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"seniorBonusDeduction":{"type":"object","additionalProperties":false,"properties":{"amount":{"type":"number","minimum":0,"maximum":1000000},"phaseOutStart":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"phaseOutRatePct":{"$ref":"common.schema.json#/$defs/percent"},"appliesToYear":{"type":"integer","minimum":1990,"maximum":2100}},"required":["amount","phaseOutStart","phaseOutRatePct","appliesToYear"]},"capitalGainsBrackets":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"marriedJoint":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"marriedSeparate":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"headOfHousehold":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]},"netInvestmentIncomeTax":{"type":"object","additionalProperties":false,"properties":{"rate":{"$ref":"common.schema.json#/$defs/percent"},"threshold":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]}},"required":["rate","threshold"]},"payrollTax":{"type":"object","additionalProperties":false,"description":"National only (Decision 101): the employee's social security and Medicare tax on wages. The wage base grows with general inflation after the last year that carries this section and equals the selfEmploymentTax section's.","properties":{"socialSecurityRatePct":{"$ref":"common.schema.json#/$defs/percent"},"medicareRatePct":{"$ref":"common.schema.json#/$defs/percent"},"wageBase":{"type":"number","minimum":0,"maximum":10000000,"description":"Wages above this pay no social security part."},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"}},"required":["socialSecurityRatePct","medicareRatePct","wageBase","source","sourceUrl","asOf"]},"selfEmploymentTax":{"type":"object","additionalProperties":false,"description":"National only (Decision 99): the self-employment tax on net profit. The wage base grows with general inflation after the last year that carries this section.","properties":{"netEarningsPct":{"$ref":"common.schema.json#/$defs/percent","description":"The share of net profit that is net earnings from self-employment."},"socialSecurityRatePct":{"$ref":"common.schema.json#/$defs/percent"},"medicareRatePct":{"$ref":"common.schema.json#/$defs/percent"},"wageBase":{"type":"number","minimum":0,"maximum":10000000,"description":"Earnings above this, wages first, pay no social security part."},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"}},"required":["netEarningsPct","socialSecurityRatePct","medicareRatePct","wageBase","source","sourceUrl","asOf"]},"additionalMedicareTax":{"type":"object","additionalProperties":false,"properties":{"rate":{"$ref":"common.schema.json#/$defs/percent"},"threshold":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"]}},"required":["rate","threshold"],"description":"Additional Medicare Tax on wages over a fixed threshold by filing status (not indexed)."},"retirementPlanLimits":{"type":"object","additionalProperties":false,"description":"National only (Decision 99): the yearly limits of a 401(k) plan. They grow with general inflation after the last year that carries this section.","properties":{"electiveDeferral":{"type":"number","minimum":0,"maximum":1000000},"catchUpAge50":{"type":"number","minimum":0,"maximum":1000000},"catchUpAge60To63":{"type":"number","minimum":0,"maximum":1000000,"description":"In place of catchUpAge50 for a person aged 60 to 63 at the end of the year."},"definedContributionLimit":{"type":"number","minimum":0,"maximum":1000000,"description":"Employee and employer together, before any catch-up."},"selfEmployedEmployerRatePct":{"$ref":"common.schema.json#/$defs/percent","description":"The employer contribution of a self-employed person, as a percent of net profit less half the self-employment tax."},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"}},"required":["electiveDeferral","catchUpAge50","catchUpAge60To63","definedContributionLimit","selfEmployedEmployerRatePct","source","sourceUrl","asOf"]},"socialSecurityBenefits":{"type":"string","enum":["federal-formula","exempt","ordinary"]},"retirementIncome":{"type":"string","enum":["ordinary","exempt"]},"earlyWithdrawalPenaltyPct":{"$ref":"common.schema.json#/$defs/percent"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"primaryHomeGainExclusion":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":10000000},"marriedJoint":{"type":"number","minimum":0,"maximum":10000000},"marriedSeparate":{"type":"number","minimum":0,"maximum":10000000},"headOfHousehold":{"type":"number","minimum":0,"maximum":10000000}},"required":["single","marriedJoint","marriedSeparate","headOfHousehold"],"description":"capital-gain exclusion on a primary-home sale by filing status"},"realEstateGainsExempt":{"type":"boolean","description":"State only: gains from selling real estate are left out of the state income base and of any capital gains excise."},"capitalGainsExcise":{"type":"object","additionalProperties":false,"description":"State only: a tax on long-term capital gains alone, above its own household deduction (Washington).","properties":{"standardDeduction":{"type":"number","minimum":0,"maximum":10000000,"description":"One deduction per household, whatever the filing status."},"deductionAsOfYear":{"type":"integer","minimum":2000,"maximum":2100,"description":"The year the deduction amount is for."},"deductionIndexed":{"type":"boolean","description":"The deduction grows by general inflation after deductionAsOfYear."},"brackets":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"upTo":{"type":["number","null"],"minimum":0,"maximum":1000000000},"rate":{"$ref":"common.schema.json#/$defs/percent"}},"required":["upTo","rate"]},"minItems":1,"maxItems":10000},"creditAgainstIncomeTax":{"type":"boolean","description":"The excise paid is credited against the state income tax, so the household pays the larger of the two."}},"required":["standardDeduction","deductionAsOfYear","deductionIndexed","brackets","creditAgainstIncomeTax"]}},"required":["year","brackets","standardDeduction","socialSecurityBenefits","retirementIncome","source","sourceUrl","licence"]},"minItems":1,"maxItems":10000},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"jurisdiction":{"$ref":"common.schema.json#/$defs/isoDate"},"level":{"$ref":"common.schema.json#/$defs/isoDate"},"indexBracketsAfterLastYear":{"$ref":"common.schema.json#/$defs/isoDate"},"years":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["jurisdiction","level","indexBracketsAfterLastYear","years","validUntil"]};
 
 function validate16(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 /*# sourceURL="https://retirement-planner.local/schema/taxes.schema.json" */;
@@ -22222,7 +22131,7 @@ vErrors.push(err8);
 errors++;
 }
 if(!((data1 === "national") || (data1 === "subnational"))){
-const err9 = {instancePath:instancePath+"/level",schemaPath:"#/properties/level/enum",keyword:"enum",params:{allowedValues: schema320.properties.level.enum},message:"must be equal to one of the allowed values"};
+const err9 = {instancePath:instancePath+"/level",schemaPath:"#/properties/level/enum",keyword:"enum",params:{allowedValues: schema319.properties.level.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err9];
 }
@@ -22352,7 +22261,7 @@ vErrors.push(err20);
 errors++;
 }
 for(const key1 in data4){
-if(!(func2.call(schema320.properties.years.items.properties, key1))){
+if(!(func2.call(schema319.properties.years.items.properties, key1))){
 const err21 = {instancePath:instancePath+"/years/" + i0,schemaPath:"#/properties/years/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err21];
@@ -22515,7 +22424,7 @@ errors++;
 if(data8.upTo !== undefined){
 let data9 = data8.upTo;
 if((!((typeof data9 == "number") && (isFinite(data9)))) && (data9 !== null)){
-const err35 = {instancePath:instancePath+"/years/" + i0+"/brackets/single/" + i1+"/upTo",schemaPath:"#/properties/years/items/properties/brackets/properties/single/items/properties/upTo/type",keyword:"type",params:{type: schema320.properties.years.items.properties.brackets.properties.single.items.properties.upTo.type},message:"must be number,null"};
+const err35 = {instancePath:instancePath+"/years/" + i0+"/brackets/single/" + i1+"/upTo",schemaPath:"#/properties/years/items/properties/brackets/properties/single/items/properties/upTo/type",keyword:"type",params:{type: schema319.properties.years.items.properties.brackets.properties.single.items.properties.upTo.type},message:"must be number,null"};
 if(vErrors === null){
 vErrors = [err35];
 }
@@ -22668,7 +22577,7 @@ errors++;
 if(data12.upTo !== undefined){
 let data13 = data12.upTo;
 if((!((typeof data13 == "number") && (isFinite(data13)))) && (data13 !== null)){
-const err48 = {instancePath:instancePath+"/years/" + i0+"/brackets/marriedJoint/" + i2+"/upTo",schemaPath:"#/properties/years/items/properties/brackets/properties/marriedJoint/items/properties/upTo/type",keyword:"type",params:{type: schema320.properties.years.items.properties.brackets.properties.marriedJoint.items.properties.upTo.type},message:"must be number,null"};
+const err48 = {instancePath:instancePath+"/years/" + i0+"/brackets/marriedJoint/" + i2+"/upTo",schemaPath:"#/properties/years/items/properties/brackets/properties/marriedJoint/items/properties/upTo/type",keyword:"type",params:{type: schema319.properties.years.items.properties.brackets.properties.marriedJoint.items.properties.upTo.type},message:"must be number,null"};
 if(vErrors === null){
 vErrors = [err48];
 }
@@ -22821,7 +22730,7 @@ errors++;
 if(data16.upTo !== undefined){
 let data17 = data16.upTo;
 if((!((typeof data17 == "number") && (isFinite(data17)))) && (data17 !== null)){
-const err61 = {instancePath:instancePath+"/years/" + i0+"/brackets/marriedSeparate/" + i3+"/upTo",schemaPath:"#/properties/years/items/properties/brackets/properties/marriedSeparate/items/properties/upTo/type",keyword:"type",params:{type: schema320.properties.years.items.properties.brackets.properties.marriedSeparate.items.properties.upTo.type},message:"must be number,null"};
+const err61 = {instancePath:instancePath+"/years/" + i0+"/brackets/marriedSeparate/" + i3+"/upTo",schemaPath:"#/properties/years/items/properties/brackets/properties/marriedSeparate/items/properties/upTo/type",keyword:"type",params:{type: schema319.properties.years.items.properties.brackets.properties.marriedSeparate.items.properties.upTo.type},message:"must be number,null"};
 if(vErrors === null){
 vErrors = [err61];
 }
@@ -22974,7 +22883,7 @@ errors++;
 if(data20.upTo !== undefined){
 let data21 = data20.upTo;
 if((!((typeof data21 == "number") && (isFinite(data21)))) && (data21 !== null)){
-const err74 = {instancePath:instancePath+"/years/" + i0+"/brackets/headOfHousehold/" + i4+"/upTo",schemaPath:"#/properties/years/items/properties/brackets/properties/headOfHousehold/items/properties/upTo/type",keyword:"type",params:{type: schema320.properties.years.items.properties.brackets.properties.headOfHousehold.items.properties.upTo.type},message:"must be number,null"};
+const err74 = {instancePath:instancePath+"/years/" + i0+"/brackets/headOfHousehold/" + i4+"/upTo",schemaPath:"#/properties/years/items/properties/brackets/properties/headOfHousehold/items/properties/upTo/type",keyword:"type",params:{type: schema319.properties.years.items.properties.brackets.properties.headOfHousehold.items.properties.upTo.type},message:"must be number,null"};
 if(vErrors === null){
 vErrors = [err74];
 }
@@ -23987,7 +23896,7 @@ errors++;
 if(data44.upTo !== undefined){
 let data45 = data44.upTo;
 if((!((typeof data45 == "number") && (isFinite(data45)))) && (data45 !== null)){
-const err162 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsBrackets/single/" + i5+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsBrackets/properties/single/items/properties/upTo/type",keyword:"type",params:{type: schema320.properties.years.items.properties.capitalGainsBrackets.properties.single.items.properties.upTo.type},message:"must be number,null"};
+const err162 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsBrackets/single/" + i5+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsBrackets/properties/single/items/properties/upTo/type",keyword:"type",params:{type: schema319.properties.years.items.properties.capitalGainsBrackets.properties.single.items.properties.upTo.type},message:"must be number,null"};
 if(vErrors === null){
 vErrors = [err162];
 }
@@ -24140,7 +24049,7 @@ errors++;
 if(data48.upTo !== undefined){
 let data49 = data48.upTo;
 if((!((typeof data49 == "number") && (isFinite(data49)))) && (data49 !== null)){
-const err175 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsBrackets/marriedJoint/" + i6+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsBrackets/properties/marriedJoint/items/properties/upTo/type",keyword:"type",params:{type: schema320.properties.years.items.properties.capitalGainsBrackets.properties.marriedJoint.items.properties.upTo.type},message:"must be number,null"};
+const err175 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsBrackets/marriedJoint/" + i6+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsBrackets/properties/marriedJoint/items/properties/upTo/type",keyword:"type",params:{type: schema319.properties.years.items.properties.capitalGainsBrackets.properties.marriedJoint.items.properties.upTo.type},message:"must be number,null"};
 if(vErrors === null){
 vErrors = [err175];
 }
@@ -24293,7 +24202,7 @@ errors++;
 if(data52.upTo !== undefined){
 let data53 = data52.upTo;
 if((!((typeof data53 == "number") && (isFinite(data53)))) && (data53 !== null)){
-const err188 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsBrackets/marriedSeparate/" + i7+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsBrackets/properties/marriedSeparate/items/properties/upTo/type",keyword:"type",params:{type: schema320.properties.years.items.properties.capitalGainsBrackets.properties.marriedSeparate.items.properties.upTo.type},message:"must be number,null"};
+const err188 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsBrackets/marriedSeparate/" + i7+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsBrackets/properties/marriedSeparate/items/properties/upTo/type",keyword:"type",params:{type: schema319.properties.years.items.properties.capitalGainsBrackets.properties.marriedSeparate.items.properties.upTo.type},message:"must be number,null"};
 if(vErrors === null){
 vErrors = [err188];
 }
@@ -24446,7 +24355,7 @@ errors++;
 if(data56.upTo !== undefined){
 let data57 = data56.upTo;
 if((!((typeof data57 == "number") && (isFinite(data57)))) && (data57 !== null)){
-const err201 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsBrackets/headOfHousehold/" + i8+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsBrackets/properties/headOfHousehold/items/properties/upTo/type",keyword:"type",params:{type: schema320.properties.years.items.properties.capitalGainsBrackets.properties.headOfHousehold.items.properties.upTo.type},message:"must be number,null"};
+const err201 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsBrackets/headOfHousehold/" + i8+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsBrackets/properties/headOfHousehold/items/properties/upTo/type",keyword:"type",params:{type: schema319.properties.years.items.properties.capitalGainsBrackets.properties.headOfHousehold.items.properties.upTo.type},message:"must be number,null"};
 if(vErrors === null){
 vErrors = [err201];
 }
@@ -26226,7 +26135,7 @@ vErrors.push(err356);
 errors++;
 }
 if(!(((data97 === "federal-formula") || (data97 === "exempt")) || (data97 === "ordinary"))){
-const err357 = {instancePath:instancePath+"/years/" + i0+"/socialSecurityBenefits",schemaPath:"#/properties/years/items/properties/socialSecurityBenefits/enum",keyword:"enum",params:{allowedValues: schema320.properties.years.items.properties.socialSecurityBenefits.enum},message:"must be equal to one of the allowed values"};
+const err357 = {instancePath:instancePath+"/years/" + i0+"/socialSecurityBenefits",schemaPath:"#/properties/years/items/properties/socialSecurityBenefits/enum",keyword:"enum",params:{allowedValues: schema319.properties.years.items.properties.socialSecurityBenefits.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err357];
 }
@@ -26249,7 +26158,7 @@ vErrors.push(err358);
 errors++;
 }
 if(!((data98 === "ordinary") || (data98 === "exempt"))){
-const err359 = {instancePath:instancePath+"/years/" + i0+"/retirementIncome",schemaPath:"#/properties/years/items/properties/retirementIncome/enum",keyword:"enum",params:{allowedValues: schema320.properties.years.items.properties.retirementIncome.enum},message:"must be equal to one of the allowed values"};
+const err359 = {instancePath:instancePath+"/years/" + i0+"/retirementIncome",schemaPath:"#/properties/years/items/properties/retirementIncome/enum",keyword:"enum",params:{allowedValues: schema319.properties.years.items.properties.retirementIncome.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err359];
 }
@@ -26835,7 +26744,7 @@ errors++;
 if(data114.upTo !== undefined){
 let data115 = data114.upTo;
 if((!((typeof data115 == "number") && (isFinite(data115)))) && (data115 !== null)){
-const err410 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsExcise/brackets/" + i9+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsExcise/properties/brackets/items/properties/upTo/type",keyword:"type",params:{type: schema320.properties.years.items.properties.capitalGainsExcise.properties.brackets.items.properties.upTo.type},message:"must be number,null"};
+const err410 = {instancePath:instancePath+"/years/" + i0+"/capitalGainsExcise/brackets/" + i9+"/upTo",schemaPath:"#/properties/years/items/properties/capitalGainsExcise/properties/brackets/items/properties/upTo/type",keyword:"type",params:{type: schema319.properties.years.items.properties.capitalGainsExcise.properties.brackets.items.properties.upTo.type},message:"must be number,null"};
 if(vErrors === null){
 vErrors = [err410];
 }
@@ -27192,7 +27101,7 @@ return errors === 0;
 }
 
 export const ltc = validate17;
-const schema358 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/ltc.schema.json","title":"ltc.json: long-term-care cost medians (LtcFile)","type":"object","additionalProperties":false,"properties":{"homeCareMonthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":100000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"assistedLivingMonthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":100000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"nursingPrivateMonthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":100000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"homeCareMonthly":{"$ref":"common.schema.json#/$defs/isoDate"},"assistedLivingMonthly":{"$ref":"common.schema.json#/$defs/isoDate"},"nursingPrivateMonthly":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["validUntil"]};
+const schema357 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/ltc.schema.json","title":"ltc.json: long-term-care cost medians (LtcFile)","type":"object","additionalProperties":false,"properties":{"homeCareMonthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":100000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"assistedLivingMonthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":100000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"nursingPrivateMonthly":{"type":"object","additionalProperties":false,"properties":{"value":{"type":"number","minimum":0,"maximum":100000},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"asOf":{"$ref":"common.schema.json#/$defs/isoDate"},"note":{"$ref":"common.schema.json#/$defs/note"}},"required":["value","source","sourceUrl","asOf","licence"]},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"homeCareMonthly":{"$ref":"common.schema.json#/$defs/isoDate"},"assistedLivingMonthly":{"$ref":"common.schema.json#/$defs/isoDate"},"nursingPrivateMonthly":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["validUntil"]};
 
 function validate17(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 /*# sourceURL="https://retirement-planner.local/schema/ltc.schema.json" */;
@@ -28259,7 +28168,7 @@ return errors === 0;
 }
 
 export const socialInsurance = validate18;
-const schema378 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/social-insurance.schema.json","title":"social-insurance.json (SocialInsuranceRules)","type":"object","additionalProperties":false,"properties":{"fullRetirementAge":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"birthYearFrom":{"type":"integer","minimum":1900,"maximum":2100},"birthYearTo":{"type":["integer","null"],"minimum":1900,"maximum":2100},"fraYears":{"type":"integer","minimum":50,"maximum":80},"fraMonths":{"type":"integer","minimum":0,"maximum":11}},"required":["birthYearFrom","birthYearTo","fraYears","fraMonths"]},"minItems":1,"maxItems":10000},"earlyReductionPctPerMonthFirst36":{"type":"number","minimum":0,"maximum":5},"earlyReductionPctPerMonthBeyond36":{"type":"number","minimum":0,"maximum":5},"delayedCreditPctPerMonth":{"type":"number","minimum":0,"maximum":5},"earliestClaimAge":{"type":"integer","minimum":0,"maximum":120},"latestCreditAge":{"type":"integer","minimum":0,"maximum":120},"spousalMaxPctOfPrimary":{"$ref":"common.schema.json#/$defs/percent"},"survivorPctOfPrimary":{"$ref":"common.schema.json#/$defs/percent"},"taxation":{"type":"object","additionalProperties":false,"properties":{"base1":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":1000000},"marriedJoint":{"type":"number","minimum":0,"maximum":1000000}},"required":["single","marriedJoint"]},"base2":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":1000000},"marriedJoint":{"type":"number","minimum":0,"maximum":1000000}},"required":["single","marriedJoint"]},"pct1":{"$ref":"common.schema.json#/$defs/percent"},"pct2":{"$ref":"common.schema.json#/$defs/percent"}},"required":["base1","base2","pct1","pct2"]},"rmdStartAge":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"birthYearFrom":{"type":"integer","minimum":1900,"maximum":2100},"birthYearTo":{"type":["integer","null"],"minimum":1900,"maximum":2100},"age":{"type":"number","minimum":0,"maximum":120}},"required":["birthYearFrom","birthYearTo","age"]},"minItems":1,"maxItems":10000},"rmdDivisor":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"age":{"type":"integer","minimum":0,"maximum":120},"divisor":{"type":"number","minimum":0.1,"maximum":100}},"required":["age","divisor"]},"minItems":1,"maxItems":10000},"earlyWithdrawalAge":{"type":"number","minimum":0,"maximum":120},"earlyWithdrawalPenaltyPct":{"$ref":"common.schema.json#/$defs/percent"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"fullRetirementAge":{"$ref":"common.schema.json#/$defs/isoDate"},"earlyReductionPctPerMonthFirst36":{"$ref":"common.schema.json#/$defs/isoDate"},"earlyReductionPctPerMonthBeyond36":{"$ref":"common.schema.json#/$defs/isoDate"},"delayedCreditPctPerMonth":{"$ref":"common.schema.json#/$defs/isoDate"},"earliestClaimAge":{"$ref":"common.schema.json#/$defs/isoDate"},"latestCreditAge":{"$ref":"common.schema.json#/$defs/isoDate"},"spousalMaxPctOfPrimary":{"$ref":"common.schema.json#/$defs/isoDate"},"survivorPctOfPrimary":{"$ref":"common.schema.json#/$defs/isoDate"},"taxation":{"$ref":"common.schema.json#/$defs/isoDate"},"rmdStartAge":{"$ref":"common.schema.json#/$defs/isoDate"},"rmdDivisor":{"$ref":"common.schema.json#/$defs/isoDate"},"earlyWithdrawalAge":{"$ref":"common.schema.json#/$defs/isoDate"},"earlyWithdrawalPenaltyPct":{"$ref":"common.schema.json#/$defs/isoDate"},"source":{"$ref":"common.schema.json#/$defs/isoDate"},"sourceUrl":{"$ref":"common.schema.json#/$defs/isoDate"},"licence":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["fullRetirementAge","earlyReductionPctPerMonthFirst36","earlyReductionPctPerMonthBeyond36","delayedCreditPctPerMonth","earliestClaimAge","latestCreditAge","spousalMaxPctOfPrimary","survivorPctOfPrimary","taxation","rmdStartAge","rmdDivisor","earlyWithdrawalAge","earlyWithdrawalPenaltyPct","source","sourceUrl","licence","validUntil"]};
+const schema377 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/social-insurance.schema.json","title":"social-insurance.json (SocialInsuranceRules)","type":"object","additionalProperties":false,"properties":{"fullRetirementAge":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"birthYearFrom":{"type":"integer","minimum":1900,"maximum":2100},"birthYearTo":{"type":["integer","null"],"minimum":1900,"maximum":2100},"fraYears":{"type":"integer","minimum":50,"maximum":80},"fraMonths":{"type":"integer","minimum":0,"maximum":11}},"required":["birthYearFrom","birthYearTo","fraYears","fraMonths"]},"minItems":1,"maxItems":10000},"earlyReductionPctPerMonthFirst36":{"type":"number","minimum":0,"maximum":5},"earlyReductionPctPerMonthBeyond36":{"type":"number","minimum":0,"maximum":5},"delayedCreditPctPerMonth":{"type":"number","minimum":0,"maximum":5},"earliestClaimAge":{"type":"integer","minimum":0,"maximum":120},"latestCreditAge":{"type":"integer","minimum":0,"maximum":120},"spousalMaxPctOfPrimary":{"$ref":"common.schema.json#/$defs/percent"},"survivorPctOfPrimary":{"$ref":"common.schema.json#/$defs/percent"},"taxation":{"type":"object","additionalProperties":false,"properties":{"base1":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":1000000},"marriedJoint":{"type":"number","minimum":0,"maximum":1000000}},"required":["single","marriedJoint"]},"base2":{"type":"object","additionalProperties":false,"properties":{"single":{"type":"number","minimum":0,"maximum":1000000},"marriedJoint":{"type":"number","minimum":0,"maximum":1000000}},"required":["single","marriedJoint"]},"pct1":{"$ref":"common.schema.json#/$defs/percent"},"pct2":{"$ref":"common.schema.json#/$defs/percent"}},"required":["base1","base2","pct1","pct2"]},"rmdStartAge":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"birthYearFrom":{"type":"integer","minimum":1900,"maximum":2100},"birthYearTo":{"type":["integer","null"],"minimum":1900,"maximum":2100},"age":{"type":"number","minimum":0,"maximum":120}},"required":["birthYearFrom","birthYearTo","age"]},"minItems":1,"maxItems":10000},"rmdDivisor":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"age":{"type":"integer","minimum":0,"maximum":120},"divisor":{"type":"number","minimum":0.1,"maximum":100}},"required":["age","divisor"]},"minItems":1,"maxItems":10000},"earlyWithdrawalAge":{"type":"number","minimum":0,"maximum":120},"earlyWithdrawalPenaltyPct":{"$ref":"common.schema.json#/$defs/percent"},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"fullRetirementAge":{"$ref":"common.schema.json#/$defs/isoDate"},"earlyReductionPctPerMonthFirst36":{"$ref":"common.schema.json#/$defs/isoDate"},"earlyReductionPctPerMonthBeyond36":{"$ref":"common.schema.json#/$defs/isoDate"},"delayedCreditPctPerMonth":{"$ref":"common.schema.json#/$defs/isoDate"},"earliestClaimAge":{"$ref":"common.schema.json#/$defs/isoDate"},"latestCreditAge":{"$ref":"common.schema.json#/$defs/isoDate"},"spousalMaxPctOfPrimary":{"$ref":"common.schema.json#/$defs/isoDate"},"survivorPctOfPrimary":{"$ref":"common.schema.json#/$defs/isoDate"},"taxation":{"$ref":"common.schema.json#/$defs/isoDate"},"rmdStartAge":{"$ref":"common.schema.json#/$defs/isoDate"},"rmdDivisor":{"$ref":"common.schema.json#/$defs/isoDate"},"earlyWithdrawalAge":{"$ref":"common.schema.json#/$defs/isoDate"},"earlyWithdrawalPenaltyPct":{"$ref":"common.schema.json#/$defs/isoDate"},"source":{"$ref":"common.schema.json#/$defs/isoDate"},"sourceUrl":{"$ref":"common.schema.json#/$defs/isoDate"},"licence":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["fullRetirementAge","earlyReductionPctPerMonthFirst36","earlyReductionPctPerMonthBeyond36","delayedCreditPctPerMonth","earliestClaimAge","latestCreditAge","spousalMaxPctOfPrimary","survivorPctOfPrimary","taxation","rmdStartAge","rmdDivisor","earlyWithdrawalAge","earlyWithdrawalPenaltyPct","source","sourceUrl","licence","validUntil"]};
 
 function validate18(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 /*# sourceURL="https://retirement-planner.local/schema/social-insurance.schema.json" */;
@@ -28437,7 +28346,7 @@ vErrors.push(err16);
 errors++;
 }
 for(const key0 in data){
-if(!(func2.call(schema378.properties, key0))){
+if(!(func2.call(schema377.properties, key0))){
 const err17 = {instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err17];
@@ -28565,7 +28474,7 @@ errors++;
 if(data1.birthYearTo !== undefined){
 let data3 = data1.birthYearTo;
 if((!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))) && (data3 !== null)){
-const err28 = {instancePath:instancePath+"/fullRetirementAge/" + i0+"/birthYearTo",schemaPath:"#/properties/fullRetirementAge/items/properties/birthYearTo/type",keyword:"type",params:{type: schema378.properties.fullRetirementAge.items.properties.birthYearTo.type},message:"must be integer,null"};
+const err28 = {instancePath:instancePath+"/fullRetirementAge/" + i0+"/birthYearTo",schemaPath:"#/properties/fullRetirementAge/items/properties/birthYearTo/type",keyword:"type",params:{type: schema377.properties.fullRetirementAge.items.properties.birthYearTo.type},message:"must be integer,null"};
 if(vErrors === null){
 vErrors = [err28];
 }
@@ -29414,7 +29323,7 @@ errors++;
 if(data23.birthYearTo !== undefined){
 let data25 = data23.birthYearTo;
 if((!(((typeof data25 == "number") && (!(data25 % 1) && !isNaN(data25))) && (isFinite(data25)))) && (data25 !== null)){
-const err101 = {instancePath:instancePath+"/rmdStartAge/" + i1+"/birthYearTo",schemaPath:"#/properties/rmdStartAge/items/properties/birthYearTo/type",keyword:"type",params:{type: schema378.properties.rmdStartAge.items.properties.birthYearTo.type},message:"must be integer,null"};
+const err101 = {instancePath:instancePath+"/rmdStartAge/" + i1+"/birthYearTo",schemaPath:"#/properties/rmdStartAge/items/properties/birthYearTo/type",keyword:"type",params:{type: schema377.properties.rmdStartAge.items.properties.birthYearTo.type},message:"must be integer,null"};
 if(vErrors === null){
 vErrors = [err101];
 }
@@ -29880,7 +29789,7 @@ if(data.sectionsValidUntil !== undefined){
 let data37 = data.sectionsValidUntil;
 if(data37 && typeof data37 == "object" && !Array.isArray(data37)){
 for(const key7 in data37){
-if(!(func2.call(schema378.properties.sectionsValidUntil.properties, key7))){
+if(!(func2.call(schema377.properties.sectionsValidUntil.properties, key7))){
 const err141 = {instancePath:instancePath+"/sectionsValidUntil",schemaPath:"#/properties/sectionsValidUntil/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key7},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err141];
@@ -30479,7 +30388,7 @@ return errors === 0;
 }
 
 export const returns = validate19;
-const schema404 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/returns.schema.json","title":"returns.json: reference return table and presets (ReturnsFile)","type":"object","additionalProperties":false,"properties":{"rows":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"assetClass":{"type":"string","enum":["us-equity","intl-equity","bonds","cash","real-estate","balanced-60-40"]},"nominalMeanPct":{"type":"number","minimum":-20,"maximum":30},"realMeanPct":{"type":"number","minimum":-20,"maximum":30},"deviationPct":{"type":"number","minimum":0,"maximum":100},"periodFrom":{"type":"integer","minimum":1800,"maximum":2100},"periodTo":{"type":"integer","minimum":1800,"maximum":2100},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["assetClass","nominalMeanPct","realMeanPct","deviationPct","periodFrom","periodTo","source","sourceUrl","licence"]},"minItems":1,"maxItems":10000},"presets":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"},"label":{"$ref":"common.schema.json#/$defs/shortText"},"equitySharePct":{"$ref":"common.schema.json#/$defs/percent"},"nominalMeanPct":{"type":"number","minimum":-20,"maximum":30},"deviationPct":{"type":"number","minimum":0,"maximum":100}},"required":["id","label","equitySharePct","nominalMeanPct","deviationPct"]},"minItems":1,"maxItems":10000},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"rows":{"$ref":"common.schema.json#/$defs/isoDate"},"presets":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["rows","presets","validUntil"]};
+const schema403 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/returns.schema.json","title":"returns.json: reference return table and presets (ReturnsFile)","type":"object","additionalProperties":false,"properties":{"rows":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"assetClass":{"type":"string","enum":["us-equity","intl-equity","bonds","cash","real-estate","balanced-60-40"]},"nominalMeanPct":{"type":"number","minimum":-20,"maximum":30},"realMeanPct":{"type":"number","minimum":-20,"maximum":30},"deviationPct":{"type":"number","minimum":0,"maximum":100},"periodFrom":{"type":"integer","minimum":1800,"maximum":2100},"periodTo":{"type":"integer","minimum":1800,"maximum":2100},"source":{"$ref":"common.schema.json#/$defs/sourceText"},"sourceUrl":{"$ref":"common.schema.json#/$defs/httpsUrl"},"licence":{"$ref":"common.schema.json#/$defs/licence"}},"required":["assetClass","nominalMeanPct","realMeanPct","deviationPct","periodFrom","periodTo","source","sourceUrl","licence"]},"minItems":1,"maxItems":10000},"presets":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[a-z0-9-]+$"},"label":{"$ref":"common.schema.json#/$defs/shortText"},"equitySharePct":{"$ref":"common.schema.json#/$defs/percent"},"nominalMeanPct":{"type":"number","minimum":-20,"maximum":30},"deviationPct":{"type":"number","minimum":0,"maximum":100}},"required":["id","label","equitySharePct","nominalMeanPct","deviationPct"]},"minItems":1,"maxItems":10000},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"rows":{"$ref":"common.schema.json#/$defs/isoDate"},"presets":{"$ref":"common.schema.json#/$defs/isoDate"}}}},"required":["rows","presets","validUntil"]};
 
 function validate19(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 /*# sourceURL="https://retirement-planner.local/schema/returns.schema.json" */;
@@ -30646,7 +30555,7 @@ vErrors.push(err14);
 errors++;
 }
 for(const key1 in data1){
-if(!(func2.call(schema404.properties.rows.items.properties, key1))){
+if(!(func2.call(schema403.properties.rows.items.properties, key1))){
 const err15 = {instancePath:instancePath+"/rows/" + i0,schemaPath:"#/properties/rows/items/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1},message:"must NOT have additional properties"};
 if(vErrors === null){
 vErrors = [err15];
@@ -30670,7 +30579,7 @@ vErrors.push(err16);
 errors++;
 }
 if(!((((((data2 === "us-equity") || (data2 === "intl-equity")) || (data2 === "bonds")) || (data2 === "cash")) || (data2 === "real-estate")) || (data2 === "balanced-60-40"))){
-const err17 = {instancePath:instancePath+"/rows/" + i0+"/assetClass",schemaPath:"#/properties/rows/items/properties/assetClass/enum",keyword:"enum",params:{allowedValues: schema404.properties.rows.items.properties.assetClass.enum},message:"must be equal to one of the allowed values"};
+const err17 = {instancePath:instancePath+"/rows/" + i0+"/assetClass",schemaPath:"#/properties/rows/items/properties/assetClass/enum",keyword:"enum",params:{allowedValues: schema403.properties.rows.items.properties.assetClass.enum},message:"must be equal to one of the allowed values"};
 if(vErrors === null){
 vErrors = [err17];
 }
@@ -31438,7 +31347,7 @@ return errors === 0;
 }
 
 export const facts = validate20;
-const schema413 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/facts.schema.json","title":"facts.json: the facts that matter in this region, by name (FactsFile)","description":"Listing a fact switches it on for households in the region: a fact the planner would otherwise fill with a default must be asked instead. Names only; question wording lives in guides, never in packs. Keys must be unique (checked by the validator's content rules).","type":"object","additionalProperties":false,"required":["facts","validUntil"],"properties":{"facts":{"type":"array","minItems":1,"maxItems":64,"items":{"type":"object","additionalProperties":false,"required":["key","why"],"properties":{"key":{"type":"string","pattern":"^[a-z0-9:-]+$","minLength":1,"maxLength":60,"description":"A coverage fact name, e.g. home:tax; lower-case letters, digits, colon and dash"},"why":{"type":"string","minLength":1,"maxLength":200,"pattern":"^[^\\u0000-\\u001F\\u007F]*$","description":"One plain sentence saying why the default is unreliable here; shown with the fact, not a question"}}}},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"facts":{"$ref":"common.schema.json#/$defs/isoDate"}}}}};
+const schema412 = {"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://retirement-planner.local/schema/facts.schema.json","title":"facts.json: the facts that matter in this region, by name (FactsFile)","description":"Listing a fact switches it on for households in the region: a fact the planner would otherwise fill with a default must be asked instead. Names only; question wording lives in guides, never in packs. Keys must be unique (checked by the validator's content rules).","type":"object","additionalProperties":false,"required":["facts","validUntil"],"properties":{"facts":{"type":"array","minItems":1,"maxItems":64,"items":{"type":"object","additionalProperties":false,"required":["key","why"],"properties":{"key":{"type":"string","pattern":"^[a-z0-9:-]+$","minLength":1,"maxLength":60,"description":"A coverage fact name, e.g. home:tax; lower-case letters, digits, colon and dash"},"why":{"type":"string","minLength":1,"maxLength":200,"pattern":"^[^\\u0000-\\u001F\\u007F]*$","description":"One plain sentence saying why the default is unreliable here; shown with the fact, not a question"}}}},"validUntil":{"$ref":"common.schema.json#/$defs/isoDate","description":"The last day this file may be used (Decision 62). After it the loader switches the file off and the chain is read instead."},"sectionsValidUntil":{"type":"object","additionalProperties":false,"description":"An earlier last day for one top-level section, for a file whose sections come from publishers on different calendars (Decision 62).","properties":{"facts":{"$ref":"common.schema.json#/$defs/isoDate"}}}}};
 const pattern196 = new RegExp("^[a-z0-9:-]+$", "u");
 const pattern197 = new RegExp("^[^\\u0000-\\u001F\\u007F]*$", "u");
 

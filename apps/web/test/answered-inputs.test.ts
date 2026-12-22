@@ -2,7 +2,7 @@
 // The engine names its inputs in its own form (people[*], an id for an index, budget groups, a mean without its band),
 // and entries move; these carry the reproducers from the PR #68 reviews that fall in this scope.
 import { describe, expect, it } from 'vitest';
-import { sensitivity, sensitivityCandidates, US_PATHS } from '@planner/engine';
+import { CARE_COST_LEVER, sensitivity, sensitivityCandidates, US_PATHS } from '@planner/engine';
 import { fixturePacks } from '../../../packages/engine/test/fixtures/packs.js';
 import { inputPaths } from '../src/state/store.js';
 import { executeTool } from '../src/assistant/tools.js';
@@ -114,16 +114,28 @@ describe('a set value answers its question (issue 64)', () => {
   });
   it('removing a coverage segment answers no question about the segments that shift into its place (review round 1)', () => {
     const store = makeStore();
-    const input = sensitivityCandidates(store.getState().plans['plan-a']!, fixturePacks()).find((c) => c.input.endsWith('.healthBand'))!.input;
-    const path = input.replace('[*].healthBand', '[0]');
+    const input = sensitivityCandidates(store.getState().plans['plan-a']!, fixturePacks()).find((c) => c.input === CARE_COST_LEVER)!.input;
+    const path = input.replace('[*].oopOverrideAnnual', '[0]');
     store.edit('plan-a', 'Remove coverage segment', [store.changeFor('plan-a', path, 'segment', undefined)]);
     store.setOpenQuestions('plan-a', [q(input)]);
     expect(store.getState().openQuestions[0]!.answered).toBe(false);
     const fresh = makeStore();
-    fresh.edit('plan-a', 'band', [fresh.changeFor('plan-a', input.replace('[*]', '[0]'), 'band', 'fair')]);
+    fresh.edit('plan-a', 'care cost', [fresh.changeFor('plan-a', input.replace('[*]', '[0]'), 'care cost', 2_000)]);
     fresh.edit('plan-a', 'Remove coverage segment', [fresh.changeFor('plan-a', path, 'segment', undefined)]);
     fresh.setOpenQuestions('plan-a', [q(input)]);
     expect(fresh.getState().openQuestions[0]!.answered).toBe(false);
+  });
+  it('an edit to a row\'s usual care cost answers the care cost question, and an edit to another field of the row does not (healthcare by expense, criterion 13)', () => {
+    expect(CARE_COST_LEVER).toBe('modules.us.coverage.segments[*].oopOverrideAnnual');
+    const store = makeStore();
+    store.setOpenQuestions('plan-a', [q(CARE_COST_LEVER)]);
+    expect(store.getState().openQuestions[0]!.answered).toBeFalsy();
+    store.edit('plan-a', 'tier', [store.changeFor('plan-a', 'modules.us.coverage.segments[0].tier', 'tier', 'gold')]);
+    store.setOpenQuestions('plan-a', [q(CARE_COST_LEVER)]);
+    expect(store.getState().openQuestions[0]!.answered).toBeFalsy();
+    store.edit('plan-a', 'care cost', [store.changeFor('plan-a', 'modules.us.coverage.segments[0].oopOverrideAnnual', 'care cost', 2_000)]);
+    store.setOpenQuestions('plan-a', [q(CARE_COST_LEVER)]);
+    expect(store.getState().openQuestions[0]!.answered).toBe(true);
   });
   it('a question listed before the value was set is reworded with the value, never "the current default" (review round 1)', () => {
     const store = makeStore();
@@ -137,15 +149,15 @@ describe('a set value answers its question (issue 64)', () => {
     expect(question.text).toContain('still 4?');
   });
   it('a dotted path into a removed segment is no evidence, and an edit then removal on one card answers nothing (review round 2)', () => {
-    const input = `${US_PATHS.segments}[*].healthBand`;
+    const input = CARE_COST_LEVER;
     const s1 = makeStore();
-    s1.edit('plan-a', 'band', [s1.changeFor('plan-a', `${US_PATHS.segments}.0.healthBand`, 'band', 'managed')]);
+    s1.edit('plan-a', 'care cost', [s1.changeFor('plan-a', `${US_PATHS.segments}.0.oopOverrideAnnual`, 'care cost', 2_000)]);
     s1.edit('plan-a', 'remove', [s1.changeFor('plan-a', `${US_PATHS.segments}[0]`, 'segment', undefined)]);
     s1.setOpenQuestions('plan-a', [q(input)]);
     expect(s1.getState().openQuestions[0]!.answered).toBe(false);
     const s2 = makeStore();
     s2.setOpenQuestions('plan-a', [q(input)]);
-    s2.edit('plan-a', 'edit then remove', [s2.changeFor('plan-a', `${US_PATHS.segments}[0].healthBand`, 'band', 'managed'), s2.changeFor('plan-a', `${US_PATHS.segments}[0]`, 'segment', undefined)]);
+    s2.edit('plan-a', 'edit then remove', [s2.changeFor('plan-a', `${US_PATHS.segments}[0].oopOverrideAnnual`, 'care cost', 2_000), s2.changeFor('plan-a', `${US_PATHS.segments}[0]`, 'segment', undefined)]);
     expect(s2.getState().openQuestions[0]!.answered).toBe(false);
     s2.setOpenQuestions('plan-a', [q(input)]);
     expect(s2.getState().openQuestions[0]!.answered).toBe(false);

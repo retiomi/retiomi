@@ -175,7 +175,7 @@ describe('kernel boundary (Decisions 64 and 94)', () => {
     expect(KERNEL).toContain('country.ts');
     expect(MODULE_ADJACENT.map(rel)).toContain('packages/engine/src/levers/index.ts');
     expect(MODULE_ADJACENT.map(rel)).toContain('packages/engine/src/examples/households.ts');
-    expect(OUTSIDE_ENGINE.map(rel)).toContain('packages/estimators/src/healthcare-costs.ts');
+    expect(OUTSIDE_ENGINE.map(rel)).toContain('packages/estimators/src/cost-of-living.ts');
     expect(OUTSIDE_ENGINE.map(rel)).toContain('apps/web/src/worker/engine-api.ts');
   });
 

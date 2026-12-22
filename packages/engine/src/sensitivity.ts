@@ -6,7 +6,7 @@
 // Spending is perturbed by its essential and discretionary halves (Decision 25); their sum is not a separate input.
 
 import { createResolver, type InflationCategory, type Pack } from '@planner/packs';
-import { planModules } from './country.js';
+import { planModules, type ModuleSensitivityInput } from './country.js';
 import { INFLATION_CATEGORIES, resolveInflation } from './inflation.js';
 import { COUNTRY_MODULES } from './modules/index.js';
 import type { ForecastBand, Plan, YearMonth } from './model.js';
@@ -22,12 +22,10 @@ export interface SensitivityOptions {
   top?: number;
 }
 
-export interface SensitivityCandidate {
-  input: string;
-  label: string;
-  /** direction +1 is the "up" perturbation, -1 the "down" one. */
-  apply(plan: Plan, direction: 1 | -1): Plan;
-}
+/** One input the analysis perturbs: the module's own shape without its group (direction +1 is the "up" step, -1
+ *  the "down" one; `applyPacks` gives the packs to run that step with, when the input scales a figure the location
+ *  data holds). */
+export type SensitivityCandidate = Omit<ModuleSensitivityInput, 'group'>;
 
 
 function scale(direction: 1 | -1): number {
@@ -179,8 +177,9 @@ export function sensitivity(plan: Plan, packs: Record<string, Pack>, options: Se
   const base = runProjection(plan, packs, { band, startYear, lean: true }).headline.netWorthAtLongevityToday;
   const rows: Sensitivity[] = [];
   for (const c of sensitivityCandidates(plan, packs)) {
-    const up = runProjection(c.apply(plan, 1), packs, { band, startYear, lean: true }).headline.netWorthAtLongevityToday;
-    const down = runProjection(c.apply(plan, -1), packs, { band, startYear, lean: true }).headline.netWorthAtLongevityToday;
+    const run = (d: 1 | -1): number => runProjection(c.apply(plan, d), c.applyPacks?.(packs, d) ?? packs, { band, startYear, lean: true }).headline.netWorthAtLongevityToday;
+    const up = run(1);
+    const down = run(-1);
     rows.push({ input: c.input, label: c.label, effectOnNetWorthAtLongevity: up - base, effectForMinus10: down - base });
   }
   const size = (r: Sensitivity): number => Math.max(Math.abs(r.effectOnNetWorthAtLongevity), Math.abs(r.effectForMinus10));

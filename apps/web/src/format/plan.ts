@@ -1,7 +1,7 @@
 // Human labels for plan values. Shared by forms, cards and the dashboard so a value reads the same everywhere.
 // Display only; nothing here is written back to the plan.
 
-import type { Account, BudgetLine, Contribution, Debt, Decision, Goal, HealthSegment, IncomeStream, Itinerary, Leg, OneTimeExpense, Pattern, Person, Plan, RealEstate, Relocation, Segment, SoloPlan, TaxTreatment, Transfer, UsAccountRule, UsBenefit, YearMonth } from '@planner/engine';
+import type { Account, BudgetLine, CareCost, Contribution, Debt, Decision, Goal, HealthSegment, IncomeStream, Itinerary, Leg, OneTimeExpense, Pattern, Person, Plan, RealEstate, Relocation, Segment, SoloPlan, TaxTreatment, Transfer, UsAccountRule, UsBenefit, YearMonth } from '@planner/engine';
 import type { Pack } from '@planner/packs';
 import { ruleIsPenaltyExempt } from '@planner/engine';
 import { formatMoney, formatPct } from './money.js';
@@ -131,6 +131,12 @@ export function healthSegmentSummary(h: HealthSegment, plan?: Plan | null, year 
   const birthYear = plan?.household.people.find((p) => p.id === h.personId)?.birth.year;
   const coverage = h.coverage === 'medicare' ? 'Medicare' : h.coverage === 'medicare-advantage' ? 'Medicare Advantage' : h.coverage === 'marketplace' ? 'Marketplace plan' : h.coverage === 'employer' ? 'Employer plan' : h.coverage === 'national-health' ? 'National health system' : h.coverage === 'private-intl' ? 'Private international' : 'No coverage';
   return `${who} · ${coverageAges(h, birthYear, year)} · ${coverage}${h.tier ? ` (${h.tier})` : ''}${h.medigapLetter ? ` + Plan ${h.medigapLetter}` : ''}`;
+}
+
+/** "Person 1 · Ongoing prescription · $4,800 a year · from 2027" (to a last year when it has one). */
+export function careCostSummary(c: CareCost, plan?: Plan | null): string {
+  const who = plan ? ownerLabel(plan, c.personId) : c.personId;
+  return `${who} · ${tidyLabel(c.label)} · ${formatMoney(c.amountAnnual)} a year · ${c.toYear === undefined ? `from ${c.fromYear}` : `${c.fromYear} to ${c.toYear}`}`;
 }
 
 /** Formats a raw plan value for a card or a summary by the field kind the registry declares. */
@@ -282,6 +288,8 @@ export function entitySummary(key: string, entity: unknown, index: number, plan?
       return transferSummary(entity as Transfer, plan);
     case 'healthSegments':
       return healthSegmentSummary(entity as HealthSegment, plan);
+    case 'careCosts':
+      return careCostSummary(entity as CareCost, plan);
     case 'relocations':
       return relocationSummary(entity as Relocation, packs);
     case 'patterns':

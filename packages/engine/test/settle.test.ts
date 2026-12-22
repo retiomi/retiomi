@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { shippedPacks } from './fixtures/shipped.js';
-import { runProjection, settleTax, type Plan } from '../src/index.js';
+import { runProjection, settleTax, usPlan, type Plan } from '../src/index.js';
 import { fixtureHousehold } from './fixtures/household.js';
 import { noHealthcare } from './fixtures/household.js';
 
@@ -86,6 +86,9 @@ describe('the projection (issue 62)', () => {
   // the engine fixture with only tax-deferred money: every bill is paid by a taxable withdrawal
   const plan = fixtureHousehold();
   for (const a of plan.accounts) if (a.taxTreatment !== 'taxDeferred') a.balance = 0;
+  // the old loop charged each person 862 a year of care at this home's price index of 1.06; typed here so the
+  // comparison is on the same bill
+  for (const seg of usPlan(plan).coverage.segments) seg.oopOverrideAnnual = 862 * 1.06;
   // The old loop predates the Additional Medicare Tax (#21), and this household's $430k of wages pays it through 2028,
   // which also leaves less to earn on afterwards; the comparison runs on the tables without it, as the loop did. The
   // same goes for payroll tax (Decision 101): the loop predates it, so its rates are zero here.

@@ -8,7 +8,7 @@ const pack = (): Pack =>
   ({
     meta: { id: 'x', name: 'X', country: 'us', parentId: null, currency: 'USD', asOf: '2026-01-01', maintainers: ['m'], licence: 'CC0-1.0' },
     prices: { validUntil: '2027-03-31', overall: { value: 1, source: 's', sourceUrl: 'https://a.b', asOf: '2026-01-01', licence: 'CC0-1.0' } },
-    healthcare: { validUntil: '2028-01-31', sectionsValidUntil: { medicare: '2027-01-31' }, system: 'medicare', medicare: { premiums: [] }, utilisation: { rows: [] } },
+    healthcare: { validUntil: '2028-01-31', sectionsValidUntil: { medicare: '2027-01-31' }, system: 'medicare', medicare: { premiums: [] }, typicalOop: { rows: [] } },
   }) as unknown as Pack;
 
 describe('applyExpiry', () => {
@@ -17,7 +17,7 @@ describe('applyExpiry', () => {
     const r = applyExpiry('x', pack(), '2027-02-01');
     expect(r.expired).toEqual([{ packId: 'x', file: 'healthcare.json', section: 'medicare', validUntil: '2027-01-31' }]);
     expect(r.pack.healthcare && 'medicare' in r.pack.healthcare).toBe(false);
-    expect(r.pack.healthcare?.utilisation).toBeDefined();
+    expect(r.pack.healthcare?.typicalOop).toBeDefined();
     expect(r.pack.prices).toBeDefined();
   });
 

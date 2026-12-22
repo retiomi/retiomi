@@ -139,7 +139,7 @@ export function loopDeps(store: PlanStore, recorded: Recorded, options: { ownKey
 
 /** The example household on employer coverage before 65: the fixture zero-tax region has no marketplace table. */
 export function employerCovered(plan: Plan = exampleHousehold()): Plan {
-  usPlan(plan).coverage.segments = usPlan(plan).coverage.segments.map((s) => (s.coverage === 'marketplace' ? { personId: s.personId, fromAge: s.fromAge, toAge: s.toAge, coverage: 'employer' as const, employerPremiumMonthly: 600, healthBand: s.healthBand ?? 'good' } : s));
+  usPlan(plan).coverage.segments = usPlan(plan).coverage.segments.map((s) => (s.coverage === 'marketplace' ? { personId: s.personId, fromAge: s.fromAge, toAge: s.toAge, coverage: 'employer' as const, employerPremiumMonthly: 600 } : s));
   return plan;
 }
 

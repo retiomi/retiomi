@@ -55,7 +55,6 @@ export interface Person {
   birth: YearMonth;
   retirement: YearMonth;
   longevityAge: number;
-  healthProfile?: HealthProfile;
 }
 
 export interface Household {
@@ -293,17 +292,6 @@ export interface Itinerary {
   lastYear: number | null;
   style?: 'hostel' | 'mid-range' | 'premium';
   decisionId?: Id;
-}
-
-/** Private. Used only by the healthcare estimator; sent to the model only in the interview turn. */
-export interface HealthProfile {
-  conditions: string[];
-  familyHistory: string[];
-  medications: number;
-  smoker: boolean;
-  bmiBand: 'under' | 'normal' | 'over' | 'obese';
-  activity: 'low' | 'moderate' | 'high';
-  careFrequency: 'rarely' | 'yearly' | 'quarterly' | 'monthly';
 }
 
 export interface EstimateBasis {

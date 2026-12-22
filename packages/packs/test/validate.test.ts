@@ -134,6 +134,22 @@ describe('validatePack: safety rules (criterion 4a, Decision 40)', () => {
   it('rejects a field not in the schema', () => {
     expectError(validatePack(bad('unknown-field'), { now: NOW }), 'prices.json', '/groceries/confidence', 'unknown field "confidence"');
   });
+  it('rejects a healthcare file that still carries the removed rating table, as a table and as an expiry date (healthcare by expense, section H3)', () => {
+    const row = (annualOop: number) => ({ value: annualOop, source: 'National survey', sourceUrl: 'https://example.gov/survey', asOf: '2026-01-01', licence: 'public-domain-us-gov' });
+    const withTable = good('fx');
+    const hc = JSON.parse(withTable['healthcare.json'] as string) as Record<string, unknown>;
+    // each age group still carries its source, link and date
+    for (const r of (hc['typicalOop'] as { rows: { annualOop: Record<string, unknown> }[] }).rows) expect(Object.keys(r.annualOop)).toEqual(expect.arrayContaining(['value', 'source', 'sourceUrl', 'asOf']));
+    expect(validatePack(withTable, { now: NOW }).errors).toEqual([]);
+    hc['utilisation'] = { rows: [{ band: 'good', annualOopExpected: row(862) }] };
+    withTable['healthcare.json'] = JSON.stringify(hc);
+    expectError(validatePack(withTable, { now: NOW }), 'healthcare.json', '/utilisation', 'unknown field "utilisation"');
+    const withDate = good('fx');
+    const dated = JSON.parse(withDate['healthcare.json'] as string) as { sectionsValidUntil?: Record<string, string> };
+    dated.sectionsValidUntil = { ...dated.sectionsValidUntil, utilisation: '2027-01-01' };
+    withDate['healthcare.json'] = JSON.stringify(dated);
+    expect(validatePack(withDate, { now: NOW }).errors.some((e) => e.file === 'healthcare.json' && /utilisation/.test(`${e.path} ${e.message}`))).toBe(true);
+  });
   it('rejects a Medicaid fact that says expanded with no limit, and one with a field not in the schema (Decision 92)', () => {
     expectError(validatePack(bad('medicaid-no-limit'), { now: NOW }), 'healthcare.json', '/medicaid/adultLimitFplPct', 'missing required field "adultLimitFplPct"');
     expectError(validatePack(bad('medicaid-unknown-field'), { now: NOW }), 'healthcare.json', '/medicaid/workRequirement', 'unknown field "workRequirement"');

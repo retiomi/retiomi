@@ -89,12 +89,12 @@ function work(id: string, ownerId: string, amountPerYear: number, to: { year: nu
 function cover(personId: string, before65: 'marketplace' | 'employer', employerUntilAge?: number): HealthSegment[] {
   const out: HealthSegment[] = [];
   if (employerUntilAge !== undefined) {
-    out.push({ personId, fromAge: 0, toAge: employerUntilAge, coverage: 'employer', employerPremiumMonthly: 250, employerOopMaxAnnual: 4_000, healthBand: 'good' });
-    if (employerUntilAge < 64) out.push({ personId, fromAge: employerUntilAge + 1, toAge: 64, coverage: 'marketplace', tier: 'silver', healthBand: 'good' });
+    out.push({ personId, fromAge: 0, toAge: employerUntilAge, coverage: 'employer', employerPremiumMonthly: 250, employerOopMaxAnnual: 4_000 });
+    if (employerUntilAge < 64) out.push({ personId, fromAge: employerUntilAge + 1, toAge: 64, coverage: 'marketplace', tier: 'silver' });
   } else {
-    out.push({ personId, fromAge: 0, toAge: 64, coverage: before65, tier: 'silver', healthBand: 'good' });
+    out.push({ personId, fromAge: 0, toAge: 64, coverage: before65, tier: 'silver' });
   }
-  out.push({ personId, fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', healthBand: 'good' });
+  out.push({ personId, fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G' });
   return out;
 }
 

@@ -84,7 +84,6 @@ export interface HousingFile extends Validity {
 export type HealthcareSystem = 'aca-marketplace' | 'medicare' | 'national-health' | 'private-only';
 export type MetalTier = 'bronze' | 'silver' | 'gold' | 'platinum' | 'catastrophic';
 export type FilingStatus = 'single' | 'marriedJoint' | 'marriedSeparate' | 'headOfHousehold';
-export type HealthBand = 'good' | 'managed' | 'complex';
 
 export interface RatingArea {
   id: string; // e.g. "us-ca-6"
@@ -106,8 +105,8 @@ export interface MarketplacePlan {
   metal: MetalTier;
   ratingAreaId: string;
   year: number;
-  baseRate21: Sourced; // monthly premium for a 21-year-old non-tobacco user
-  tobaccoFactor: number; // 1.0 where tobacco rating is not allowed
+  baseRate21: Sourced; // monthly premium for a 21-year-old at the standard rate
+  tobaccoFactor: number; // the plan's published surcharge factor; the engine does not apply it
   deductible: number; // individual
   oopMax: number; // individual
   oopMaxFamily: number;
@@ -177,12 +176,11 @@ export interface SupplementalArea {
   rest?: true;
 }
 
-export interface UtilisationRow {
-  band: HealthBand;
-  annualOopExpected: Sourced; // expected out-of-pocket at national cost index 1.00, before plan caps
-  annualOopLow: number;
-  annualOopHigh: number;
-  ltcRisk: 'low' | 'medium' | 'high';
+/** Typical yearly out-of-pocket spending on care for one age group, at national cost index 1.00, before plan caps. */
+export interface TypicalOopRow {
+  ageFrom: number;
+  ageTo: number; // inclusive
+  annualOop: Sourced;
 }
 
 /** Whether the state expanded Medicaid, and the adult limit as a percent of the poverty guideline when it did. */
@@ -218,7 +216,8 @@ export interface HealthcareFile extends Validity {
   };
   /** Supplemental (Medigap) rates for this place; the nearest pack with the letter and age wins over medicare.medigap (Decision 58). */
   supplemental?: { areas?: SupplementalArea[]; rates: MedigapRate[] };
-  utilisation?: { rows: UtilisationRow[]; costIndexNote?: string };
+  /** The default for a person whose plan gives no usual care cost: rows by age group, youngest first. */
+  typicalOop?: { rows: TypicalOopRow[] };
   /** The state's Medicaid fact for adults without children (Decision 92). */
   medicaid?: MedicaidFact;
   privateIntl?: { byAge: { ageFrom: number; ageTo: number; monthly: Sourced }[] };

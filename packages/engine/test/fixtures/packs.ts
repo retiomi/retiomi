@@ -170,11 +170,11 @@ export function fixturePacks(): Record<string, Pack> {
         ],
         eligibilityAge: 65,
       },
-      utilisation: {
+      typicalOop: {
         rows: [
-          { band: 'good', annualOopExpected: src(1_200), annualOopLow: 900, annualOopHigh: 2_000, ltcRisk: 'low' },
-          { band: 'managed', annualOopExpected: src(3_500), annualOopLow: 2_000, annualOopHigh: 7_000, ltcRisk: 'medium' },
-          { band: 'complex', annualOopExpected: src(9_000), annualOopLow: 5_000, annualOopHigh: 20_000, ltcRisk: 'high' },
+          { ageFrom: 18, ageTo: 44, annualOop: src(100) },
+          { ageFrom: 45, ageTo: 64, annualOop: src(200) },
+          { ageFrom: 65, ageTo: 130, annualOop: src(300) },
         ],
       },
     },

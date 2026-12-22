@@ -1,0 +1,42 @@
+$ node (inline script): tracked files under the criterion-1 paths, dist and generated left out, matching the names anywhere or the whole words tobacco|smoker outside packs/
+captured: 2026-12-20 14:20 PT at cff5f6afea60298bcde97ff317996d4827094dfe
+42 36
+--
+apps/web/e2e/fixtures/assistant/recordings.ts
+apps/web/evals/cards/cases.json
+apps/web/src/assistant/conversation.ts
+apps/web/src/assistant/prompt.ts
+apps/web/src/assistant/tools.ts
+apps/web/src/example/household.ts
+apps/web/src/forms/registry.ts
+apps/web/test/answered-inputs.test.ts
+apps/web/test/assistant-harness.ts
+apps/web/test/assistant-loop.test.ts
+apps/web/test/assistant-panel.test.ts
+apps/web/test/assistant-tools.test.ts
+apps/web/test/healthcare-costs-tool.test.ts
+apps/web/test/registry.test.ts
+apps/web/test/store.test.ts
+packages/engine/src/examples/households.ts
+packages/engine/src/model.ts
+packages/engine/src/modules/us/healthcare.ts
+packages/engine/src/modules/us/index.ts
+packages/engine/src/modules/us/plan.schema.json
+packages/engine/src/modules/us/plan.ts
+packages/engine/test/fixtures/household.ts
+packages/engine/test/fixtures/packs.ts
+packages/engine/test/healthcare.test.ts
+packages/engine/test/kernel-review.test.ts
+packages/estimators/README.md
+packages/estimators/src/healthcare-costs.ts
+packages/estimators/src/healthcare.ts
+packages/estimators/test/healthcare-costs.test.ts
+packages/estimators/test/healthcare.test.ts
+packages/estimators/test/registry.test.ts
+packages/packs/schema/healthcare.schema.json
+packages/packs/src/types.ts
+packages/packs/test/fixtures/good/fx/healthcare.json
+packs/_template/healthcare.json
+packs/us/healthcare.json
+exit: 0; first line: count with the words everywhere, count with the words outside packs/
+criterion 1 leaves no file out, so the baseline is the second figure: 36.

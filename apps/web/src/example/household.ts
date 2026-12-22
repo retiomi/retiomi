@@ -54,10 +54,10 @@ export function exampleHousehold(): Plan {
     accountRules: [],
     coverage: {
       segments: [
-        { personId: 'person-1', fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver', healthBand: 'good' },
-        { personId: 'person-1', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', healthBand: 'good', medigapPremiumOverrideMonthly: EXAMPLE_MEDIGAP_OVERRIDE_MONTHLY },
-        { personId: 'person-2', fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver', healthBand: 'good' },
-        { personId: 'person-2', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', healthBand: 'good', medigapPremiumOverrideMonthly: EXAMPLE_MEDIGAP_OVERRIDE_MONTHLY },
+        { personId: 'person-1', fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver' },
+        { personId: 'person-1', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', medigapPremiumOverrideMonthly: EXAMPLE_MEDIGAP_OVERRIDE_MONTHLY },
+        { personId: 'person-2', fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver' },
+        { personId: 'person-2', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', medigapPremiumOverrideMonthly: EXAMPLE_MEDIGAP_OVERRIDE_MONTHLY },
       ],
       assumeEnhancedCreditsExtended: false,
     },

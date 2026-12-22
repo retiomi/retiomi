@@ -32,7 +32,7 @@ Location-pack data files we author are CC-BY-4.0, because Apache-2.0 is written 
 
 ## Your data is stored only in your browser
 
-Everything you type or paste is stored in your browser, encrypted with a passphrase you choose. The server hosts the public location data and forwards assistant calls to a model provider; it has no database and keeps no request bodies. Export produces one encrypted file; losing both the passphrase and the file means losing the plan. The health profile from the healthcare interview is sent to the model only in the turn that collects it.
+Everything you type or paste is stored in your browser, encrypted with a passphrase you choose. The server hosts the public location data and forwards assistant calls to a model provider; it has no database and keeps no request bodies. Export produces one encrypted file; losing both the passphrase and the file means losing the plan.
 
 ## Contributing a location
 

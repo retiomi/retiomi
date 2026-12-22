@@ -131,7 +131,7 @@ function estimate(answers: Answers, ctx: EstimateContext): Estimate<CostOfLiving
   } else {
     notes.push('Mortgage, property tax, insurance and maintenance for an owned home come from the real estate entry, not from these lines.');
   }
-  notes.push('Healthcare is priced by the healthcare plan and the utilisation estimate, not by a budget line.');
+  notes.push('Healthcare is priced by the healthcare plan and the care costs you give, not by a budget line.');
 
   const monthlyTotal = lines.reduce((s, l) => s + l.amount, 0);
   const basis: EstimateBasis = { estimator: costOfLivingInterview.id, answers: answersForBasis(answers), rows, confidence: 'low', expected: monthlyTotal };

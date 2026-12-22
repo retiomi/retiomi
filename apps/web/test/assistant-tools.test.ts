@@ -1,20 +1,15 @@
 // The tool layer: validation, the read slice, propose-without-write, the decided-entity refusal (criterion 33),
 // the health profile boundary (criterion 8), quoted pack text (criterion 4a), and the dual-dollar token (22a).
 import { describe, expect, it } from 'vitest';
-import { isFillToBracketTransfer, retiredFieldProblem, US_PATHS, usPlan, type Plan, type Transfer } from '@planner/engine';
-import { DECIDED_MESSAGE, executeTool, firstRetirementSpending, isDecidedPath, quotePackValue, TOOL_NAMES, toolDefinitions, withoutHealthProfile } from '../src/assistant/tools.js';
+import { isFillToBracketTransfer, retiredFieldProblem, US_PATHS, usModule, usPlan, type Transfer } from '@planner/engine';
+import { DECIDED_MESSAGE, executeTool, firstRetirementSpending, isDecidedPath, quotePackValue, TOOL_NAMES, toolDefinitions } from '../src/assistant/tools.js';
 import { moneyToken, splitMoneyTokens } from '../src/assistant/money.js';
 
 const renderMoneyTokens = (text: string) => splitMoneyTokens(text).map((s) => s.text).join('');
 import { emptyPlan, exampleHousehold } from '../src/example/household.js';
 import { fakeEngine, makeStore, START_YEAR, toolContext } from './assistant-harness.js';
 import { CardRefusedError } from '../src/state/store.js';
-
-function withProfile(): Plan {
-  const plan = exampleHousehold();
-  plan.household.people[0]!.healthProfile = { conditions: ['type-2-diabetes'], familyHistory: [], medications: 2, smoker: false, bmiBand: 'normal', activity: 'moderate', careFrequency: 'quarterly' };
-  return plan;
-}
+import { PERSON_FIELDS } from '../src/state/repair.js';
 
 describe('tool definitions', () => {
   it('exposes no plan.commit and gives the small tier only the extraction tools', () => {
@@ -45,17 +40,13 @@ describe('tool definitions', () => {
 });
 
 describe('plan.read', () => {
-  it('returns the requested slice only, never the health profile (criterion 8)', async () => {
-    const ctx = toolContext(makeStore(withProfile()));
+  it('returns the requested slice only (criterion 8)', async () => {
+    const ctx = toolContext(makeStore());
     const r = await executeTool('plan.read', { paths: ['household.people[0]', 'accounts[1].balance'] }, ctx, 'small');
     const out = JSON.parse(r.content) as { values: Record<string, unknown> };
     expect(out.values['accounts[1].balance']).toBe(900_000);
-    expect(JSON.stringify(out)).not.toContain('healthProfile');
-    expect(JSON.stringify(out)).not.toContain('diabetes');
-    const direct = await executeTool('plan.read', { paths: ['household.people[0].healthProfile'] }, ctx, 'small');
-    expect(direct.isError).toBe(true);
-    expect(direct.content).toMatch(/private/);
-    expect(withoutHealthProfile({ a: { healthProfile: 1, b: [{ healthProfile: 2, c: 3 }] } })).toEqual({ a: { b: [{ c: 3 }] } });
+    expect(Object.keys(out.values)).toEqual(['household.people[0]', 'accounts[1].balance']);
+    expect(Object.keys(out.values['household.people[0]'] as object).sort()).toEqual([...PERSON_FIELDS].sort());
   });
 });
 
@@ -188,10 +179,8 @@ describe('plan.propose', () => {
     expect(store.getState().plans['plan-a']!.goals![1]!.backedBy).toEqual(links);
   });
 
-  it('refuses the health profile and a change without a value', async () => {
+  it('refuses a change without a value', async () => {
     const ctx = toolContext(makeStore());
-    const hp = await executeTool('plan.propose', { title: 'x', quote: 'q', changes: [{ path: 'household.people[0].healthProfile.smoker', value: true }] }, ctx, 'small');
-    expect(hp.isError).toBe(true);
     const noValue = await executeTool('plan.propose', { title: 'x', quote: 'q', changes: [{ path: 'name' }] }, ctx, 'small');
     expect(noValue.isError).toBe(true);
     expect(noValue.content).toMatch(/a value, or remove/);
@@ -250,19 +239,25 @@ describe('memory', () => {
 describe('interviews and estimates', () => {
   it('interview.start returns the questions and flags the form; interview.answer reports what is missing, then estimates with a basis', async () => {
     const ctx = toolContext(makeStore());
-    const start = await executeTool('interview.start', { estimatorId: 'healthcare-utilisation' }, ctx, 'strong');
-    expect(start.effects?.interview?.questions.some((q) => q.id === 'conditions')).toBe(true);
-    const partial = await executeTool('interview.answer', { estimatorId: 'healthcare-utilisation', answers: { conditions: ['hypertension'] } }, ctx, 'strong');
+    const start = await executeTool('interview.start', { estimatorId: 'cost-of-living' }, ctx, 'strong');
+    expect(start.effects?.interview?.questions.some((q) => q.id === 'lifestyle')).toBe(true);
+    const partial = await executeTool('interview.answer', { estimatorId: 'cost-of-living', answers: { lifestyle: 'modest' } }, ctx, 'strong');
     const p = JSON.parse(partial.content) as { complete: boolean; missing: string[] };
     expect(p.complete).toBe(false);
-    expect(p.missing).toContain('careFrequency');
-    const answers = { conditions: ['type-2-diabetes'], familyHistory: ['none'], medications: '1-2', smoker: false, careFrequency: 'quarterly', bmiBand: 'normal', activity: 'moderate' };
-    const done = await executeTool('interview.answer', { estimatorId: 'healthcare-utilisation', answers }, ctx, 'strong');
+    expect(p.missing).toContain('housing');
+    const answers = { homeLocationId: 'us/ca/fremont', lifestyle: 'comfortable', householdSize: 2, housing: 'own' };
+    const done = await executeTool('interview.answer', { estimatorId: 'cost-of-living', answers }, ctx, 'strong');
     expect(done.isError).toBeUndefined();
     const out = JSON.parse(done.content) as { complete: boolean; estimate: { basis: { rows: unknown[] }; confidence: string } };
     expect(out.complete).toBe(true);
     expect(out.estimate.basis.rows.length).toBeGreaterThan(0);
-    expect(done.effects?.redactEstimator).toBe('healthcare-utilisation');
+    // healthcare by expense: no interview asks about health, and asking for a removed one names the two that are left
+    for (const gone of ['healthcare-costs', 'healthcare-' + 'utilisation']) {
+      const refused = await executeTool('interview.start', { estimatorId: gone }, ctx, 'strong');
+      expect(refused.isError).toBe(true);
+      expect(refused.content).toContain('(known: cost-of-living, travel)');
+      expect(refused.effects?.interview).toBeUndefined();
+    }
     const unknown = await executeTool('estimate.run', { estimatorId: 'nope', answers: {} }, ctx, 'strong');
     expect(unknown.isError).toBe(true);
     expect(unknown.content).toMatch(/unknown estimator/);
@@ -552,11 +547,11 @@ describe('plan.propose and the module-owned fields', () => {
     const plan = exampleHousehold();
     plan.decisions = [{ id: 'd', kind: 'healthcare', statement: 's', affects: [], madeOn: '2026-11-01' }];
     expect(isDecidedPath(plan, 'modules.us.coverage.segments[0].tier')).toBe(true);
-    expect(isDecidedPath(plan, 'modules.us.coverage.segments[0].healthBand')).toBe(false);
+    expect(isDecidedPath(plan, 'modules.us.coverage.segments[0].oopOverrideAnnual')).toBe(false);
     // every spelling of the path is the same field
     expect(isDecidedPath(plan, 'modules.us.coverage.segments.0.tier')).toBe(true);
     expect(isDecidedPath(plan, 'modules[us].coverage.segments.0.planId')).toBe(true);
-    expect(isDecidedPath(plan, 'modules.us.coverage.segments.0.healthBand')).toBe(false);
+    expect(isDecidedPath(plan, 'modules.us.coverage.segments.0.oopOverrideAnnual')).toBe(false);
   });
 });
 
@@ -658,7 +653,7 @@ describe('plan.propose: new entries past the end of a list (issue 37, review rou
     usPlan(plan).coverage.segments = [];
     const store = makeStore(plan);
     const ctx = toolContext(store);
-    const seg = (personId: string) => ({ personId, fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver', healthBand: 'good' });
+    const seg = (personId: string) => ({ personId, fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver' });
     const past = await executeTool('plan.propose', { title: 'Second', quote: 'q', changes: [{ path: `${US_PATHS.segments}[1]`, value: seg('person-2') }] }, ctx, 'strong');
     expect(past.isError).toBe(true);
     expect(past.content).toMatch(/without an id goes at the next index; put several such entries on one card/);
@@ -670,7 +665,7 @@ describe('plan.propose: new entries past the end of a list (issue 37, review rou
 });
 
 describe('plan.propose refuses a marketplace segment the location data does not price (issue 37)', () => {
-  const seg = (tier: string) => ({ personId: 'person-1', fromAge: 0, toAge: 64, coverage: 'marketplace', tier, healthBand: 'good' });
+  const seg = (tier: string) => ({ personId: 'person-1', fromAge: 0, toAge: 64, coverage: 'marketplace', tier });
   const commitAll = (store: ReturnType<typeof makeStore>) => store.getState().pendingCards.forEach((c) => store.commit(c.id));
 
   it('refuses an unpriced tier, naming the priced ones, and accepts a priced one', async () => {
@@ -734,8 +729,8 @@ describe('plan.propose refuses a marketplace segment the location data does not 
     usPlan(plan).coverage.segments[0] = { ...usPlan(plan).coverage.segments[0]!, tier: 'platinum' };
     const store = makeStore(plan);
     const ctx = toolContext(store);
-    const band = await executeTool('plan.propose', { title: 'Band', quote: 'managed', changes: [{ path: `${US_PATHS.segments}[1].healthBand`, value: 'managed' }] }, ctx, 'strong');
-    expect(band.isError, band.content).toBeFalsy();
+    const other = await executeTool('plan.propose', { title: 'Usual care cost', quote: 'about 2,000 a year', changes: [{ path: `${US_PATHS.segments}[1].oopOverrideAnnual`, value: 2_000 }] }, ctx, 'strong');
+    expect(other.isError, other.content).toBeFalsy();
   });
 });
 
@@ -767,6 +762,43 @@ describe('plan.propose judges a card against the committed plan with its blocker
     const line = await executeTool('plan.propose', { title: 'Line', quote: 'q', changes: [{ path: `budget[${plan.budget.length}]`, value: { id: 'l9', label: 'L', category: 'travel', amount: 1, frequency: 'yearly' } }] }, ctx, 'strong');
     expect(line.isError, line.content).toBeFalsy();
     expect(store.getState().pendingCards[1]!.changes[0]!.path).toBe(`budget[${plan.budget.length}]`);
+  });
+});
+
+describe('no tool text names a removed health interview (healthcare by expense, section H5)', () => {
+  it('every tool description, on both tiers, leaves out the two removed estimator ids and the health band', () => {
+    for (const t of [...toolDefinitions('small'), ...toolDefinitions('strong')]) {
+      const text = JSON.stringify(t);
+      for (const gone of ['healthcare-costs', 'healthcare-' + 'utilisation', "segment's band"]) expect(text, t.name).not.toContain(gone);
+    }
+  });
+});
+
+describe('plan.propose: care costs as dollars (healthcare by expense, section H5)', () => {
+  it('a usual figure on the coverage rows and a first ongoing cost land on cards and commit to a plan with no problem', async () => {
+    const store = makeStore();
+    const ctx = toolContext(store);
+    expect(usPlan(store.getState().plans['plan-a']!).coverage.careCosts).toBeUndefined();
+    const entry = { id: 'care-1', personId: 'person-1', label: 'Ongoing prescription', amountAnnual: 4_800, fromYear: 2026, growth: 'healthcare', covered: true };
+    const r = await executeTool(
+      'plan.propose',
+      { title: 'Care costs', quote: '$3,000 a year out of pocket and $400 a month for a prescription', changes: [{ path: `${US_PATHS.segments}[0].oopOverrideAnnual`, value: 3_000 }, { path: `${US_PATHS.careCosts}[0]`, value: entry }] },
+      ctx,
+      'small',
+    );
+    expect(r.isError, r.content).toBeUndefined();
+    for (const id of r.effects!.cardIds!) store.commit(id);
+    const us = usPlan(store.getState().plans['plan-a']!);
+    expect(us.coverage.segments[0]!.oopOverrideAnnual).toBe(3_000);
+    expect(us.coverage.careCosts).toEqual([entry]);
+    const plan = store.getState().plans['plan-a']!;
+    expect(usModule.plan.problems(plan.modules['us'], plan)).toEqual([]);
+  });
+
+  it('a field the entry does not have is refused, naming it', async () => {
+    const r = await executeTool('plan.propose', { title: 'Care', quote: 'q', changes: [{ path: `${US_PATHS.careCosts}[0]`, value: { id: 'care-1', personId: 'person-1', label: 'x', amountAnnual: 1, fromYear: 2026, growth: 'healthcare', covered: true, reason: 'y' } }] }, toolContext(makeStore()), 'small');
+    expect(r.isError).toBe(true);
+    expect(r.content).toContain('reason');
   });
 });
 
@@ -980,5 +1012,69 @@ describe('conversion.search and the helper card (criterion 65)', () => {
     const comparison = JSON.parse((await executeTool('conversion.compare', { ...input, bracketTopPcts: [35] }, ctx, 'strong')).content) as { rows: { totalConverted: { future: number } }[] };
     const fill = JSON.parse((await executeTool('conversion.fillToBracket', { ...input, bracketTopPct: 35 }, ctx, 'strong')).content) as { totalConverted: number };
     expect(fill.totalConverted).toBeCloseTo(comparison.rows[0]!.totalConverted.future, 2);
+  });
+});
+
+// Healthcare by expense, section H5: a person holds the person's listed fields and nothing else, so a proposal
+// cannot put any other field on one, by the path into a person or by a value written over one.
+describe('plan.propose refuses a field a person does not have (healthcare by expense, criterion 14)', () => {
+  // any name outside the list; the names the plan used to hold are refused the same way and by the same rule
+  const EXTRA = [['mood', 'calm'], ['health' + 'Profile', { conditions: ['x'] }]] as const;
+  const propose = (store: ReturnType<typeof makeStore>, change: Record<string, unknown>) => executeTool('plan.propose', { title: 'x', quote: 'q', changes: [change] }, toolContext(store), 'small');
+
+  for (const [field, value] of EXTRA) {
+    it(`"${field}" is refused by its path, on a whole person, in the people list and in the whole household, and no card is made`, async () => {
+      const store = makeStore();
+      const household = store.getState().plans['plan-a']!.household;
+      const person = { ...household.people[0]!, [field]: value };
+      const people = [household.people[0]!, { ...household.people[1]!, [field]: value }];
+      const changes = [
+        { path: `household.people[0].${field}`, value },
+        { path: `household.people.0.${field}`, value },
+        { path: `household.people[0].${field}.deeper`, value: 1 },
+        { path: `household.people[0].${field}`, remove: true },
+        { path: 'household.people[0]', value: person },
+        { path: 'household.people', value: people },
+        { path: 'household', value: { ...household, people } },
+      ];
+      for (const change of changes) {
+        const r = await propose(store, change);
+        expect(r.isError, `${change.path}: ${r.content}`).toBe(true);
+        expect(r.content).toContain(`a person has no field "${field}"`);
+        expect(r.content).toContain(`A person's fields are ${PERSON_FIELDS.join(', ')}`);
+      }
+      expect(store.getState().pendingCards).toHaveLength(0);
+    });
+  }
+
+  it('the refusal names the person the field was on', async () => {
+    const store = makeStore();
+    const household = store.getState().plans['plan-a']!.household;
+    const r = await propose(store, { path: 'household', value: { ...household, people: [household.people[0]!, { ...household.people[1]!, mood: 'calm' }] } });
+    expect(r.content).toContain('household.people[1]: a person has no field "mood"');
+  });
+
+  it('a change to a listed field is accepted, by its path and on a whole person', async () => {
+    const store = makeStore();
+    const byPath = await propose(store, { path: 'household.people[0].label', value: 'Sam' });
+    expect(byPath.isError, byPath.content).toBeUndefined();
+    store.commit(store.getState().pendingCards[0]!.id);
+    expect(store.getState().plans['plan-a']!.household.people[0]!.label).toBe('Sam');
+    const whole = await propose(store, { path: 'household.people[0]', value: { ...store.getState().plans['plan-a']!.household.people[0]!, label: 'Sam again' } });
+    expect(whole.isError, whole.content).toBeUndefined();
+    store.commit(store.getState().pendingCards[0]!.id);
+    expect(Object.keys(store.getState().plans['plan-a']!.household.people[0]!).sort()).toEqual([...PERSON_FIELDS].sort());
+    const deep = await propose(store, { path: 'household.people[0].birth.year', value: 1970 });
+    expect(deep.isError, deep.content).toBeUndefined();
+  });
+
+  it('removing a whole person still makes a card', async () => {
+    const plan = exampleHousehold();
+    // a third person nothing else in the plan names, so the removal is refused for no other reason
+    plan.household.people.push({ ...plan.household.people[1]!, id: 'person-3', label: 'Third' });
+    const store = makeStore(plan);
+    const r = await propose(store, { path: 'household.people[2]', remove: true });
+    expect(r.isError, r.content).toBeUndefined();
+    expect(store.getState().pendingCards).toHaveLength(1);
   });
 });

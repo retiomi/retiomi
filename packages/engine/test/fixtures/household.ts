@@ -1,6 +1,6 @@
 // Synthetic fixture household from the build contracts, plus a simple one-person household for the golden ledger.
 
-import { DEFAULT_INCOME_CEILING, emptyUsPlan, usPlan, type Account, type BudgetLine, type Plan, type ReturnProfile, type WithdrawalPolicy } from '../../src/index.js';
+import { DEFAULT_INCOME_CEILING, emptyUsPlan, usPlan, type Account, type BudgetLine, type HealthSegment, type Plan, type ReturnProfile, type WithdrawalPolicy } from '../../src/index.js';
 
 export function fixtureReturnProfile(): ReturnProfile {
   return {
@@ -86,12 +86,11 @@ export function fixtureHousehold(): Plan {
         ],
         accountRules: [],
         coverage: {
-          segments: [
-            { personId: 'person-1', fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver', healthBand: 'good' },
-            { personId: 'person-1', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', healthBand: 'good' },
-            { personId: 'person-2', fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver', healthBand: 'good' },
-            { personId: 'person-2', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', healthBand: 'good' },
-          ],
+          segments: ['person-1', 'person-2'].flatMap((personId): HealthSegment[] => [
+            // a usual care cost the household typed, so the tests that pin whole-plan figures do not move with the age default
+            { personId, fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver', oopOverrideAnnual: 1_440 },
+            { personId, fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', oopOverrideAnnual: 1_440 },
+          ]),
           assumeEnhancedCreditsExtended: false,
         },
       },
@@ -231,4 +230,12 @@ export function floorHousehold(over: { accounts?: Account[]; policy?: CeilingPol
     },
     over.policy ?? { ...DEFAULT_INCOME_CEILING },
   );
+}
+
+/** The plan with a usual care cost typed on every coverage row. These scenario tests were tuned on a household whose
+ *  care was 862 a year for each person; typing it keeps the scenario they assert, whatever the age default in the
+ *  shipped packs becomes at its next refresh. */
+export function withTypedCare(plan: Plan, annual = 862): Plan {
+  for (const seg of usPlan(plan).coverage.segments) seg.oopOverrideAnnual = annual;
+  return plan;
 }

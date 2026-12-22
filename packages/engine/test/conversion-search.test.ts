@@ -23,6 +23,7 @@ import {
   type Transfer,
 } from '../src/index.js';
 import { shippedPacks } from './fixtures/shipped.js';
+import { withTypedCare } from './fixtures/household.js';
 import { ciMs } from '../../../test/ci-scale.js';
 
 const packs = shippedPacks('2026-11-12');
@@ -49,7 +50,7 @@ async function searchYielding(plan: Plan, options: Parameters<typeof searchConve
 
 /** The contract household, stopping work at the end of `stop`, claiming at `claim`, with no typed conversions. */
 function household(stop: number, claim: number): Plan {
-  const p = contractHousehold('conversion-window') as Plan;
+  const p = withTypedCare(contractHousehold('conversion-window') as Plan);
   p.household.people = p.household.people.map((x) => ({ ...x, retirement: { year: stop, month: 12 } }));
   p.income = p.income.map((i) => ({ ...i, to: { year: stop, month: 12 } }));
   p.accounts = p.accounts.map((a) => ({ ...a, contributions: a.contributions.map((c) => ({ ...c, to: { year: stop, month: 12 } })) }));
@@ -407,7 +408,7 @@ describe('the helper with a limit (criteria 62(e) and 62(h))', () => {
   }
 
   it('(e) with a spend-down target, a limited card keeps each converting year under its line on the whole schedule, or is refused naming the year', () => {
-    const plan = spendingDown(contractHousehold('conversion-window') as Plan);
+    const plan = spendingDown(withTypedCare(contractHousehold('conversion-window') as Plan));
     plan.transfers = [];
     let refused = 0;
     const c = cardOrRefusal(plan, { fromYear: 2030, toYear: 2036, bracketTopPct: 24, band: 'expected', startYear: START, limit: 'marketplace' });
@@ -467,7 +468,7 @@ describe('the helper with a limit (criteria 62(e) and 62(h))', () => {
   }, ciMs(120_000));
 
   it('(i) with a spend-down target, the search on the conversion-window sample finishes within 45 seconds (issue 142)', async () => {
-    const plan = spendingDown(contractHousehold('conversion-window') as Plan);
+    const plan = spendingDown(withTypedCare(contractHousehold('conversion-window') as Plan));
     plan.transfers = [];
     const t0 = performance.now();
     const r = await searchYielding(plan, { goal: 'taxes', startYear: START });

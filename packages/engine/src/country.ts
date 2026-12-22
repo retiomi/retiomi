@@ -11,7 +11,7 @@
 // A run's module state is part of the year's replay: the kernel snapshots and restores it with the ledger whenever
 // a year is run as a trial (Decision 68), so a module keeps all of its mutable state behind snapshot and restore.
 
-import type { Basis, FileKind, FilingStatus, PropertyTaxRule, Resolver } from '@planner/packs';
+import type { Basis, FileKind, FilingStatus, Pack, PropertyTaxRule, Resolver } from '@planner/packs';
 import { PlanError } from './errors.js';
 import type { InflationTable } from './inflation.js';
 import type { Id, Plan, RealEstate, YearMonth } from './model.js';
@@ -194,12 +194,15 @@ export interface PlanBenefit {
   claimAge: number;
 }
 
-/** A module-owned input the sensitivity analysis perturbs: `apply` returns a changed copy of the plan. */
+/** A module-owned input the sensitivity analysis perturbs: `apply` returns a changed copy of the plan. An input
+ *  whose figure partly lives in the location data (a default the plan does not hold) also gives `applyPacks`, a
+ *  changed copy of the packs for that one run; the plan and the household's own packs are never altered. */
 export interface ModuleSensitivityInput {
   group: 'coverage' | 'benefits';
   input: string;
   label: string;
   apply(plan: Plan, direction: 1 | -1): Plan;
+  applyPacks?(packs: Record<string, Pack>, direction: 1 | -1): Record<string, Pack>;
 }
 
 /** The module's part of the plan (Decision 94): what it owns under `Plan.modules[id]`, the closed schema that

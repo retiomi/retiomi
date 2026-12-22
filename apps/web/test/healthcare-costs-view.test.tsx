@@ -17,7 +17,7 @@ import { usPlan } from '@planner/engine';
 afterEach(cleanup);
 
 const RATE = { packId: 'us/ca', level: 'region' as const, path: 'healthcare.marketplace.plans[x].baseRate21', asOf: '2025-09-01', source: 'State exchange 2026 plan rates', sourceUrl: 'https://example.gov/rates.pdf' };
-const OOP = { packId: 'us', level: 'country' as const, path: 'healthcare.utilisation.rows[good]', asOf: '2026-08-28', source: 'National survey 2024 file', sourceUrl: 'https://example.gov/survey' };
+const OOP = { packId: 'us', level: 'country' as const, path: 'healthcare.typicalOop.rows[45-64].annualOop', asOf: '2026-08-28', source: 'National survey 2024 file', sourceUrl: 'https://example.gov/survey' };
 
 function rows(): HealthcareYear[] {
   return [

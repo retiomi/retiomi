@@ -5,7 +5,7 @@
 // through the store, and only the household's Accept click commits it. plan.commit is deliberately NOT a tool.
 
 import type { BudgetCategory, ClaimingExploration, DownturnExploration, DownturnRun, SpendDownExploration, SpendDownTarget, FourPercentBenchmark, StrategyComparison, ConversionComparison, ConversionGoal, ConversionLimit, ConversionOutcome, ConversionSearch, ConversionSearchFigures, Decision, DecisionKind, FillToBracketCard, ForecastBand, GoalKind, LeversResult, MonteCarloResult, Plan } from '@planner/engine';
-import { benefitPath, DEFAULT_SPEND_DOWN_GUARDRAIL, parseSegmentPath, retiredFieldProblem, toToday, withGuardrails, yearSpending } from '@planner/engine';
+import { benefitPath, DEFAULT_SPEND_DOWN_GUARDRAIL, parseSegmentPath, retiredFieldProblem, toToday, US_PATHS, withGuardrails, yearSpending } from '@planner/engine';
 import { ESTIMATORS, type Answers, type Estimate, type Question } from '@planner/estimators';
 import type { Resolver } from '@planner/packs';
 import { z } from 'zod';
@@ -15,7 +15,7 @@ import { formatPath, getAtPath, parsePath, setAtPath } from '../state/paths.js';
 import { withServedGoals } from '../state/goal-links.js';
 import { blockersOf } from '../state/card-dependencies.js';
 import { cardProblem } from '../state/plan-checks.js';
-import { repairPlan } from '../state/repair.js';
+import { PERSON_FIELDS, repairPlan } from '../state/repair.js';
 import { applyChanges, labelForPath, recordPlacement, type PlanStore, type SetPath } from '../state/store.js';
 import type { FactChange } from '../state/types.js';
 import { moneyToken, renderMoney } from './money.js';
@@ -25,7 +25,6 @@ import { verdictReadiness } from '../state/verdict.js';
 
 export const PACK_TEXT_CAP = 500;
 export const DECIDED_MESSAGE = 'that is a household decision; ask the household to revisit it in the Decisions panel';
-export const HEALTH_PROFILE_MESSAGE = 'the health profile is private: it is never read or written through the assistant; the healthcare interview collects it';
 
 /** The slice of the engine worker client the tools need; a fake stands in for tests. */
 export interface ToolEngine {
@@ -65,8 +64,6 @@ export interface ToolEffects {
   interview?: InterviewPrompt;
   handoff?: boolean;
   summary?: string;
-  /** A health interview ran: the loop redacts its payload from the transcript after the turn (criterion 8). */
-  redactEstimator?: string;
 }
 
 export interface ToolOutcome {
@@ -105,24 +102,6 @@ function planOf(ctx: ToolContext, planId: string | undefined): Plan {
   const p = ctx.store.getState().plans[id];
   if (!p) throw new Error(`no plan "${id}"; the active plan is "${ctx.activePlanId()}"`);
   return p;
-}
-
-/** Deep copy with every `healthProfile` key removed, whatever the depth. */
-export function withoutHealthProfile<T>(value: T): T {
-  if (Array.isArray(value)) return value.map((v) => withoutHealthProfile(v)) as unknown as T;
-  if (value && typeof value === 'object') {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      if (k === 'healthProfile') continue;
-      out[k] = withoutHealthProfile(v);
-    }
-    return out as T;
-  }
-  return value;
-}
-
-function touchesHealthProfile(path: string): boolean {
-  return parsePath(path).includes('healthProfile');
 }
 
 /**
@@ -188,13 +167,12 @@ const planRead = tool({
     const plan = planOf(ctx, input.planId);
     const values: Record<string, unknown> = {};
     for (const path of input.paths) {
-      if (touchesHealthProfile(path)) return fail(`${path}: ${HEALTH_PROFILE_MESSAGE}`);
       try {
         parsePath(path);
       } catch (e) {
         return fail(e instanceof Error ? e.message : String(e));
       }
-      values[path] = withoutHealthProfile(getAtPath(plan, path));
+      values[path] = getAtPath(plan, path);
     }
     return ok({ planId: plan.id, values });
   },
@@ -397,8 +375,34 @@ function unknownFieldProblem(path: string, value?: unknown): string | null {
   if (typeof top === 'string' && !(PLAN_FIELDS as readonly string[]).includes(top)) return planFieldMessage(path, top);
   const sub = t[1];
   if (top === 'household' && typeof sub === 'string' && !(HOUSEHOLD_FIELDS as readonly string[]).includes(sub)) return householdFieldMessage(path, sub);
+  // a person is held to the person's own fields, by the path into one and by the value written over one, over the
+  // people list or over the whole household
+  if (top === 'household' && sub === 'people') {
+    const field = t[3];
+    if (t.length >= 4 && !(PERSON_FIELDS as readonly string[]).includes(String(field))) return personFieldMessage(path, String(field));
+    if (t.length === 3) return personProblem(path, value);
+    if (t.length === 2) return peopleProblem(path, value);
+  }
+  if (t.length === 1 && top === 'household') return peopleProblem('household.people', (value as { people?: unknown } | null | undefined)?.people);
   return null;
 }
+
+function personProblem(path: string, person: unknown): string | null {
+  if (person === null || typeof person !== 'object' || Array.isArray(person)) return null;
+  const extra = Object.keys(person).find((k) => !(PERSON_FIELDS as readonly string[]).includes(k));
+  return extra === undefined ? null : personFieldMessage(path, extra);
+}
+
+function peopleProblem(path: string, people: unknown): string | null {
+  if (!Array.isArray(people)) return null;
+  for (const [i, person] of people.entries()) {
+    const problem = personProblem(`${path}[${i}]`, person);
+    if (problem) return problem;
+  }
+  return null;
+}
+
+const personFieldMessage = (path: string, key: string) => `${path}: a person has no field "${key}". A person's fields are ${PERSON_FIELDS.join(', ')}; care costs are under ${US_PATHS.careCosts} and the usual yearly figure is on a coverage row.`;
 
 const planFieldMessage = (path: string, key: string) => `${path}: the plan has no field "${key}". Its fields are ${PLAN_FIELDS.join(', ')}; an income stream is income[i], at the top level.`;
 const householdFieldMessage = (path: string, key: string) => `${path}: household has no field "${key}". Its fields are ${HOUSEHOLD_FIELDS.join(', ')}; an income stream is income[i] at the top level, and accounts, real estate and budget lines are top-level lists too.`;
@@ -413,7 +417,7 @@ const planPropose = tool({
     properties: {
       title: { type: 'string', description: 'Short card title, e.g. "Mortgage: $400,000 at 3%"' },
       changes: { type: 'array', minItems: 1, maxItems: 12, items: { type: 'object', properties: { path: { type: 'string' }, label: { type: 'string' }, value: {}, remove: { type: 'boolean' }, servesGoals: { type: 'array', items: { type: 'string' }, description: 'Ids of the goals this entry serves (see the goals block); the app adds the links on this card' } }, required: ['path'], additionalProperties: false } },
-      quote: { type: 'string', description: 'The words of the household this fact comes from, verbatim' },
+      quote: { type: 'string', description: 'The words of the household this fact comes from, verbatim. Never include the name of a condition, a drug or a treatment: quote only the words that give the cost.' },
       impact: { type: 'string', enum: ['low', 'high'] },
       planId: { type: 'string' },
     },
@@ -493,7 +497,6 @@ const planPropose = tool({
       } catch {
         // an unreadable path is reported below
       }
-      if (touchesHealthProfile(c.path)) return fail(`${c.path}: ${HEALTH_PROFILE_MESSAGE}`);
       // a field from the plan's earlier shape is not a plan field any more (Decision 94): judged on the parsed path,
       // so every spelling is the same path, and on the value, so a whole person or account cannot carry one in
       let retired: string | null;
@@ -521,9 +524,11 @@ const planPropose = tool({
         return fail(e instanceof Error ? e.message : String(e));
       }
       if (isDecidedPath(plan, c.path)) return fail(`${c.path}: ${DECIDED_MESSAGE}`);
-      changes.push({ path: c.path, label: c.label ?? labelForPath(c.path), old: getAtPath(staged, c.path), new: c.remove ? undefined : c.value });
+      // a whole person, the people list or the household keeps each saved health profile (issue 218)
+      const written = c.remove ? undefined : c.value;
+      changes.push({ path: c.path, label: c.label ?? labelForPath(c.path), old: getAtPath(staged, c.path), new: written });
       try {
-        staged = setAtPath(staged, c.path, c.remove ? undefined : c.value);
+        staged = setAtPath(staged, c.path, written);
       } catch {
         // the whole card is applied again below, where a path that cannot be written is reported
       }
@@ -676,7 +681,7 @@ function interviewOf(estimatorId: string) {
 
 const interviewStart = tool({
   name: 'interview.start',
-  description: `Start an estimator interview. The questions are shown to the household as a small form and also returned to you; ask them one at a time in plain words if the household prefers to talk. Estimators: ${Object.keys(ESTIMATORS).join(', ')}. For healthcare costs use healthcare-costs; healthcare-utilisation asks about conditions and starts only when the household asks for the detailed health questionnaire.`,
+  description: `Start an estimator interview. The questions are shown to the household as a small form and also returned to you; ask them one at a time in plain words if the household prefers to talk. Estimators: ${Object.keys(ESTIMATORS).join(', ')}. No estimator asks about health: care costs are dollars the household gives (rule 13).`,
   tiers: ['strong'],
   inputSchema: { type: 'object', properties: { estimatorId: { type: 'string', enum: Object.keys(ESTIMATORS) } }, required: ['estimatorId'], additionalProperties: false },
   schema: z.object({ estimatorId: z.string().min(1) }).strict(),
@@ -714,22 +719,26 @@ function runEstimate(estimatorId: string, answers: Answers, ctx: ToolContext, re
   } catch (err) {
     return fail(err instanceof Error ? err.message : String(err));
   }
-  const effects: ToolEffects = estimatorId === 'healthcare-utilisation' ? { redactEstimator: estimatorId } : {};
   // the estimate's figures are start-year dollars; give the model tokens so it never types them
   const y = ctx.startYear;
   const moneyTokens: Record<string, string> = {};
-  const figures: Record<string, unknown> = { low: estimate.low, expected: estimate.expected, high: estimate.high, oopMaxAnnual: (estimate.value as { oopMaxAnnual?: unknown } | null)?.oopMaxAnnual };
+  const figures: Record<string, unknown> = { low: estimate.low, expected: estimate.expected, high: estimate.high };
   for (const [k, v] of Object.entries(figures)) if (typeof v === 'number') moneyTokens[k] = moneyToken(v, v, y);
-  return ok({ complete: true, estimatorId, estimate, moneyTokens }, effects);
+  return ok({ complete: true, estimatorId, estimate, moneyTokens });
 }
+
+/** What interview.answer and estimate.run both take: an estimator and its answers. */
+const ESTIMATE_INPUT = {
+  inputSchema: { type: 'object', properties: { estimatorId: { type: 'string' }, answers: { type: 'object', additionalProperties: true } }, required: ['estimatorId', 'answers'], additionalProperties: false },
+  schema: z.object({ estimatorId: z.string().min(1), answers: answersSchema }).strict(),
+};
 
 const interviewAnswer = tool({
   name: 'interview.answer',
   description:
-    'Hand the answers gathered so far to the estimator. When answers are missing it returns the questions still open; when complete it runs the rules and returns the estimate with its band, confidence, notes and basis rows. Then propose the resulting values as cards (budget lines, an itinerary, a health segment\'s band), never retype them; healthcare-costs returns ready-made changes for the person\'s segments: propose them on one card as returned.',
+    'Hand the answers gathered so far to the estimator. When answers are missing it returns the questions still open; when complete it runs the rules and returns the estimate with its band, confidence, notes and basis rows. Then propose the resulting values as cards (budget lines, an itinerary), never retype them.',
   tiers: ['strong'],
-  inputSchema: { type: 'object', properties: { estimatorId: { type: 'string' }, answers: { type: 'object', additionalProperties: true } }, required: ['estimatorId', 'answers'], additionalProperties: false },
-  schema: z.object({ estimatorId: z.string().min(1), answers: answersSchema }).strict(),
+  ...ESTIMATE_INPUT,
   run(input, ctx) {
     return runEstimate(input.estimatorId, input.answers, ctx, false);
   },
@@ -739,8 +748,7 @@ const estimateRun = tool({
   name: 'estimate.run',
   description: 'Run an estimator in one step when every answer is already known. Fails naming the missing answers otherwise.',
   tiers: ['strong'],
-  inputSchema: { type: 'object', properties: { estimatorId: { type: 'string' }, answers: { type: 'object', additionalProperties: true } }, required: ['estimatorId', 'answers'], additionalProperties: false },
-  schema: z.object({ estimatorId: z.string().min(1), answers: answersSchema }).strict(),
+  ...ESTIMATE_INPUT,
   run(input, ctx) {
     return runEstimate(input.estimatorId, input.answers, ctx, true);
   },

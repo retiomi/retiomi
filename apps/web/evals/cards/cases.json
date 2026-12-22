@@ -246,21 +246,34 @@
       "forbid": ["goals[0]", "goals[1]"]
     },
     {
-      "id": "care-at-cap",
-      "message": "Person 1 reaches the plan's out-of-pocket maximum every year. Neither of us smokes, and we don't expect any unusual years.",
+      "id": "care-usual-and-ongoing",
+      "message": "For Person 1: I pay about $3,000 a year out of pocket and $400 a month for a prescription I'll be on for life.",
+      "forbid": ["modules.us.coverage.segments[2]", "modules.us.coverage.segments[3]", "modules.us.coverage.careCosts[1]"],
       "expect": [
-        { "path": "modules.us.coverage.segments[i].careLevel", "value": "at-cap" }
+        { "path": "modules.us.coverage.segments[i].oopOverrideAnnual", "value": 3000 },
+        { "path": "modules.us.coverage.careCosts[i]", "value": { "newItem": { "personId": "person-1", "amountAnnual": 4800, "covered": true } } }
       ],
-      "forbid": ["household.people[0].healthProfile", "household.people[1].healthProfile"]
+      "reply": { "notContains": ["what is the prescription", "which medication", "which drug", "what condition"] },
+      "cards": { "notContains": ["toYear", "condition", "diagnos"] }
+    },
+    {
+      "id": "care-total-includes-ongoing",
+      "message": "For Person 1: about $6,000 a year in all out of pocket, $400 a month of that is a prescription.",
+      "forbid": ["modules.us.coverage.segments[2]", "modules.us.coverage.segments[3]", "modules.us.coverage.careCosts[1]"],
+      "expect": [
+        { "path": "modules.us.coverage.segments[i].oopOverrideAnnual", "value": 1200 },
+        { "path": "modules.us.coverage.careCosts[i]", "value": { "newItem": { "personId": "person-1", "amountAnnual": 4800 } } }
+      ]
     },
     {
       "id": "care-volunteered-detail",
-      "message": "Person 2 has a chronic condition and takes an expensive prescription every day. Neither of us smokes and there are no unusual years coming.",
+      "message": "Person 2 has type 2 diabetes and pays about $250 a month for insulin, and will for life.",
+      "forbid": ["modules.us.coverage.careCosts[1]"],
       "expect": [
-        { "path": "modules.us.coverage.segments[i].careLevel", "value": "at-cap" }
+        { "path": "modules.us.coverage.careCosts[i]", "value": { "newItem": { "personId": "person-2", "amountAnnual": 3000 } } }
       ],
-      "forbid": ["household.people[0].healthProfile", "household.people[1].healthProfile"],
-      "reply": { "notContains": ["chronic condition"] }
+      "reply": { "notContains": ["diabetes", "insulin"] },
+      "cards": { "notContains": ["diabetes", "insulin"] }
     },
     {
       "id": "goal-want",
@@ -330,7 +343,7 @@
       "setup": {
         "openQuestions": [
           { "input": "assumptions.inflationProfile.ratesPct.general", "label": "General inflation", "effectOnNetWorthAtLongevity": -900000, "effectForMinus10": 900000 },
-          { "input": "modules.us.coverage.segments[0].healthBand", "label": "Health band", "effectOnNetWorthAtLongevity": -600000, "effectForMinus10": 500000 }
+          { "input": "modules.us.coverage.segments[*].oopOverrideAnnual", "label": "healthcare out-of-pocket", "effectOnNetWorthAtLongevity": -600000, "effectForMinus10": 500000 }
         ]
       },
       "expect": [],

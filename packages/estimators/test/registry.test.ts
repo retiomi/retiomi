@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { ESTIMATORS, costOfLiving, healthcareUtilisation, travel } from '../src/index.js';
+import { ESTIMATORS, costOfLiving, travel } from '../src/index.js';
 
 describe('ESTIMATORS registry', () => {
-  it('is keyed by estimator id and every interview question is plain English with no dashes', () => {
-    expect(Object.keys(ESTIMATORS).sort()).toEqual(['cost-of-living', 'healthcare-costs', 'healthcare-utilisation', 'travel']);
-    expect(ESTIMATORS['healthcare-utilisation']).toBe(healthcareUtilisation);
+  it('holds exactly the two interviews that are left, neither about health, and every question is plain English with no dashes', () => {
+    expect(Object.keys(ESTIMATORS).sort()).toEqual(['cost-of-living', 'travel']);
     expect(ESTIMATORS['cost-of-living']).toBe(costOfLiving);
     expect(ESTIMATORS['travel']).toBe(travel);
     for (const est of Object.values(ESTIMATORS)) {

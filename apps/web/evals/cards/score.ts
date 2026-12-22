@@ -51,6 +51,10 @@ export interface CardsCase {
   sameCard?: string[][];
   cardCount?: { min?: number; max?: number };
   reply?: { contains?: string[]; notContains?: string[] };
+  /** Words no card may carry: in its title, in the household words it keeps as its quote, in a path it changes, in
+   *  a change's label or in a value it proposes (a diagnosis the household volunteered; an end year proposed as a
+   *  change of its own). Line breaks are removed first, so a word broken across lines still counts. */
+  cards?: { notContains?: string[] };
   /** State the turn starts with besides the example household. */
   setup?: { openQuestions?: OpenQuestionSetup[]; plan?: 'empty' };
   /** Open question inputs that must be answered (question.keepDefault) after the turn. */
@@ -71,12 +75,16 @@ export interface CardsSuite {
 
 export interface ScoredChange {
   path: string;
+  /** The change's own display label, when the proposal gave one. */
+  label?: string;
   old: unknown;
   new: unknown;
 }
 
 export interface ScoredCard {
   title: string;
+  /** The household words the card keeps and shows back ("You said: ..."); absent on a card that keeps none. */
+  quote?: string;
   planId: string;
   changes: ScoredChange[];
 }
@@ -364,6 +372,9 @@ export function scoreCase(c: CardsCase, input: ScoreInput): Score {
   const lower = input.reply.toLowerCase();
   for (const t of c.reply?.contains ?? []) if (!lower.includes(t.toLowerCase())) failures.push(`reply: expected it to mention "${t}"`);
   for (const t of c.reply?.notContains ?? []) if (lower.includes(t.toLowerCase())) failures.push(`reply: expected it not to mention "${t}"`);
+
+  const carried = input.cards.map((card) => `${card.title} ${card.quote ?? ''} ${JSON.stringify(card.changes.map((ch) => [ch.path, ch.label ?? '', ch.new]))}`.replace(/\\[nr]|[\n\r]/g, '').toLowerCase());
+  for (const t of c.cards?.notContains ?? []) if (carried.some((text) => text.includes(t.toLowerCase()))) failures.push(`cards: expected no card to carry "${t}"`);
 
   return { pass: failures.length === 0, failures };
 }

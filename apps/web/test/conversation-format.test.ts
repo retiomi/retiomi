@@ -27,6 +27,21 @@ describe('fieldForPath', () => {
 });
 
 describe('formatPathValue', () => {
+  it('a whole ongoing care cost reads as the form\'s summary, so the card shows the amount and the years (issue 236)', () => {
+    const entry = { id: 'care-1', personId: 'person-1', label: 'Ongoing prescription', amountAnnual: 4_800, fromYear: 2026, growth: 'healthcare', covered: true };
+    const words = formatPathValue('modules.us.coverage.careCosts[0]', entry, plan, p);
+    expect(words).toContain('Ongoing prescription');
+    expect(words).toContain('$4,800 a year');
+    expect(words).toContain('from 2026');
+    expect(formatPathValue('modules.us.coverage.careCosts[0]', { ...entry, toYear: 2030 }, plan, p)).toContain('2026 to 2030');
+    // the same entry arriving as the whole list reads the same way (Codex round 4)
+    const list = formatPathValue('modules.us.coverage.careCosts', [{ ...entry, toYear: 2030 }, { ...entry, id: 'care-2', label: 'Home help', amountAnnual: 12_000 }], plan, p);
+    for (const part of ['Ongoing prescription', '$4,800 a year', '2026 to 2030', 'Home help', '$12,000 a year', 'from 2026']) expect(list).toContain(part);
+    expect(list).toBe(`${formatPathValue('modules.us.coverage.careCosts[0]', { ...entry, toYear: 2030 }, plan, p)}; ${formatPathValue('modules.us.coverage.careCosts[1]', { ...entry, id: 'care-2', label: 'Home help', amountAnnual: 12_000 }, plan, p)}`);
+    // a part-formed entry (no amount yet) still reads as its label, never as "NaN"
+    expect(formatPathValue('modules.us.coverage.careCosts[0]', { label: 'Ongoing prescription' }, plan, p)).toBe('Ongoing prescription');
+  });
+
   it('formats by the field kind', () => {
     expect(formatPathValue('household.people[0].birth', { year: 1969, month: 3 }, plan, p)).toBe('Mar 1969');
     expect(formatPathValue('realEstate[0].mortgage.balance', 400_000, plan, p)).toBe('$400,000');

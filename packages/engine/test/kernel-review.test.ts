@@ -309,7 +309,7 @@ describe('the premium credit is priced on the income the year ends with (Decisio
     p.income = [];
     p.budget[0]!.amount = 2_500;
     usPlan(p).accountRules = [{ accountId: 'ira', penaltyExempt: true }];
-    usPlan(p).coverage = { segments: [{ personId: 'person-1', fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver', healthBand: 'good' }, { personId: 'person-1', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', healthBand: 'good' }], assumeEnhancedCreditsExtended: false };
+    usPlan(p).coverage = { segments: [{ personId: 'person-1', fromAge: 0, toAge: 64, coverage: 'marketplace', tier: 'silver', oopOverrideAnnual: 1_440 }, { personId: 'person-1', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', oopOverrideAnnual: 1_440 }], assumeEnhancedCreditsExtended: false };
     const proj = run(p);
     const row = proj.healthcare.find((h) => h.year === 2026 && h.coverage === 'marketplace')!;
     expect(row.credit).toBeGreaterThan(0);
@@ -381,7 +381,7 @@ describe('the first Medicare income estimate uses the income as paid (Decision 9
     const p = simpleHousehold(95);
     p.household.people[0]!.birth = { year: 1956, month: 1 };
     p.income = [{ id: 'pension', label: 'pension', ownerId: 'person-1', kind: 'pension', amountPerYear: amount, from: { year: from, month: 1 }, to: null, colaCategory: 'none', colaFixedPct: cola, taxable: true }];
-    usPlan(p).coverage = { segments: [{ personId: 'person-1', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', healthBand: 'good' }], assumeEnhancedCreditsExtended: false };
+    usPlan(p).coverage = { segments: [{ personId: 'person-1', fromAge: 65, toAge: 130, coverage: 'medicare', medigapLetter: 'G', oopOverrideAnnual: 1_440 }], assumeEnhancedCreditsExtended: false };
     return p;
   };
   it('a pension that has grown since it started is priced like the same amount starting now', () => {

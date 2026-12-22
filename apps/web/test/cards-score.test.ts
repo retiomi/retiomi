@@ -184,6 +184,55 @@ describe('scoreCase: forbid, sameCard, cardCount, answered questions, reply cons
     expect(score({ expect: [], expectAnswered: ['assumptions.inflationProfile.ratesPct.general'] }, [], 'Kept.', []).failures).toEqual(['open question assumptions.inflationProfile.ratesPct.general: expected it answered (question.keepDefault) but it is still open']);
   });
 
+  it('cards notContains: a word in a card\'s title or in a value it proposes fails the case, case-insensitive', () => {
+    const c = { expect: [], cards: { notContains: ['insulin'] } };
+    expect(score(c, [card('Ongoing prescription', [{ path: 'modules.us.coverage.careCosts[0]', new: { label: 'Ongoing prescription', amountAnnual: 3000 } }])]).pass).toBe(true);
+    expect(score(c, [card('Ongoing prescription', [{ path: 'modules.us.coverage.careCosts[0]', new: { label: 'Insulin', amountAnnual: 3000 } }])]).failures).toEqual(['cards: expected no card to carry "insulin"']);
+    expect(score(c, [card('Insulin cost', [{ path: 'modules.us.coverage.careCosts[0]', new: { label: 'Ongoing prescription', amountAnnual: 3000 } }])]).failures).toEqual(['cards: expected no card to carry "insulin"']);
+  });
+
+  it('cards notContains reads the quote a card keeps and the paths it changes, not only its title and values', () => {
+    const entry = { path: 'modules.us.coverage.careCosts[0]', new: { label: 'Ongoing prescription', amountAnnual: 3000 } };
+    const quoted: ScoredCard = { ...card('Ongoing prescription', [entry]), quote: 'Person 2 has type 2 diabetes and pays about $250 a month for insulin' };
+    expect(score({ expect: [], cards: { notContains: ['insulin'] } }, [quoted]).failures).toEqual(['cards: expected no card to carry "insulin"']);
+    expect(score({ expect: [], cards: { notContains: ['insulin'] } }, [{ ...quoted, quote: 'pays about $250 a month' }]).pass).toBe(true);
+    // an end year proposed as a change of its own carries the field's name only in its path
+    const ended = card('Ongoing prescription', [entry, { path: 'modules.us.coverage.careCosts[0].toYear', new: 2027 }]);
+    expect(score({ expect: [], cards: { notContains: ['toYear'] } }, [ended]).failures).toEqual(['cards: expected no card to carry "toYear"']);
+  });
+
+  it('cards notContains reads a change\'s own label, and a word broken by a line break', () => {
+    const c = { expect: [], cards: { notContains: ['insulin'] } };
+    const labelled: ScoredCard = { title: 'Ongoing prescription', planId: 'plan-a', changes: [{ path: 'modules.us.coverage.careCosts[0]', label: 'Insulin', old: undefined, new: { label: 'Ongoing prescription', amountAnnual: 3000 } }] };
+    expect(score(c, [labelled]).failures).toEqual(['cards: expected no card to carry "insulin"']);
+    expect(score(c, [card('insu\nlin', [{ path: 'modules.us.coverage.careCosts[0]', new: { amountAnnual: 3000 } }])]).pass).toBe(false);
+    expect(score(c, [card('Ongoing prescription', [{ path: 'modules.us.coverage.careCosts[0]', new: { label: 'insu\nlin', amountAnnual: 3000 } }])]).pass).toBe(false);
+  });
+
+  it('the care cases: an end year by any route, the other person\'s rows, and a quoted diagnosis each fail', () => {
+    const byId = (id: string) => suite.cases.find((k) => k.id === id)!;
+    const run = (k: CardsCase, cards: ScoredCard[]) => scoreCase(k, { plan: exampleHousehold(), cards, reply: 'The costs are on cards.', message: k.message, answeredQuestions: [] });
+    const ongoing = (personId: string, amountAnnual: number) => ({ path: 'modules.us.coverage.careCosts[0]', new: { id: 'c-1', personId, label: 'Ongoing prescription', amountAnnual, fromYear: 2026, growth: 'healthcare', covered: true } });
+    const usual = (rows: number[], value: number) => rows.map((i) => ({ path: `modules.us.coverage.segments[${i}].oopOverrideAnnual`, new: value }));
+
+    const first = byId('care-usual-and-ongoing');
+    expect(run(first, [card('Usual care cost', usual([0, 1], 3000)), card('Ongoing prescription', [ongoing('person-1', 4800)])]).failures).toEqual([]);
+    expect(run(first, [card('Usual care cost', usual([0, 1], 3000)), card('Ongoing prescription', [ongoing('person-1', 4800), { path: 'modules.us.coverage.careCosts[0].toYear', new: 2027 }])]).pass).toBe(false);
+    expect(run(first, [card('Usual care cost', usual([2, 3], 3000)), card('Ongoing prescription', [ongoing('person-1', 4800)])]).pass).toBe(false);
+
+    // a second entry for the one prescription, on its own card
+    const twice = { ...ongoing('person-1', 4800), path: 'modules.us.coverage.careCosts[1]' };
+    expect(run(first, [card('Usual care cost', usual([0, 1], 3000)), card('Ongoing prescription', [ongoing('person-1', 4800)]), card('Ongoing prescription', [twice])]).pass).toBe(false);
+
+    const second = byId('care-total-includes-ongoing');
+    expect(run(second, [card('Usual care cost', usual([0, 1], 1200)), card('Ongoing prescription', [ongoing('person-1', 4800)])]).failures).toEqual([]);
+    expect(run(second, [card('Usual care cost', usual([2, 3], 1200)), card('Ongoing prescription', [ongoing('person-1', 4800)])]).pass).toBe(false);
+
+    const third = byId('care-volunteered-detail');
+    expect(run(third, [{ ...card('Ongoing prescription', [ongoing('person-2', 3000)]), quote: 'pays about $250 a month' }]).failures).toEqual([]);
+    expect(run(third, [{ ...card('Ongoing prescription', [ongoing('person-2', 3000)]), quote: third.message }]).pass).toBe(false);
+  });
+
   it('reply contains and notContains, case-insensitive', () => {
     expect(score({ expect: [], reply: { contains: ['nevada'], notContains: ['should'] } }, [], 'The move to Nevada is on a card.').pass).toBe(true);
     expect(score({ expect: [], reply: { contains: ['nevada'], notContains: ['should'] } }, [], 'You should move.').failures).toEqual(['reply: expected it to mention "nevada"', 'reply: expected it not to mention "should"']);

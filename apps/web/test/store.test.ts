@@ -8,6 +8,7 @@ import { fixturePacks } from '../../../packages/engine/test/fixtures/packs.js';
 import { executeTool } from '../src/assistant/tools.js';
 import { waitsOn } from '../src/state/card-dependencies.js';
 import { toolContext } from './assistant-harness.js';
+import { planSummary } from '../src/assistant/prompt.js';
 import { Session } from '../src/storage/session.js';
 import { makeStore } from './helpers.js';
 
@@ -269,6 +270,58 @@ describe('session: a household saved by an earlier version', () => {
     expect(toStored(state).version).toBe(2);
   });
 
+  // Healthcare by expense, section H5 (criterion 14): a field a person does not have never reaches the plan in
+  // memory, the saved plan or the next prompt, from an imported file or from a pending card accepted after it.
+  describe('a file whose person carries a field the plan does not have', () => {
+    const EXTRA: Record<string, unknown> = { mood: 'calm', ['health' + 'Profile']: { conditions: ['asthma'] } };
+    const gone = (text: string) => !text.includes('calm') && !text.includes('asthma') && !text.includes('mood') && !text.includes('health' + 'Profile');
+    /** A current-version file whose plan has the extra fields on a person, and a pending card that writes them again. */
+    async function fileWithExtra(): Promise<Uint8Array> {
+      const adapter = new MemoryStore();
+      const state = JSON.parse(JSON.stringify(initialState(exampleHousehold()))) as { plans: Record<string, { household: { people: Record<string, unknown>[] } }>; pendingCards: unknown[] };
+      Object.assign(state.plans['plan-a']!.household.people[0]!, structuredClone(EXTRA));
+      const person = { ...state.plans['plan-a']!.household.people[1]!, ...structuredClone(EXTRA), label: 'Renamed by the card' };
+      state.pendingCards.push({ id: 'card-old', planId: 'plan-a', title: 'Rename', changes: [{ path: 'household.people[1]', label: 'person', old: state.plans['plan-a']!.household.people[1], new: person }], source: { kind: 'form' }, impact: 'low', status: 'pending', proposedOn: '2026-11-01T10:00:00.000Z' });
+      await Vault.open<unknown>(adapter, { ...FAST, schemaVersion: 2 }).create(PASS, { version: 2, state });
+      return adapter.export();
+    }
+    const saved = async (adapter: MemoryStore): Promise<string> => {
+      const vault = Vault.open<unknown>(adapter, { ...FAST, schemaVersion: 2 });
+      await vault.unlock(PASS);
+      return JSON.stringify((vault.get() as { state: { plans: unknown } }).state.plans);
+    };
+
+    it('the imported plan does not have it in memory, in what is saved, or in the next prompt', async () => {
+      const adapter = new MemoryStore();
+      const s = session(adapter);
+      await s.boot();
+      await s.createNew(PASS, exampleHousehold());
+      await s.importFile(await fileWithExtra(), PASS);
+      const plan = s.currentState()!.plans['plan-a']!;
+      expect(gone(JSON.stringify(plan))).toBe(true);
+      expect(gone(planSummary(plan))).toBe(true);
+      s.store!.edit('plan-a', 'Rename', [s.store!.changeFor('plan-a', 'name', 'name', 'Renamed')]);
+      await s.flushWrites();
+      expect(gone(await saved(adapter))).toBe(true);
+    });
+
+    it('accepting the pending card that carries it writes the card\'s listed fields and not the field', async () => {
+      const adapter = new MemoryStore();
+      const s = session(adapter);
+      await s.boot();
+      await s.createNew(PASS, exampleHousehold());
+      await s.importFile(await fileWithExtra(), PASS);
+      expect(s.currentState()!.pendingCards.map((c) => c.id)).toEqual(['card-old']);
+      s.store!.commit('card-old');
+      const plan = s.currentState()!.plans['plan-a']!;
+      expect(plan.household.people[1]!.label).toBe('Renamed by the card');
+      expect(gone(JSON.stringify(plan))).toBe(true);
+      expect(gone(planSummary(plan))).toBe(true);
+      await s.flushWrites();
+      expect(gone(await saved(adapter))).toBe(true);
+    });
+  });
+
   for (const [version, words] of [[1, /made by an earlier version of the planner and cannot be read/], [3, /a version of the planner this one does not know and cannot be read/]] as const) {
     it(`a stored household of version ${version} does not open and its bytes are unchanged`, async () => {
       const { adapter, bytes } = await recordOf(version);
@@ -458,7 +511,7 @@ describe('store: Accept judges each card (Decision 96, criterion 60)', () => {
 
   it('review round 2: removing coverage segment 0 and changing segment 1 on one card is refused', async () => {
     const store = checkedStore();
-    const r = await executeTool('plan.propose', { title: 'Coverage', quote: 'q', changes: [{ path: `${US_PATHS.segments}[0]`, remove: true }, { path: `${US_PATHS.segments}[1].healthBand`, value: 'managed' }] }, toolContext(store), 'strong');
+    const r = await executeTool('plan.propose', { title: 'Coverage', quote: 'q', changes: [{ path: `${US_PATHS.segments}[0]`, remove: true }, { path: `${US_PATHS.segments}[1].oopOverrideAnnual`, value: 2_000 }] }, toolContext(store), 'strong');
     expect(r.isError).toBe(true);
     expect(r.content).toMatch(/already removes an entry/);
   });
@@ -478,7 +531,7 @@ describe('store: Accept judges each card (Decision 96, criterion 60)', () => {
   it('review round 1: a new entry without an id never overwrites one a form added since', async () => {
     const store = checkedStore();
     const n = usPlan(planOf(store)).coverage.segments.length;
-    const seg = { personId: 'person-1', fromAge: 100, toAge: 110, coverage: 'employer', employerPremiumMonthly: 100, healthBand: 'good' };
+    const seg = { personId: 'person-1', fromAge: 100, toAge: 110, coverage: 'employer', employerPremiumMonthly: 100 };
     const c = await propose(store, 'Segment', [{ path: `${US_PATHS.segments}[${n}]`, value: seg }]);
     const other = { ...seg, personId: 'person-2', employerPremiumMonthly: 999 };
     formEdit(store, `${US_PATHS.segments}[${n}]`, other);

@@ -8,7 +8,7 @@
 // - The 65+ surcharge lookback before the start year uses the start year's MAGI (or, in the start year itself,
 //   the year's stream income), because nothing earlier is known to the engine.
 
-import type { FilingStatus, HealthBand, HealthcareFile, MedicaidFact, PropertyTaxRule, Resolver, SocialInsuranceRules, SubsidyLaw, TaxYear, TaxesFile } from '@planner/packs';
+import type { FilingStatus, HealthcareFile, MedicaidFact, PropertyTaxRule, Resolver, SocialInsuranceRules, SubsidyLaw, TaxYear, TaxesFile } from '@planner/packs';
 import type { ContributionView, ConversionEffect, CountryModule, LawContribution, CountryRun, CountrySetup, CountryTax, CountryYear, HealthcarePlanYear, YearIncome, YearView } from '../../country.js';
 import { HealthcareRuleError, PlanError } from '../../errors.js';
 import { compound } from '../../inflation.js';
@@ -17,7 +17,7 @@ import type { HealthcareYear, Milestone } from '../../output.js';
 import { ageAtYearStart, ageInMonths } from '../../time.js';
 import { requiredDistribution, rmdStartAge } from './account-rules.js';
 import { benefitsForMonth, entitlement, type BenefitEntitlement } from './benefits.js';
-import { BAND_RANK, BAND_UPPER_LINE, expectedOutOfPocket, netMonthlyAt, marketplaceFor, marketplaceYear, medicareCareCap, medicareYear, type CoveredPerson, type MarketplaceYearResult } from './healthcare.js';
+import { BAND_RANK, BAND_UPPER_LINE, typicalCareCost, netMonthlyAt, marketplaceFor, marketplaceYear, medicareCareCap, medicareYear, type CoveredPerson, type MarketplaceYearResult } from './healthcare.js';
 import { isPenaltyExempt, usCountryPlan, usPlan, US_MODULE_ID, US_PATHS, type HealthSegment } from './plan.js';
 import { primaryHomeGainExclusion, propertyTaxAnnual } from './real-estate.js';
 import { soloPlanAmounts } from './solo-401k.js';
@@ -189,7 +189,7 @@ function setup({ plan, resolver, inflation, startYear, deathYear, sink }: Countr
         const own = s.locationId ?? homeNow;
         const elsewhere = own !== first;
         if (elsewhere) sink.warn(`healthcare: ${p.id}'s marketplace coverage names ${own} but the household is priced in ${first}, the first member's location, on ${mpFirst}'s plan; two rating areas in one year are not modelled`);
-        covered.push({ personId: p.id, ratingAge: ageAtYearStart(p.birth, view.year), tobacco: s.tobacco === true, planId: elsewhere ? undefined : s.planId, tier: elsewhere ? undefined : s.tier });
+        covered.push({ personId: p.id, ratingAge: ageAtYearStart(p.birth, view.year), planId: elsewhere ? undefined : s.planId, tier: elsewhere ? undefined : s.tier });
       }
     });
 
@@ -239,8 +239,19 @@ function setup({ plan, resolver, inflation, startYear, deathYear, sink }: Countr
     people.forEach((p, i) => {
       if (!view.alive[i]) return;
       const s = segs[i];
+      // the ongoing care costs this person pays this year, each grown from the start year by its own category
+      const ongoing = (us.coverage.careCosts ?? [])
+        .filter((c) => c.personId === p.id && c.fromYear <= view.year && (c.toYear === undefined || c.toYear >= view.year))
+        .map((c) => ({ covered: c.covered, amount: c.amountAnnual * (c.growth === 'healthcare' ? startFactor : c.growth === 'general' ? gf(startYear) : 1) }));
+      const ongoingBasis: HealthcareYear['basis'] = ongoing.map(() => ({ packId: 'household', level: 'override', path: 'healthcare.careCosts', asOf: '', source: 'Your own figure' }));
+      const sum = (which: (c: (typeof ongoing)[number]) => boolean) => ongoing.filter(which).reduce((t, c) => t + c.amount, 0);
       if (!s) {
         if (us.coverage.segments.some((x) => x.personId === p.id)) sink.warn(`healthcare: ${p.id} has no coverage segment at age ${view.ages[i]} (${view.year}); priced as none`);
+        if (ongoing.length === 0) return;
+        // no cover is known for the year, so there is no usual cost and no maximum: every ongoing cost is charged in full
+        oop[i] = sum(() => true);
+        for (const b of ongoingBasis) sink.basis(b);
+        rows.push({ year: view.year, personId: p.id, coverage: 'none', grossPremium: 0, credit: 0, netPremium: 0, outOfPocket: oop[i] as number, surcharge: 0, basis: ongoingBasis });
         return;
       }
       const loc = s.locationId ?? homeNow;
@@ -319,31 +330,29 @@ function setup({ plan, resolver, inflation, startYear, deathYear, sink }: Countr
         net = s.premiumOverrideMonthly * startFactor;
         rowBasis.push({ packId: 'household', level: 'override', path: 'healthcare.segments.premiumOverrideMonthly', asOf: '', source: 'Your own figure' });
       }
-      let outOfPocket = 0;
-      // Decision 59: an at-cap person, or a year the household expects heavy care, pays the coverage's cap
-      const atCap = s.coverage !== 'none' && (s.careLevel === 'at-cap' || (s.capYears ?? []).includes(view.year));
-      const bandOop = (band: HealthBand, which: 'expected' | 'high') => {
-        const util = resolver.require<NonNullable<HealthcareFile['utilisation']>>(loc, 'healthcare.utilisation');
-        const row = util.value.rows.find((r) => r.band === band);
-        if (!row) throw new HealthcareRuleError(`healthcare.utilisation.rows has no "${band}" band`);
-        const idx = resolver.require<number>(loc, 'prices.healthcareOop');
-        sink.basis(idx.basis);
-        rowBasis.push({ ...util.basis, path: `healthcare.utilisation.rows[${band}]${which === 'high' ? '.annualOopHigh' : ''}`, asOf: row.annualOopExpected.asOf, source: row.annualOopExpected.source, sourceUrl: row.annualOopExpected.sourceUrl });
-        return expectedOutOfPocket(which === 'high' ? row.annualOopHigh : row.annualOopExpected.value, idx.value, startFactor, oopMax);
+      // The default for a household that gives no figure: the typical out-of-pocket for the person's age group, at
+      // the location's care price index. A person younger than the first group uses the first group.
+      const typicalOop = (): number => {
+        const t = typicalCareCost(resolver, loc, view.ages[i] as number);
+        sink.basis(t.index);
+        rowBasis.push({ ...t.table, path: `healthcare.typicalOop.rows[${t.row.ageFrom}-${t.row.ageTo}]`, asOf: t.row.annualOop.asOf, source: t.row.annualOop.source, sourceUrl: t.row.annualOop.sourceUrl });
+        return t.annual * startFactor;
       };
+      // The usual cost of an ordinary year, before the cap rule.
+      let usual = 0;
       if (medicaidPerson) {
-        outOfPocket = 0;
-      } else if (atCap && oopMax !== null) {
-        outOfPocket = oopMax;
-      } else if (atCap) {
-        sink.warn(`healthcare: ${p.id}'s ${s.coverage} cover has no out-of-pocket cap in the packs or the plan, so a year at the cap is priced at the complex band's high end; give the plan's maximum to price it exactly`);
-        outOfPocket = bandOop('complex', 'high');
+        usual = 0;
       } else if (s.oopOverrideAnnual !== undefined) {
-        outOfPocket = s.oopOverrideAnnual * startFactor;
+        usual = s.oopOverrideAnnual * startFactor;
         rowBasis.push({ packId: 'household', level: 'override', path: 'healthcare.segments.oopOverrideAnnual', asOf: '', source: 'Your own figure' });
-      } else if (s.coverage !== 'none') {
-        outOfPocket = bandOop(s.healthBand ?? 'good', 'expected');
+      } else {
+        usual = typicalOop();
       }
+      // The cap rule: the usual cost and the covered ongoing costs stop at the cover's maximum; what insurance does
+      // not cover is added in full. On Medicaid the covered costs are zero, as the usual cost is.
+      const inCover = usual + (medicaidPerson ? 0 : sum((c) => c.covered));
+      const outOfPocket = (oopMax === null ? inCover : Math.min(oopMax, inCover)) + sum((c) => !c.covered);
+      rowBasis.push(...ongoingBasis);
       premiums[i] = net;
       oop[i] = outOfPocket;
       for (const b of rowBasis) sink.basis(b);

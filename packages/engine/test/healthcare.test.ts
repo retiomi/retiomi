@@ -28,8 +28,8 @@ function mp(magi: number | null, extra: Partial<Parameters<typeof marketplaceYea
     subsidy: subsidy.value,
     ratingAreaId: 'us-ca-8',
     persons: [
-      { personId: 'person-1', ratingAge: 56, tobacco: false },
-      { personId: 'person-2', ratingAge: 54, tobacco: false },
+      { personId: 'person-1', ratingAge: 56 },
+      { personId: 'person-2', ratingAge: 54 },
     ],
     tier: 'silver',
     householdSize: 2,
@@ -69,9 +69,9 @@ describe('marketplace premium calculator (criterion 6)', () => {
     expect(Math.round(r.creditMonthly)).toBe(1710);
   });
 
-  it('tobacco factor and a named plan change the gross; the credit still follows the benchmark', () => {
-    const t = mp(60_000, { persons: [{ personId: 'person-1', ratingAge: 56, tobacco: true }, { personId: 'person-2', ratingAge: 54, tobacco: false }] });
-    expect(t.grossMonthly).toBeCloseTo(420 * AGE56 * 1.2 + 420 * AGE54, 6);
+  it('the plan surcharge factor is never applied, and a named plan changes the gross; the credit still follows the benchmark', () => {
+    // the fixture benchmark plan publishes a surcharge factor of 1.2; every person is priced at the standard rate
+    expect(mp(60_000).grossMonthly).toBeCloseTo(420 * (AGE56 + AGE54), 6);
     const gold = mp(60_000, { planId: 'fx-gold-1', tier: undefined });
     expect(gold.grossMonthly).toBeCloseTo(520 * (AGE56 + AGE54), 6);
     const silverCredit = mp(60_000).creditMonthly;
@@ -283,7 +283,7 @@ describe('supplemental rates by place (Decision 58)', () => {
   });
 });
 
-describe('care priced from its shape (Decision 59)', () => {
+describe('care stops at the maximum of the cover (Decision 59)', () => {
   const src = (value: number) => ({ value, source: 'program table', sourceUrl: 'https://example.gov/t', asOf: '2026-01-01', licence: 'public-domain-us-gov' as const });
   const run = (plan: Plan, p = fixturePacks()) => runProjection(plan, p, { band: 'expected', startYear: 2026 });
   const capPacks = () => {
@@ -293,49 +293,43 @@ describe('care priced from its shape (Decision 59)', () => {
     return p;
   };
 
-  it('an at-cap person pays the marketplace plan maximum every marketplace year; the band is not read', () => {
+  // a usual care cost far above any maximum, so each cover's own maximum is what is charged
+  const FAR_ABOVE = 1_000_000;
+
+  it('a usual cost above the marketplace plan maximum is charged the maximum every marketplace year', () => {
     const plan = fixtureHousehold();
-    for (const s of usPlan(plan).coverage.segments) if (s.coverage === 'marketplace') s.careLevel = 'at-cap';
+    for (const s of usPlan(plan).coverage.segments) if (s.coverage === 'marketplace') s.oopOverrideAnnual = FAR_ABOVE;
     const rows = run(plan).healthcare.filter((h) => h.coverage === 'marketplace');
     const base = run(fixtureHousehold()).healthcare.filter((h) => h.coverage === 'marketplace');
     expect(rows.length).toBeGreaterThan(0);
-    rows.forEach((r, k) => expect(r.outOfPocket).toBeGreaterThan(base[k]!.outOfPocket));
-    // the at-cap figure is the plan's individual maximum, the same as the cap the band is bounded by
+    rows.forEach((r, k) => {
+      expect(r.outOfPocket).toBeGreaterThan(base[k]!.outOfPocket);
+      expect(r.outOfPocket).toBeLessThan(FAR_ABOVE);
+    });
+    // both people are charged the plan's one individual maximum
     expect(new Set(rows.filter((r) => r.year === rows[0]!.year).map((r) => Math.round(r.outOfPocket))).size).toBe(1);
-  });
-
-  it('a cap year prices that year alone at the cap', () => {
-    const plan = fixtureHousehold();
-    const base = run(plan).healthcare.filter((h) => h.coverage === 'marketplace' && h.personId === 'person-1');
-    const year = base[0]!.year;
-    usPlan(plan).coverage.segments.find((s) => s.personId === 'person-1' && s.coverage === 'marketplace')!.capYears = [year];
-    const rows = run(plan).healthcare.filter((h) => h.coverage === 'marketplace' && h.personId === 'person-1');
-    expect(rows[0]!.outOfPocket).toBeGreaterThan(base[0]!.outOfPocket);
-    expect(rows[1]!.outOfPocket).toBeCloseTo(base[1]!.outOfPocket, 6);
   });
 
   it('Medicare with a supplemental plan caps at the Part B deductible plus the Part D threshold; Advantage at its in-network maximum', () => {
     const plan = fixtureHousehold();
-    for (const s of usPlan(plan).coverage.segments) if (s.coverage === 'medicare') s.careLevel = 'at-cap';
+    for (const s of usPlan(plan).coverage.segments) if (s.coverage === 'medicare') s.oopOverrideAnnual = FAR_ABOVE;
     const med = run(plan, capPacks()).healthcare.find((h) => h.coverage === 'medicare')!;
     const first = med.year;
     // fixture Part B deductible 280, threshold 2100, both inflated from 2026 by the fixture's healthcare rate
     expect(med.outOfPocket / (280 + 2100)).toBeGreaterThan(1);
+    expect(med.outOfPocket).toBeLessThan(FAR_ABOVE);
     expect(med.basis.some((b) => b.path.endsWith('partBDeductible+partDOutOfPocketThreshold'))).toBe(true);
     const adv = fixtureHousehold();
-    for (const s of usPlan(adv).coverage.segments) if (s.coverage === 'medicare') Object.assign(s, { coverage: 'medicare-advantage', careLevel: 'at-cap', medigapLetter: undefined });
+    for (const s of usPlan(adv).coverage.segments) if (s.coverage === 'medicare') Object.assign(s, { coverage: 'medicare-advantage', oopOverrideAnnual: FAR_ABOVE, medigapLetter: undefined });
     const a = run(adv, capPacks()).healthcare.find((h) => h.coverage === 'medicare-advantage' && h.year === first)!;
     expect(a.outOfPocket / med.outOfPocket).toBeCloseTo(9250 / 2380, 6);
   });
 
-  it('cover with no cap known prices at the complex high end and warns; an employer maximum the household gives is the cap', () => {
+  it('cover with no maximum known charges the usual cost as typed; an employer maximum the household gives is the cap', () => {
     const plan = fixtureHousehold();
-    for (const s of usPlan(plan).coverage.segments) if (s.coverage === 'marketplace') Object.assign(s, { coverage: 'employer', employerPremiumMonthly: 500, careLevel: 'at-cap', tier: undefined });
-    const p = run(plan);
-    expect(p.warnings.some((w) => w.includes('no out-of-pocket cap'))).toBe(true);
+    for (const s of usPlan(plan).coverage.segments) if (s.coverage === 'marketplace') Object.assign(s, { coverage: 'employer', employerPremiumMonthly: 500, oopOverrideAnnual: 50_000, tier: undefined });
+    expect(run(plan).healthcare.find((h) => h.coverage === 'employer' && h.year === 2026)!.outOfPocket).toBeCloseTo(50_000, 6);
     for (const s of usPlan(plan).coverage.segments) if (s.coverage === 'employer') s.employerOopMaxAnnual = 6000;
-    const q = run(plan);
-    expect(q.warnings.some((w) => w.includes('no out-of-pocket cap'))).toBe(false);
-    expect(q.healthcare.find((h) => h.coverage === 'employer' && h.year === 2026)!.outOfPocket).toBeCloseTo(6000, 6);
+    expect(run(plan).healthcare.find((h) => h.coverage === 'employer' && h.year === 2026)!.outOfPocket).toBeCloseTo(6000, 6);
   });
 });

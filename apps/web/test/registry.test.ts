@@ -5,8 +5,9 @@ import type { Plan } from '@planner/engine';
 import { exampleHousehold } from '../src/example/household.js';
 import { coveredShapes, entityByKey, REGISTRY, type FieldDef } from '../src/forms/registry.js';
 import { getAtPath, leafPaths, shapeOfPath } from '../src/state/paths.js';
+import { PERSON_FIELDS } from '../src/state/repair.js';
 import { createStore, initialState } from '../src/state/store.js';
-import { usPlan } from '@planner/engine';
+import { usPlan, US_PATHS } from '@planner/engine';
 
 /** Record keys in the plan that are not list indices: fold them to "*" so a shape names the field, not the key. */
 function normalise(shape: string): string {
@@ -23,7 +24,6 @@ function maximalPlan(): Plan {
   const p = exampleHousehold();
   p.household.relocations = [{ id: 'rel-1', when: { year: 2030, month: 1 }, homeLocationId: 'us/ca/san-jose', taxResidence: 'us-ca', label: 'Move' }];
   usPlan(p).benefits[0]!.colaCategory = 'general';
-  p.household.people[0]!.healthProfile = { conditions: ['x'], familyHistory: ['y'], medications: 1, smoker: false, bmiBand: 'normal', activity: 'moderate', careFrequency: 'yearly' };
   p.accounts[0]!.contributions = [{ from: { year: 2026, month: 1 }, to: { year: 2029, month: 5 }, amountPerYear: 10_000, employerMatchPerYear: 2_000, inflates: true }];
   usPlan(p).accountRules = [{ accountId: 'ira-1', penaltyExempt: true }];
   usPlan(p).soloPlans = [{ id: 'solo-1', incomeId: p.income[0]!.id, accountId: 'ira-1', deferral: 'max', employer: 'max' }];
@@ -57,10 +57,9 @@ function maximalPlan(): Plan {
     premiumOverrideMonthly: 500,
     oopOverrideAnnual: 1_000,
     employerPremiumMonthly: 100,
-    tobacco: false,
     decisionId: 'd-1',
-    basis: { estimator: 'healthcare', answers: { smoker: false }, rows: [{ packId: 'us', path: 'x', asOf: '2026-01-01' }], confidence: 'medium', low: 1, expected: 2, high: 3 },
   };
+  usPlan(p).coverage.careCosts = [{ id: 'care-1', personId: 'person-1', label: 'Ongoing prescription', amountAnnual: 4_800, fromYear: 2030, toYear: 2040, growth: 'healthcare', covered: true }];
   p.ltc = { approach: 'insured', reserveTodayDollars: 1, insurancePremiumAnnual: 2, insuranceBenefitMonthly: 3 };
   p.decisions = [{ id: 'd-1', kind: 'exclusion', statement: 's', rationale: 'r', affects: [{ entity: 'budget', id: 'dining' }], madeOn: '2026-01-01', leverId: 'x' }];
   p.packOverrides = [{ locationId: 'us/ca/fremont', path: 'prices.groceries', value: 1.2 }];
@@ -91,6 +90,34 @@ describe('registry covers every plan field', () => {
       for (const f of e.fields) check(f, '');
       for (const n of e.nested ?? []) for (const f of n.fields) check(f, `${n.path}.`);
     }
+  });
+});
+
+describe('the person form asks for nothing but the person (healthcare by expense, section H5)', () => {
+  it('every field of the person form is one of the person\'s listed fields', () => {
+    const person = entityByKey('people');
+    expect(person.fields.map((f) => f.path.split('.')[0]).filter((f) => !(PERSON_FIELDS as readonly string[]).includes(f!))).toEqual([]);
+  });
+});
+
+describe('the healthcare forms ask for money only (healthcare by expense, criterion 8)', () => {
+  it('the coverage form has "Usual care cost" in its main fields and none of the four health fields', () => {
+    const coverage = entityByKey('healthSegments');
+    const usual = coverage.fields.find((f) => f.path === 'oopOverrideAnnual')!;
+    expect({ label: usual.label, unit: usual.unit, kind: usual.kind, advanced: usual.advanced, group: usual.group }).toEqual({ label: 'Usual care cost', unit: 'a year', kind: 'money', advanced: undefined, group: undefined });
+    expect(usual.help).toContain('Ongoing care costs');
+    expect(usual.help).toContain('national average');
+    const paths = coverage.fields.map((f) => f.path);
+    for (const gone of ['health' + 'Band', 'care' + 'Level', 'cap' + 'Years', 'tob' + 'acco']) expect(paths).not.toContain(gone);
+    expect(Object.keys(coverage.create!(exampleHousehold(), 'x') as object).sort()).toEqual(['coverage', 'fromAge', 'personId', 'tier', 'toAge']);
+  });
+
+  it('the "Ongoing care costs" form sits under healthcare and holds the entry\'s fields, with nothing that says what the cost is for', () => {
+    const care = entityByKey('careCosts');
+    expect({ label: care.label, topic: care.topic, collection: care.collection }).toEqual({ label: 'Ongoing care costs', topic: 'healthcare', collection: US_PATHS.careCosts });
+    expect(care.fields.map((f) => f.path)).toEqual(['id', 'personId', 'label', 'amountAnnual', 'fromYear', 'toYear', 'growth', 'covered']);
+    expect(care.intro).toBe('An amount you pay yourself each year for something that lasts, such as a regular prescription or care at home. You do not need to say what it is for.');
+    expect(care.create!(exampleHousehold(), 'care-1')).toMatchObject({ id: 'care-1', personId: 'person-1', amountAnnual: 0, growth: 'healthcare', covered: true });
   });
 });
 

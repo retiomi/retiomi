@@ -5,10 +5,11 @@
 import { describe, expect, it } from 'vitest';
 import { CONTRACT_HOUSEHOLDS, DEFAULT_SPEND_DOWN_GUARDRAIL, exploreDownturns, withGuardrails, exploreSpendDown, runMonteCarlo, runProjection, spendDownExtra, strategyChecks, withSpendDown, type Plan } from '../src/index.js';
 import { shippedPacks } from './fixtures/shipped.js';
+import { withTypedCare } from './fixtures/household.js';
 
 const packs = shippedPacks('2026-11-07');
 const startYear = 2026;
-const plan = (id: string): Plan => CONTRACT_HOUSEHOLDS.find((h) => h.id === id)!.plan();
+const plan = (id: string): Plan => withTypedCare(CONTRACT_HOUSEHOLDS.find((h) => h.id === id)!.plan());
 const run = (p: Plan) => runProjection(p, packs, { band: 'expected', startYear });
 const target = (p: Plan, age: number, floorToday: number) => ({ personId: p.household.people[0]!.id, age, floorToday });
 

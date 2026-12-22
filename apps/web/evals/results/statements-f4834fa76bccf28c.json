@@ -1,7 +1,7 @@
 {
   "hash": "f4834fa76bccf28c",
-  "at": "2026-11-26T22:14:36.658Z",
-  "url": "https://plan.captomi.com",
+  "at": "2026-12-17T00:54:16.233Z",
+  "url": "https://retiomi.com",
   "provider": "anthropic",
   "model": "claude-sonnet-5-5",
   "passed": true,
@@ -11,7 +11,7 @@
       "pass": true,
       "rows": 32,
       "ranges": 1,
-      "seconds": 8,
+      "seconds": 9,
       "failures": []
     },
     {
@@ -19,7 +19,7 @@
       "pass": true,
       "rows": 264,
       "ranges": 2,
-      "seconds": 55,
+      "seconds": 61,
       "failures": []
     },
     {
@@ -27,7 +27,7 @@
       "pass": true,
       "rows": 28,
       "ranges": 1,
-      "seconds": 7,
+      "seconds": 8,
       "failures": []
     }
   ]

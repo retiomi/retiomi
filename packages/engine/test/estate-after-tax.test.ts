@@ -5,10 +5,11 @@
 import { describe, expect, it } from 'vitest';
 import { compareConversionSchedules, contractHousehold, createDraws, lifetimeFigures, longevityYear, PlanError, runMonteCarloDetailed, runProjection, toToday, type Plan, type Projection } from '../src/index.js';
 import { shippedPacks } from './fixtures/shipped.js';
+import { withTypedCare } from './fixtures/household.js';
 
 const packs = shippedPacks('2026-11-12');
 const startYear = 2026;
-const household = (): Plan => contractHousehold('conversion-window')!;
+const household = (): Plan => withTypedCare(contractHousehold('conversion-window')!);
 const withRate = (plan: Plan, rate: unknown): Plan => ({ ...plan, assumptions: { ...plan.assumptions, heirsTaxRatePct: rate as number } });
 const run = (plan: Plan) => runProjection(plan, packs, { band: 'expected', startYear });
 

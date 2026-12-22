@@ -71,7 +71,7 @@ describe('cards evals', () => {
       const before = store.getState().plans[store.getState().activePlanId]!;
       const r = await runTurnRetrying(deps, k.message);
       const state = store.getState();
-      const cards: ScoredCard[] = state.pendingCards.map((c) => ({ title: c.title, planId: c.planId, changes: c.changes.map((ch) => ({ path: ch.path, old: ch.old, new: ch.new })) }));
+      const cards: ScoredCard[] = state.pendingCards.map((c) => ({ title: c.title, ...(c.source.quote !== undefined ? { quote: c.source.quote } : {}), planId: c.planId, changes: c.changes.map((ch) => ({ path: ch.path, ...(ch.label ? { label: ch.label } : {}), old: ch.old, new: ch.new })) }));
       const answered = state.openQuestions.filter((q) => q.answered).map((q) => q.input);
       const failure = r.failure ? `${r.failure.kind}${'message' in r.failure ? `: ${r.failure.message}` : ''}` : null;
       const score = scoreCase(k, { plan: before, cards, reply: r.text, message: k.message, answeredQuestions: answered });

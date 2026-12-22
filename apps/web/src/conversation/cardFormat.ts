@@ -2,11 +2,11 @@
 // (format/plan.ts, format/money.ts) say how that kind reads, so a card shows "Mar 1969", "$400,000" and a pack name
 // where the model sent { year, month }, 400000 and a pack id. Display only.
 
-import type { ForecastBand, Plan } from '@planner/engine';
+import type { CareCost, ForecastBand, Plan } from '@planner/engine';
 import type { Pack } from '@planner/packs';
 import { REGISTRY, type EntityDef, type FieldDef, type NestedDef } from '../forms/registry.js';
 import { bandWord, formatMoney } from '../format/money.js';
-import { formatByKind, frequencyWord, jurisdictionName, ownerLabel, personLabel, tidyLabel } from '../format/plan.js';
+import { careCostSummary, formatByKind, frequencyWord, jurisdictionName, ownerLabel, personLabel, tidyLabel } from '../format/plan.js';
 import { formatValue } from '../state/store.js';
 import type { FactChange } from '../state/types.js';
 import { formatPath, parsePath, type PathToken } from '../state/paths.js';
@@ -160,14 +160,24 @@ function perAccountBandsWords(path: string, fieldPath: string, value: unknown, p
   return rows.length === 0 ? 'none' : rows.map(([k, row]) => `${rowName(k, plan)}: ${rowWords(row)}`).join('; ');
 }
 
+/** A whole ongoing care cost in the form's own summary (who, label, amount a year, years), alone or as one entry
+ *  of the whole list: a yearly amount the household accepts is never shown as its label alone (issue 236).
+ *  Undefined for any other entity, and for an entry too part-formed to summarise. */
+function careCostWords(entity: EntityDef, value: unknown, plan: Plan | null | undefined): string | undefined {
+  if (entity.key !== 'careCosts' || !value || typeof value !== 'object') return undefined;
+  const e = value as Partial<CareCost>;
+  if (typeof e.amountAnnual !== 'number' || typeof e.fromYear !== 'number' || typeof e.label !== 'string' || typeof e.personId !== 'string') return undefined;
+  return careCostSummary(e as CareCost, plan);
+}
+
 /** The value at `path` in the words the forms use. Unknown paths fall back to the store's plain formatting. */
 export function formatPathValue(path: string, value: unknown, plan: Plan | null | undefined, packs: Record<string, Pack> | null | undefined): string {
   // A whole list in one change, as the model writes it on an empty plan: each entry in words (issue 34).
   const list = REGISTRY.find((e) => e.collection !== null && e.collection === path);
-  if (list && Array.isArray(value)) return value.length === 0 ? 'none' : value.map((v, i) => describeEntry(list, v, i)).join('; ');
+  if (list && Array.isArray(value)) return value.length === 0 ? 'none' : value.map((v, i) => careCostWords(list, v, plan) ?? describeEntry(list, v, i)).join('; ');
   const resolved = fieldForPath(path);
   if (!resolved) return describeStructured(value);
-  if (!resolved.field) return describeEntity(resolved.entity, value, resolved.index);
+  if (!resolved.field) return careCostWords(resolved.entity, value, plan) ?? describeEntity(resolved.entity, value, resolved.index);
   if (value === null || value === undefined || value === '') return 'not set';
   const f = resolved.field;
   if (f.kind === 'perAccountBands' && resolved.index === null && !resolved.nested) {

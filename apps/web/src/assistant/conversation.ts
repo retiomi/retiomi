@@ -1,7 +1,7 @@
 // The transcript lives in the store's plaintext (so it is encrypted at rest with the rest of the household) under
 // a `conversation` key the store does not know about: StoreState is owned by state/types.ts, so this module reads
 // and writes the key through store.replace and a widened type. Messages carry page-side metadata the wire never
-// sees (ids, event markers, card ids, the redaction flag).
+// sees (ids, event markers, card ids).
 
 import type { PlanStore } from '../state/store.js';
 import type { StoreState } from '../state/types.js';
@@ -10,7 +10,7 @@ import type { Part, WireMessage } from './types.js';
 export type MessageKind =
   | 'chat' // typed by the household, or the assistant's reply
   | 'event' // a page-generated note the model sees as user text ("the household accepted ...")
-  | 'interview-answers' // the answers a form collected; redacted after the interview turn (criterion 8)
+  | 'interview-answers' // the answers a form collected
   | 'tool' // tool_use / tool_result exchanges
   | 'note'; // a page-side line ("Accepted: ..."); shown in the transcript, never sent to the model
 
@@ -36,8 +36,6 @@ export interface StoredMessage extends WireMessage {
   at: string;
   /** Cards this assistant message proposed, for inline rendering. */
   cardIds?: string[];
-  /** Set once a health interview payload has been scrubbed from this message. */
-  redacted?: boolean;
   /** Only on kind "note". */
   note?: Note;
   /** The open question this assistant reply asked, when its text matched one. */
@@ -123,71 +121,6 @@ export function trimTranscript(c: ConversationState, max = MAX_MESSAGES): Conver
     start += 1;
   }
   return { ...c, messages: c.messages.slice(start), dropped: c.dropped + start };
-}
-
-const REDACTED_INPUT = { note: 'health interview answers removed after the interview turn (criterion 8)' };
-const REDACTED_TEXT = 'Health interview answers were given here and are kept private; the estimate they produced is in the plan.';
-
-/** Scrubs a health interview from the transcript once its turn is over: the answers, the tool input, the result. */
-export function redactHealthInterview(c: ConversationState, estimatorId: string): ConversationState {
-  const sensitiveToolIds = new Set<string>();
-  const messages = c.messages.map((m) => {
-    let touched = false;
-    const content: Part[] = m.content.map((p) => {
-      if (p.type === 'tool_use' && (p.name === 'interview.answer' || p.name === 'estimate.run') && p.input['estimatorId'] === estimatorId) {
-        sensitiveToolIds.add(p.id);
-        touched = true;
-        return { type: 'tool_use', id: p.id, name: p.name, input: { estimatorId, answers: REDACTED_INPUT } };
-      }
-      return p;
-    });
-    if (m.kind === 'interview-answers' && !m.redacted) {
-      touched = true;
-      return { ...m, content: [{ type: 'text', text: REDACTED_TEXT }] as Part[], redacted: true };
-    }
-    return touched ? { ...m, content, redacted: true } : m;
-  });
-  // the results that answered those tool calls carry the band and basis, not the profile; keep them but drop the
-  // echoed answers block they may contain
-  const final = messages.map((m) => {
-    if (m.role !== 'user') return m;
-    let touched = false;
-    const content: Part[] = m.content.map((p) => {
-      if (p.type === 'tool_result' && sensitiveToolIds.has(p.toolUseId)) {
-        touched = true;
-        return { ...p, content: stripAnswers(p.content) };
-      }
-      return p;
-    });
-    return touched ? { ...m, content, redacted: true } : m;
-  });
-  return { ...c, messages: final };
-}
-
-/** Keys of a health estimate that carry or echo the profile; the band and the figures stay. */
-const HEALTH_KEYS = new Set(['answers', 'healthProfile', 'reasons', 'familyHistory', 'conditions']);
-
-export function scrubHealth<T>(value: T): T {
-  if (Array.isArray(value)) return value.map((v) => scrubHealth(v)) as unknown as T;
-  if (value && typeof value === 'object') {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      if (HEALTH_KEYS.has(k)) continue;
-      out[k] = scrubHealth(v);
-    }
-    return out as T;
-  }
-  return value;
-}
-
-function stripAnswers(content: string): string {
-  try {
-    const v: unknown = JSON.parse(content);
-    if (v && typeof v === 'object') return JSON.stringify(scrubHealth(v));
-  } catch {
-    // not JSON: fall through
-  }
-  return content;
 }
 
 export function textOf(m: WireMessage): string {

@@ -3,10 +3,10 @@
 // Nothing outside this folder reads the section by its path; the kernel asks the module's descriptor (country.ts) and
 // the levers, the estimators and the app use the accessors here, published through the module's index.
 
-import type { FilingStatus, HealthBand, InflationCategory, MetalTier } from '@planner/packs';
+import type { FilingStatus, InflationCategory, MetalTier } from '@planner/packs';
 import type { CountryPlan } from '../../country.js';
 import { PlanError } from '../../errors.js';
-import type { EstimateBasis, Id, Plan } from '../../model.js';
+import type { Id, Plan } from '../../model.js';
 import { usPlanSection } from './generated/plan-validator.js';
 
 export const US_MODULE_ID = 'us';
@@ -45,26 +45,38 @@ export interface HealthSegment {
   tier?: MetalTier;
   planId?: string;
   medigapLetter?: 'A' | 'B' | 'D' | 'G' | 'HDG' | 'K' | 'L' | 'M' | 'N';
-  healthBand?: HealthBand;
   premiumOverrideMonthly?: number;
   /** Typed by the household when the pack has no public supplemental-plan rate table for the letter (today's dollars). */
   medigapPremiumOverrideMonthly?: number;
   oopOverrideAnnual?: number;
-  /** How close to the coverage's out-of-pocket cap this person comes (Decision 59): 'at-cap' prices every year at the
-   *  cap; 'usual' (or absent) prices from the band. Stores the answer only, never a reason. */
-  careLevel?: 'usual' | 'at-cap';
-  /** Years the household expects much more care than usual: each is priced at the cap. The years only, never why. */
-  capYears?: number[];
   /** Employer cover's own out-of-pocket maximum, typed by the household (today's dollars); the cap for that coverage. */
   employerOopMaxAnnual?: number;
   employerPremiumMonthly?: number;
-  tobacco?: boolean;
-  basis?: EstimateBasis;
   decisionId?: Id;
+}
+
+/** A care cost the household pays for more than a passing year: a regular prescription, care at home, a year of
+ *  heavy treatment. The plan holds the money and the dates only; the label is the household's own words and is never
+ *  read for meaning. */
+export interface CareCost {
+  id: Id;
+  personId: Id;
+  label: string;
+  /** What the household pays for it in a year, today's dollars. */
+  amountAnnual: number;
+  fromYear: number;
+  /** The last calendar year it is paid, inclusive; absent means for life. */
+  toYear?: number;
+  /** Which of the plan's inflation rates it grows by from the start year; 'none' keeps the typed dollars. */
+  growth: 'healthcare' | 'general' | 'none';
+  /** The person's insurance covers it, so it counts toward the cover's out-of-pocket maximum. */
+  covered: boolean;
 }
 
 export interface UsCoverage {
   segments: HealthSegment[];
+  /** Ongoing care costs, priced beside each person's usual yearly figure. */
+  careCosts?: CareCost[];
   /** Plan-level toggle (Decision 18): assume the enhanced premium credits are extended beyond their sunset. */
   assumeEnhancedCreditsExtended: boolean;
 }
@@ -102,8 +114,12 @@ export const US_PATHS = {
   accountRules: `${ROOT}.accountRules`,
   coverage: `${ROOT}.coverage`,
   segments: `${ROOT}.coverage.segments`,
+  careCosts: `${ROOT}.coverage.careCosts`,
   soloPlans: `${ROOT}.soloPlans`,
 } as const;
+
+/** The what-if input that scales every care figure: the usual cost on each row, each ongoing cost and the age default. */
+export const CARE_COST_LEVER = `${US_PATHS.segments}[*].oopOverrideAnnual`;
 
 /** A new section with nothing in it but the filing status. */
 export function emptyUsPlan(filingStatus: FilingStatus): UsPlan {
@@ -219,7 +235,24 @@ export function usPlanProblems(section: unknown, plan?: Plan): string[] {
     if (seen.has(b.personId)) out.push(`${US_PATHS.benefits}[${i}].personId: "${b.personId}" already has a benefit; one per person`);
     seen.add(b.personId);
   });
+  out.push(...careCostProblems(section as UsPlan, plan));
   if (plan) out.push(...soloPlanProblems(section as UsPlan, plan));
+  return out;
+}
+
+/** An ongoing care cost must end no earlier than it starts and carry its own id; with the plan, its person must be
+ *  in the household. */
+function careCostProblems(us: UsPlan, plan?: Plan): string[] {
+  const out: string[] = [];
+  const ids = new Set<string>();
+  const people = plan ? new Set(plan.household.people.map((p) => p.id)) : null;
+  (us.coverage.careCosts ?? []).forEach((c, i) => {
+    const at = `${US_PATHS.careCosts}[${i}]`;
+    if (ids.has(c.id)) out.push(`${at}.id: "${c.id}" is already used by another ongoing care cost`);
+    ids.add(c.id);
+    if (people && !people.has(c.personId)) out.push(`${at}.personId: "${c.personId}" is not a person in the household`);
+    if (c.toYear !== undefined && c.toYear < c.fromYear) out.push(`${at}.toYear: ${c.toYear} is before fromYear ${c.fromYear}`);
+  });
   return out;
 }
 
@@ -276,20 +309,29 @@ export const usCountryPlan: CountryPlan = {
         },
       });
     }
-    if (us.coverage.segments.length > 0) {
+    if (us.coverage.segments.length > 0 || (us.coverage.careCosts ?? []).length > 0) {
+      // Every care figure moves together: each row's typed usual cost, each ongoing cost, and the age default a
+      // row with no figure is charged. The default lives in the packs, so that half is a changed copy of the packs.
       out.push({
         group: 'coverage',
-        input: `${US_PATHS.segments}[*].healthBand`,
-        label: 'healthcare out-of-pocket (health band)',
+        input: CARE_COST_LEVER,
+        label: 'healthcare out-of-pocket',
         apply: (p, d) => {
           const o = copy(p);
-          const steps = ['good', 'managed', 'complex'] as const;
-          for (const s of usPlan(o).coverage.segments) {
-            const i = steps.indexOf(s.healthBand ?? 'good');
-            s.healthBand = steps[Math.min(steps.length - 1, Math.max(0, i + d))] as (typeof steps)[number];
-          }
+          const cover = usPlan(o).coverage;
+          for (const s of cover.segments) if (s.oopOverrideAnnual !== undefined) s.oopOverrideAnnual *= scale(d);
+          for (const c of cover.careCosts ?? []) c.amountAnnual *= scale(d);
           return o;
         },
+        applyPacks: (packs, d) =>
+          Object.fromEntries(
+            Object.entries(packs).map(([id, pack]) => {
+              const typical = pack.healthcare?.typicalOop;
+              if (!pack.healthcare || !typical) return [id, pack];
+              const rows = typical.rows.map((r) => ({ ...r, annualOop: { ...r.annualOop, value: r.annualOop.value * scale(d) } }));
+              return [id, { ...pack, healthcare: { ...pack.healthcare, typicalOop: { ...typical, rows } } }];
+            }),
+          ),
       });
     }
     if (householdBenefits(plan).length > 0) {

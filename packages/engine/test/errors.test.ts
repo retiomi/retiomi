@@ -13,9 +13,12 @@ describe('named errors', () => {
     delete packs['us/ca/fremont']!.prices!.healthcareOop;
     delete packs['us/ca']!.prices!.healthcareOop;
     delete packs['us']!.prices!.healthcareOop;
+    // a household that gives no usual care cost is priced by the age default, which needs the place's care price index
+    const plan = fixtureHousehold();
+    for (const seg of usPlan(plan).coverage.segments) delete seg.oopOverrideAnnual;
     let caught: unknown;
     try {
-      runProjection(fixtureHousehold(), packs, { band: 'expected', startYear: 2026 });
+      runProjection(plan, packs, { band: 'expected', startYear: 2026 });
     } catch (e) {
       caught = e;
     }

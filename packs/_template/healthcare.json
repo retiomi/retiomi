@@ -150,52 +150,45 @@
     ],
     "eligibilityAge": 65
   },
-  "utilisation": {
+  "typicalOop": {
     "rows": [
       {
-        "band": "good",
-        "annualOopExpected": {
-          "value": 1000,
+        "ageFrom": 18,
+        "ageTo": 44,
+        "annualOop": {
+          "value": 800,
           "source": "PLACEHOLDER: publisher and title",
           "sourceUrl": "https://example.com/replace-me",
           "licence": "CC-BY-4.0",
           "asOf": "2026-01-01",
           "note": "PLACEHOLDER: optional note, delete or replace"
-        },
-        "annualOopLow": 300,
-        "annualOopHigh": 3000,
-        "ltcRisk": "low"
+        }
       },
       {
-        "band": "managed",
-        "annualOopExpected": {
-          "value": 3000,
+        "ageFrom": 45,
+        "ageTo": 64,
+        "annualOop": {
+          "value": 1400,
           "source": "PLACEHOLDER: publisher and title",
           "sourceUrl": "https://example.com/replace-me",
           "licence": "CC-BY-4.0",
           "asOf": "2026-01-01",
           "note": "PLACEHOLDER: optional note, delete or replace"
-        },
-        "annualOopLow": 1000,
-        "annualOopHigh": 8000,
-        "ltcRisk": "medium"
+        }
       },
       {
-        "band": "complex",
-        "annualOopExpected": {
-          "value": 8000,
+        "ageFrom": 65,
+        "ageTo": 130,
+        "annualOop": {
+          "value": 1900,
           "source": "PLACEHOLDER: publisher and title",
           "sourceUrl": "https://example.com/replace-me",
           "licence": "CC-BY-4.0",
           "asOf": "2026-01-01",
           "note": "PLACEHOLDER: optional note, delete or replace"
-        },
-        "annualOopLow": 3000,
-        "annualOopHigh": 18000,
-        "ltcRisk": "high"
+        }
       }
-    ],
-    "costIndexNote": "PLACEHOLDER: how the cost index was applied"
+    ]
   },
   "privateIntl": {
     "byAge": [

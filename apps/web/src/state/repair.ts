@@ -5,7 +5,7 @@
 // with no date, which no screen can hold, and names it. shapeProblems names what it cannot fill: a missing
 // number or name only the household can give.
 
-import { repairUsSection, resolveIncomeEntries, resolveMortgageEntries, type Plan } from '@planner/engine';
+import { repairUsSection, resolveIncomeEntries, resolveMortgageEntries, type Person, type Plan } from '@planner/engine';
 import { exampleHousehold } from '../example/household.js';
 import { deepClone } from './clone.js';
 import type { FactChange } from './types.js';
@@ -25,7 +25,14 @@ function items(o: Obj, key: string): Obj[] {
   return (o[key] as unknown[]).filter(isObj);
 }
 
-/** A copy of the plan with every missing list, container and open-ended date filled with its empty default. */
+/** A person's fields, checked against the type so one added there cannot be forgotten here. Nothing else is kept on
+ *  a person: the record is not covered by a closed schema, so a stored or imported household could carry anything. */
+export const PERSON_FIELDS = ['id', 'label', 'birth', 'retirement', 'longevityAge'] as const satisfies readonly (keyof Person)[];
+type Exhaustive<T extends never> = T;
+export type PersonFieldsListed = Exhaustive<Exclude<keyof Person, (typeof PERSON_FIELDS)[number]>>;
+
+/** A copy of the plan with every missing list, container and open-ended date filled with its empty default, and
+ *  with nothing on a person but the person's listed fields: the one value repair ever removes. */
 export function repairPlan(plan: Plan, removed?: FactChange[]): Plan {
   const p = deepClone(plan) as unknown as Obj;
   const ex = exampleHousehold() as unknown as Obj;
@@ -33,6 +40,7 @@ export function repairPlan(plan: Plan, removed?: FactChange[]): Plan {
   if (!isObj(p.household)) p.household = {};
   const h = p.household as Obj;
   list(h, 'people');
+  h.people = (h.people as unknown[]).map((person) => (isObj(person) ? Object.fromEntries(Object.entries(person).filter(([k]) => (PERSON_FIELDS as readonly string[]).includes(k))) : person));
   list(h, 'relocations');
 
   for (const key of [

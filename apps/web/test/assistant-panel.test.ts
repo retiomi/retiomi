@@ -468,31 +468,24 @@ describe('a spent provider account or a refused key (Decision 54)', () => {
 });
 
 describe('interview form', () => {
-  it('renders the questions as buttons, submits the answers on the strong tier, and proposes the health profile as a page card', async () => {
-    const answered = { message: { role: 'assistant' as const, content: [{ type: 'text', text: 'The estimator puts this in the managed band.' }] }, stopReason: 'end' as const, usage: { inputTokens: 1, outputTokens: 1 }, model: 'strong-fixture' };
-    const { store, rec } = renderPanel([recorded('handoff', 'small'), recorded('interview', 'start'), recorded('interview', 'started'), answered]);
-    await sendMessage('What will our healthcare cost?');
+  it('renders the questions as buttons and submits the answers on the strong tier', async () => {
+    const answered = { message: { role: 'assistant' as const, content: [{ type: 'text', text: 'Here is a starting budget.' }] }, stopReason: 'end' as const, usage: { inputTokens: 1, outputTokens: 1 }, model: 'strong-fixture' };
+    const { rec } = renderPanel([recorded('handoff', 'small'), recorded('interview', 'start'), recorded('interview', 'started'), answered]);
+    await sendMessage('What will our living costs be?');
     const form = screen.getByTestId('interview-form');
-    expect(form.getAttribute('data-estimator')).toBe('healthcare-utilisation');
+    expect(form.getAttribute('data-estimator')).toBe('cost-of-living');
     const q = (id: string) => within(form).getByText((_, el) => el?.getAttribute('data-question') === id, { selector: '[data-question]' });
-    fireEvent.click(within(q('conditions')).getByText('Type 2 diabetes'));
-    fireEvent.click(within(q('familyHistory')).getByText('None'));
-    fireEvent.click(within(q('medications')).getByText('1 to 2'));
-    fireEvent.click(within(q('careFrequency')).getByText('Every few months'));
+    fireEvent.change(within(q('homeLocationId')).getByRole('textbox'), { target: { value: 'us/ca/fremont' } });
+    fireEvent.click(within(q('lifestyle')).getByText('Generous'));
+    fireEvent.click(within(q('housing')).getByText('Own'));
     fireEvent.click(within(form).getByText('Send answers'));
     await settled();
     const last = rec.requests[rec.requests.length - 1]!;
     expect(last.tier).toBe('strong');
-    expect(JSON.stringify(last.messages)).toContain('type-2-diabetes');
-    const card = store.getState().pendingCards.find((c) => c.source.kind === 'estimator')!;
-    expect(card.changes[0]!.path).toBe('household.people[0].healthProfile');
-    expect(card.changes[0]!.new).toMatchObject({ conditions: ['type-2-diabetes'], smoker: false, careFrequency: 'quarterly' });
-    expect(store.getState().plans['plan-a']!.household.people[0]!.healthProfile).toBeUndefined();
+    expect(JSON.stringify(last.messages)).toContain('generous');
     // the form is gone and the answers note replaces the raw text
     expect(screen.queryByTestId('interview-form')).toBeNull();
     expect(screen.getAllByTestId('message').some((m) => m.textContent?.includes('answered the interview questions'))).toBe(true);
-    // the estimator card says who proposed it
-    expect(within(screen.getByTestId('fact-card')).getByTestId('card-proposer').textContent).toBe('Proposed by the estimator');
   });
 
   it('a question that depends on another appears only when the answer matches', () => {

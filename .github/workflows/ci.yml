@@ -40,5 +40,13 @@ jobs:
         run: pnpm -F @planner/web exec playwright install --with-deps chromium
       - name: End-to-end
         run: pnpm -F @planner/web e2e
+      - name: Keep the browser evidence when the job fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-results
+          path: apps/web/test-results
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Proxy build and conformance
         run: pnpm -F @planner/proxy build && pnpm -F @planner/proxy conformance

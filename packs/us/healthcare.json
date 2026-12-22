@@ -3,7 +3,7 @@
   "sectionsValidUntil": {
     "medicare": "2027-01-31",
     "supplemental": "2027-03-31",
-    "utilisation": "2027-12-31"
+    "typicalOop": "2027-12-31"
   },
   "system": "medicare",
   "subsidy": {
@@ -428,52 +428,45 @@
       }
     ]
   },
-  "utilisation": {
+  "typicalOop": {
     "rows": [
       {
-        "band": "good",
-        "annualOopExpected": {
-          "value": 862,
-          "source": "AHRQ Medical Expenditure Panel Survey, 2024 Full Year Consolidated Data File (HC-256, posted 2026-08-28): weighted mean per-person out-of-pocket expenditure TOTSLF24 with person weight PERWT24F, by count of 13 priority-condition diagnosis flags (high blood pressure, coronary heart disease, angina, heart attack, other heart disease, stroke, emphysema, chronic bronchitis, high cholesterol, cancer, diabetes, arthritis, asthma)",
+        "ageFrom": 18,
+        "ageTo": 44,
+        "annualOop": {
+          "value": 833,
+          "source": "AHRQ Medical Expenditure Panel Survey, 2024 Full Year Consolidated Data File (HC-256, posted 2026-08-28): weighted mean per-person out-of-pocket expenditure TOTSLF24 with person weight PERWT24F, by age group (age at the last interview of the year, AGELAST)",
           "sourceUrl": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-256",
           "asOf": "2026-08-28",
           "licence": "public-domain-us-gov",
-          "note": "Derived from the public-use file by the project, not a published AHRQ table: good: adults 18+ with 0-1 of the 13 conditions, $862 (SE 36); low = adults 18-64 with 0-1 ($821), high = adults 65+ with 0-1 ($1,314). 2024 dollars; out-of-pocket excludes premiums; standard errors use the survey strata and clusters."
-        },
-        "annualOopLow": 821,
-        "annualOopHigh": 1314,
-        "ltcRisk": "low"
+          "note": "Derived from the public-use file by the project, not a published AHRQ table: people aged 18 to 44, $833 (SE 54, 5,475 people in the sample with a positive weight). 2024 dollars; out-of-pocket excludes premiums; standard errors use the survey strata and clusters."
+        }
       },
       {
-        "band": "managed",
-        "annualOopExpected": {
-          "value": 1946,
-          "source": "AHRQ Medical Expenditure Panel Survey, 2024 Full Year Consolidated Data File (HC-256, posted 2026-08-28): weighted mean per-person out-of-pocket expenditure TOTSLF24 with person weight PERWT24F, by count of 13 priority-condition diagnosis flags (high blood pressure, coronary heart disease, angina, heart attack, other heart disease, stroke, emphysema, chronic bronchitis, high cholesterol, cancer, diabetes, arthritis, asthma)",
+        "ageFrom": 45,
+        "ageTo": 64,
+        "annualOop": {
+          "value": 1442,
+          "source": "AHRQ Medical Expenditure Panel Survey, 2024 Full Year Consolidated Data File (HC-256, posted 2026-08-28): weighted mean per-person out-of-pocket expenditure TOTSLF24 with person weight PERWT24F, by age group (age at the last interview of the year, AGELAST)",
           "sourceUrl": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-256",
           "asOf": "2026-08-28",
           "licence": "public-domain-us-gov",
-          "note": "Derived from the public-use file by the project, not a published AHRQ table: managed: adults 18+ with 2 or more, $1,946 (SE 85); low = adults 18-64 with 2 or more ($1,775), high = adults 65+ with 2 or more ($2,132). 2024 dollars; out-of-pocket excludes premiums; standard errors use the survey strata and clusters."
-        },
-        "annualOopLow": 1775,
-        "annualOopHigh": 2132,
-        "ltcRisk": "medium"
+          "note": "Derived from the public-use file by the project, not a published AHRQ table: people aged 45 to 64, $1,442 (SE 78, 4,701 people in the sample with a positive weight). 2024 dollars; out-of-pocket excludes premiums; standard errors use the survey strata and clusters."
+        }
       },
       {
-        "band": "complex",
-        "annualOopExpected": {
-          "value": 2233,
-          "source": "AHRQ Medical Expenditure Panel Survey, 2024 Full Year Consolidated Data File (HC-256, posted 2026-08-28): weighted mean per-person out-of-pocket expenditure TOTSLF24 with person weight PERWT24F, by count of 13 priority-condition diagnosis flags (high blood pressure, coronary heart disease, angina, heart attack, other heart disease, stroke, emphysema, chronic bronchitis, high cholesterol, cancer, diabetes, arthritis, asthma)",
+        "ageFrom": 65,
+        "ageTo": 130,
+        "annualOop": {
+          "value": 1958,
+          "source": "AHRQ Medical Expenditure Panel Survey, 2024 Full Year Consolidated Data File (HC-256, posted 2026-08-28): weighted mean per-person out-of-pocket expenditure TOTSLF24 with person weight PERWT24F, by age group (age at the last interview of the year, AGELAST)",
           "sourceUrl": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-256",
           "asOf": "2026-08-28",
           "licence": "public-domain-us-gov",
-          "note": "Derived from the public-use file by the project, not a published AHRQ table: complex: adults 18+ with 3 or more, $2,233 (SE 127); low = adults 18-64 with 3 or more ($2,179), high = adults 65+ with 3 or more ($2,273). 2024 dollars; out-of-pocket excludes premiums; standard errors use the survey strata and clusters."
-        },
-        "annualOopLow": 2179,
-        "annualOopHigh": 2273,
-        "ltcRisk": "high"
+          "note": "Derived from the public-use file by the project, not a published AHRQ table: people aged 65 and over, $1,958 (SE 88, 4,950 people in the sample with a positive weight). 2024 dollars; out-of-pocket excludes premiums; standard errors use the survey strata and clusters."
+        }
       }
-    ],
-    "costIndexNote": "Band mapping (Decision 15): good = 0-1 of the 13 MEPS priority conditions; managed = 2 or more; complex = 3 or more. Values are MEPS 2024 means in 2024 dollars, national means at cost index 1.00, before plan caps. Means sit close together across bands because insurance caps what a person pays; the plan cap, not the band, bounds a heavy year."
+    ]
   },
   "marketplace": {
     "ratingAreas": [

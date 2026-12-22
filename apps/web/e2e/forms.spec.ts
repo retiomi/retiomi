@@ -132,12 +132,8 @@ test('one column: label, hint, then a box sized to the answer; optional marks, s
   for (const f of await person.locator('.entity-body > .form > .field-stack > .field').all())
     lefts.add(Math.round((await f.boundingBox())!.x));
   expect(lefts.size).toBe(1);
-  // optional fields say so (3.7); group headings are sentence case (2.12)
+  // optional fields say so (3.7)
   await expect(benefit.locator('[data-field="colaCategory"] label')).toHaveText('Benefit grows with (optional)');
-  await person.locator('summary', { hasText: 'More options' }).click();
-  const legend = person.locator('fieldset.field-group > legend').first();
-  await expect(legend).toHaveText('Health profile');
-  expect(await legend.evaluate((el) => getComputedStyle(el).textTransform)).toBe('none');
   // nothing in the form uses type="number" (3.11)
   await expect(person.locator('input[type="number"]')).toHaveCount(0);
 
@@ -146,6 +142,11 @@ test('one column: label, hint, then a box sized to the answer; optional marks, s
   await openSubsection(page, 'expenses-groceries');
   const line = page.getByTestId('list-expenses-groceries').locator('li[data-index="0"]');
   await line.locator('[data-action="open"]').click();
+  // group headings are sentence case (2.12): the group under "More options" on a budget line (issue 224)
+  await line.locator('summary', { hasText: 'More options' }).click();
+  const legend = line.locator('fieldset.field-group > legend').first();
+  await expect(legend).toHaveText('Only for part of the plan');
+  expect(await legend.evaluate((el) => getComputedStyle(el).textTransform)).toBe('none');
   const amount = (await line.locator('[data-field="amount"] .control').boundingBox())!;
   const often = (await line.locator('[data-field="frequency"] .control').boundingBox())!;
   expect(Math.abs(amount.y - often.y)).toBeLessThan(1);

@@ -151,13 +151,6 @@
                   "N"
                 ]
               },
-              "healthBand": {
-                "enum": [
-                  "good",
-                  "managed",
-                  "complex"
-                ]
-              },
               "premiumOverrideMonthly": {
                 "type": "number"
               },
@@ -167,90 +160,11 @@
               "oopOverrideAnnual": {
                 "type": "number"
               },
-              "careLevel": {
-                "enum": [
-                  "usual",
-                  "at-cap"
-                ]
-              },
-              "capYears": {
-                "type": "array",
-                "items": {
-                  "type": "number"
-                }
-              },
               "employerOopMaxAnnual": {
                 "type": "number"
               },
               "employerPremiumMonthly": {
                 "type": "number"
-              },
-              "tobacco": {
-                "type": "boolean"
-              },
-              "basis": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "estimator",
-                  "answers",
-                  "rows",
-                  "confidence"
-                ],
-                "properties": {
-                  "estimator": {
-                    "type": "string"
-                  },
-                  "answers": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "type": [
-                        "string",
-                        "number",
-                        "boolean"
-                      ]
-                    }
-                  },
-                  "rows": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "required": [
-                        "packId",
-                        "path",
-                        "asOf"
-                      ],
-                      "properties": {
-                        "packId": {
-                          "type": "string"
-                        },
-                        "path": {
-                          "type": "string"
-                        },
-                        "asOf": {
-                          "type": "string"
-                        }
-                      }
-                    }
-                  },
-                  "confidence": {
-                    "enum": [
-                      "low",
-                      "medium",
-                      "high"
-                    ]
-                  },
-                  "low": {
-                    "type": "number"
-                  },
-                  "expected": {
-                    "type": "number"
-                  },
-                  "high": {
-                    "type": "number"
-                  }
-                }
               },
               "decisionId": {
                 "type": "string"
@@ -260,6 +174,53 @@
         },
         "assumeEnhancedCreditsExtended": {
           "type": "boolean"
+        },
+        "careCosts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "personId",
+              "label",
+              "amountAnnual",
+              "fromYear",
+              "growth",
+              "covered"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "personId": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "amountAnnual": {
+                "type": "number",
+                "minimum": 0
+              },
+              "fromYear": {
+                "type": "integer"
+              },
+              "toYear": {
+                "type": "integer"
+              },
+              "growth": {
+                "enum": [
+                  "healthcare",
+                  "general",
+                  "none"
+                ]
+              },
+              "covered": {
+                "type": "boolean"
+              }
+            }
+          }
         }
       }
     },

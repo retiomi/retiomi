@@ -3,6 +3,8 @@
 // fields share a row. Grouped fields sit under a sentence-case heading (3.6); rare ones fold under "More options" (3.20).
 import { useState, type ReactNode } from 'react';
 import type { GoalBacking, Plan } from '@planner/engine';
+import type { Pack } from '@planner/packs';
+import { z } from 'zod';
 import { formatByKind, jurisdictionName, MONTH_OPTIONS, ownerLabel, personLabel, tidyLabel, wordLabel } from '../format/plan.js';
 import { LocationPicker } from '../packs/LocationPicker.js';
 import { usePacks } from '../packs/context.js';
@@ -126,8 +128,29 @@ export function formWritePath(fields: readonly FieldDef[], field: FieldDef, valu
   return group !== null && field.path === `${group}.when` && value === undefined ? group : field.path;
 }
 
+/** A field as it stands inside its entry: its entry rule folded into its own check, so a refused value shows the
+ *  field's error and is never committed, and the sentence the plan and the packs add to its help. */
+export function inEntry(f: FieldDef, entity: Record<string, unknown>, plan: Plan, packs: Record<string, Pack>): FieldDef {
+  const check = f.entryCheck;
+  const extra = f.helpFrom?.({ plan, entity, packs });
+  if (!check && extra === undefined) return f;
+  return {
+    ...f,
+    ...(check
+      ? {
+          schema: f.schema.superRefine((v, ctx) => {
+            const message = check(entity, v);
+            if (message !== undefined) ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+          }),
+        }
+      : {}),
+    ...(extra !== undefined ? { help: f.help ? `${f.help} ${extra}` : extra } : {}),
+  };
+}
+
 export function Form({ plan, basePath, entityLabel, fields, onChange, children, flat, noGoals }: FormProps) {
   const store = useStore();
+  const { packs } = usePacks();
   const target = useOpenTarget();
   const entity = (basePath === '' ? plan : getAtPath(plan, basePath)) as Record<string, unknown> | undefined;
   if (!entity) return <p className="error">Nothing at {basePath}.</p>;
@@ -141,7 +164,7 @@ export function Form({ plan, basePath, entityLabel, fields, onChange, children, 
   const shown = (f: FieldDef): FieldDef => (f.readOnlyWhen?.(entity) ? { ...f, kind: 'readonly', display: f.kind, ...(f.readOnlyHelp !== undefined ? { help: f.readOnlyHelp } : {}) } : f);
   const field = (g: FieldDef) => {
     const wait = waitsForDate(entity, fields, g);
-    const f = wait !== undefined ? { ...shown(g), help: `Give ${wait} first.` } : shown(g);
+    const f = wait !== undefined ? { ...shown(g), help: `Give ${wait} first.` } : inEntry(shown(g), entity, plan, packs);
     return (
     <Field key={f.path} plan={plan} field={f} disabled={wait !== undefined} value={getAtPath(plan, absPath(basePath, f.path))} onCommit={(v) => commit(f, v)} id={fieldDomId(basePath, f.path)} flash={target !== null && pathTouches(absPath(basePath, f.path), target.path)} />
     );

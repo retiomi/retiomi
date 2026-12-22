@@ -334,14 +334,14 @@ export const RECORDINGS: Record<string, unknown> = {
         "content": [
           {
             "type": "text",
-            "text": "A few questions about the care you use."
+            "text": "A few questions about what you spend."
           },
           {
             "type": "tool_use",
             "id": "toolu_iv",
             "name": "interview.start",
             "input": {
-              "estimatorId": "healthcare-utilisation"
+              "estimatorId": "cost-of-living"
             }
           }
         ]

@@ -1,6 +1,6 @@
 // Healthcare premium calculator (D4, exact part; criteria 6, 6a, 6b, 7) and the out-of-pocket rule.
 // Marketplace: rating area from the location pack's county, per-person age-curve rate on the chosen plan (or the
-// benchmark silver when only a tier is given; the lowest-cost plan of any other tier), tobacco factor, household
+// benchmark silver when only a tier is given; the lowest-cost plan of any other tier), household
 // size, the year's projected modified AGI from the ledger, the applicable-percentage table of the law in force
 // (Decision 18 toggle extends an expiring law), credit = max(0, benchmark - contribution), zero above the cliff when
 // the law has one and below the lowest row's floor; net = max(0, plan premium - credit).
@@ -8,7 +8,7 @@
 // status, Part D base and surcharge, supplemental plan by letter and age.
 // Table years: a plan or premium row is read for the latest year at or before the projection year and inflated
 // by the healthcare rate from its year; the poverty table and surcharge thresholds are indexed by general inflation
-// from their row year; tables with no year field (supplemental, private-intl, utilisation) are start-year dollars.
+// from their row year; tables with no year field (supplemental, private-intl, typicalOop) are start-year dollars.
 
 import type { Basis, HealthcareFile, MarketplacePlan, MedicaidFact, MedigapRate, MetalTier, RatingArea, Resolver, SubsidyLaw } from '@planner/packs';
 
@@ -97,14 +97,13 @@ export function choosePlan(marketplace: Marketplace, ratingAreaId: string, year:
 export interface CoveredPerson {
   personId: string;
   ratingAge: number;
-  tobacco: boolean;
   /** This person's own plan or tier, from their coverage segment; with neither, the household's (the input's) is used. */
   planId?: string | undefined;
   tier?: MetalTier | undefined;
 }
 
 export function personRate(choice: PlanChoice, marketplace: Marketplace, person: CoveredPerson): number {
-  return choice.plan.baseRate21.value * choice.scale * ageFactor(marketplace, person.ratingAge) * (person.tobacco ? choice.plan.tobaccoFactor : 1);
+  return choice.plan.baseRate21.value * choice.scale * ageFactor(marketplace, person.ratingAge);
 }
 
 /** The law that prices the year's credit. With the household's "assume the enhanced credits are extended" switch on,
@@ -432,10 +431,23 @@ export function medicareYear(input: MedicareYearInput): MedicareYearResult {
   };
 }
 
-/** Expected annual out-of-pocket: the band's utilisation at the location's cost index, bounded by the plan's maximum. */
-export function expectedOutOfPocket(utilisationAnnual: number, costIndex: number, healthcareFactor: number, oopMax: number | null): number {
-  const raw = utilisationAnnual * costIndex * healthcareFactor;
-  return oopMax === null ? Math.max(0, raw) : Math.max(0, Math.min(raw, oopMax));
+/** Whether a coverage row is priced by the age default below: true when it gives no usual care cost of its own.
+ *  A form asks this before it shows the default beside the empty field. */
+export function pricedByCareDefault(row: { oopOverrideAnnual?: unknown }): boolean {
+  return row.oopOverrideAnnual === undefined;
+}
+
+/** The typical yearly out-of-pocket cost for a person of this age at a location, in today's dollars: the pack's row
+ *  for the age group times the location's care price index. A person younger than the first group uses the first
+ *  group. The default the engine charges when a coverage row gives no figure, and the figure a form shows beside an
+ *  empty field: one function, so the two cannot disagree. Throws when no pack in the chain carries the table. */
+export function typicalCareCost(resolver: Resolver, loc: string, age: number): { annual: number; row: NonNullable<HealthcareFile['typicalOop']>['rows'][number]; table: Basis; index: Basis } {
+  const typical = resolver.require<NonNullable<HealthcareFile['typicalOop']>>(loc, 'healthcare.typicalOop');
+  const groups = typical.value.rows;
+  const row = groups.find((r) => age >= r.ageFrom && age <= r.ageTo) ?? (groups[0] && age < groups[0].ageFrom ? groups[0] : undefined);
+  if (!row) throw new HealthcareRuleError(`healthcare.typicalOop.rows has no age group for age ${age}`);
+  const idx = resolver.require<number>(loc, 'prices.healthcareOop');
+  return { annual: Math.max(0, row.annualOop.value * idx.value), row, table: typical.basis, index: idx.basis };
 }
 
 /** The marketplace that can price a location (Decision 57), the one lookup the engine, the levers and the estimators

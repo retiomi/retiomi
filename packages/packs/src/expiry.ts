@@ -128,7 +128,7 @@ const SECTION_WORDS: Record<string, string> = {
   medicaid: 'Medicaid eligibility',
   marketplace: 'marketplace plan prices',
   subsidy: 'premium tax credit rules',
-  utilisation: 'typical care costs',
+  typicalOop: 'typical care costs by age',
   privateIntl: 'international health cover prices',
   propertyTax: 'property tax',
 };

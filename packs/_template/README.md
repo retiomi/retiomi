@@ -7,7 +7,7 @@ Files, one per kind, all described by the JSON Schemas in `packages/packs/schema
 - `pack.json` (required): id, name, country, region, parentId, currency, asOf, maintainers, licence, taxJurisdiction. The id is the directory path (`us/ca/fremont`); parentId is the id with its last segment removed (`us/ca`), or null for a country.
 - `prices.json`: price levels relative to the US national average = 1.00.
 - `housing.json`: purchase price, rent by bedrooms, property-tax rule, insurance, maintenance, appreciation.
-- `healthcare.json`: the system in force and its tables (marketplace rating areas, age curve and plans; subsidy tables; 65+ premiums, surcharge brackets and supplemental rates; utilisation by health band; private rates by age).
+- `healthcare.json`: the system in force and its tables (marketplace rating areas, age curve and plans; subsidy tables; 65+ premiums, surcharge brackets and supplemental rates; the typical yearly out-of-pocket care cost by age group; private rates by age).
 - `inflation.json`: the lived preset by category, the official rate, optional historical series.
 - `taxes.json`: income-tax tables by year for one jurisdiction.
 - `ltc.json`: long-term-care monthly cost medians.

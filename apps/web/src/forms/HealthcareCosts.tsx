@@ -20,7 +20,7 @@ const COVERAGE_WORD: Record<string, string> = {
   none: 'No cover',
 };
 
-const OOP_PATH = /utilisation|healthcareOop|oopOverride|partDOutOfPocketThreshold|advantageMoop/;
+const OOP_PATH = /typicalOop|careCosts|healthcareOop|oopOverride|partDOutOfPocketThreshold|advantageMoop/;
 
 /** Premium sources and out-of-pocket sources, each once, in the order the engine read them. */
 export function sourcesOf(basis: readonly Basis[]): { premium: Basis[]; outOfPocket: Basis[] } {
@@ -99,7 +99,7 @@ function SegmentCosts({ plan, segment, index, row }: { plan: Plan; segment: Heal
               Out of pocket: <strong data-value={row.outOfPocket}>{formatMoney(row.outOfPocket)} a year</strong> in {row.year}
             </p>
             <SourceList items={sources.outOfPocket} testid="oop-sources" />
-            <MoneyInput id={`${id}-oop`} label="Your own out-of-pocket figure" value={segment.oopOverrideAnnual} schema={MONEY} optional onCommit={(v) => set('oopOverrideAnnual', 'out of pocket a year', v)} unit="a year" placeholder="Use the estimate" />
+            <MoneyInput id={`${id}-oop`} label="Usual care cost" value={segment.oopOverrideAnnual} schema={MONEY} optional onCommit={(v) => set('oopOverrideAnnual', 'out of pocket a year', v)} unit="a year" placeholder="Use the estimate" />
           </div>
         </>
       )}

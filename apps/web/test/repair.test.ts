@@ -7,7 +7,7 @@ import { fixturePacks } from '../../../packages/engine/test/fixtures/packs.js';
 import { executeTool } from '../src/assistant/tools.js';
 import { exampleHousehold } from '../src/example/household.js';
 import { planCoverage } from '../src/state/coverage.js';
-import { repairPlan, shapeProblems } from '../src/state/repair.js';
+import { PERSON_FIELDS, repairPlan, shapeProblems } from '../src/state/repair.js';
 import { cardProblem } from '../src/state/plan-checks.js';
 import { fromStored, initialState, toStored } from '../src/state/store.js';
 import { makeStore, toolContext } from './assistant-harness.js';
@@ -68,6 +68,51 @@ describe('plan repair', () => {
     (plan.accounts as unknown[]).push({ id: 'x', label: 'Old 401k', ownerId: 'person-1', taxTreatment: 'taxDeferred' });
     expect(shapeProblems(plan)).toEqual(['accounts[5] (Old 401k): balance']);
     expect(shapeProblems(exampleHousehold())).toEqual([]);
+  });
+});
+
+// Healthcare by expense, section H5: the one value repair removes. A person keeps the person's listed fields and
+// nothing else, whatever the stored or imported record carried.
+describe('a person keeps only the person\'s fields', () => {
+  // an unlisted name, and one the plan used to hold (built from parts so this file does not hold it)
+  const EXTRA: Record<string, unknown> = { mood: 'calm', ['health' + 'Profile']: { conditions: ['x'], medications: 2 } };
+  const withExtra = (): Plan => {
+    const plan = exampleHousehold();
+    Object.assign(plan.household.people[1]!, structuredClone(EXTRA));
+    return plan;
+  };
+
+  it('the list is the person type\'s fields', () => {
+    expect([...PERSON_FIELDS]).toEqual(['id', 'label', 'birth', 'retirement', 'longevityAge']);
+    for (const person of exampleHousehold().household.people) expect(Object.keys(person).every((k) => (PERSON_FIELDS as readonly string[]).includes(k))).toBe(true);
+  });
+
+  it('repair drops every other field and keeps the listed ones as they were', () => {
+    const fixed = repairPlan(withExtra());
+    expect(fixed).toEqual(repairPlan(exampleHousehold()));
+    expect(JSON.stringify(fixed)).not.toContain('calm');
+    for (const k of Object.keys(EXTRA)) expect(k in fixed.household.people[1]!).toBe(false);
+  });
+
+  it('the plan given to repair is not changed, and nothing is recorded as removed for the household to restore', () => {
+    const plan = withExtra();
+    const removed: unknown[] = [];
+    repairPlan(plan, removed as never);
+    expect(plan.household.people[1]).toMatchObject(EXTRA);
+    expect(removed).toEqual([]);
+  });
+
+  it('a stored household opens without the field, in every plan', () => {
+    const stored = JSON.parse(JSON.stringify(toStored(initialState(withExtra())))) as unknown;
+    const state = fromStored(stored);
+    for (const plan of Object.values(state.plans)) for (const person of plan.household.people) expect(Object.keys(person).sort()).toEqual(Object.keys(exampleHousehold().household.people[0]!).sort());
+    expect(JSON.stringify(state.plans)).not.toContain('calm');
+  });
+
+  it('a people list that is not a list of records is left for the shape check to name', () => {
+    const plan = exampleHousehold();
+    (plan.household.people as unknown[]).push('nobody');
+    expect(repairPlan(plan).household.people[2]).toBe('nobody');
   });
 });
 

@@ -174,7 +174,7 @@
                     "type": "number",
                     "minimum": 0,
                     "maximum": 20000,
-                    "description": "monthly premium, age 21, non-tobacco"
+                    "description": "monthly premium, age 21, standard rate"
                   },
                   "source": {
                     "$ref": "common.schema.json#/$defs/sourceText"
@@ -768,7 +768,7 @@
         "eligibilityAge"
       ]
     },
-    "utilisation": {
+    "typicalOop": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -778,15 +778,17 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "band": {
-                "type": "string",
-                "enum": [
-                  "good",
-                  "managed",
-                  "complex"
-                ]
+              "ageFrom": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 130
               },
-              "annualOopExpected": {
+              "ageTo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 130
+              },
+              "annualOop": {
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
@@ -819,39 +821,16 @@
                   "asOf",
                   "licence"
                 ]
-              },
-              "annualOopLow": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1000000
-              },
-              "annualOopHigh": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1000000
-              },
-              "ltcRisk": {
-                "type": "string",
-                "enum": [
-                  "low",
-                  "medium",
-                  "high"
-                ]
               }
             },
             "required": [
-              "band",
-              "annualOopExpected",
-              "annualOopLow",
-              "annualOopHigh",
-              "ltcRisk"
+              "ageFrom",
+              "ageTo",
+              "annualOop"
             ]
           },
           "minItems": 1,
-          "maxItems": 10000
-        },
-        "costIndexNote": {
-          "$ref": "common.schema.json#/$defs/note"
+          "maxItems": 20
         }
       },
       "required": [
@@ -1129,7 +1108,7 @@
         "medicare": {
           "$ref": "common.schema.json#/$defs/isoDate"
         },
-        "utilisation": {
+        "typicalOop": {
           "$ref": "common.schema.json#/$defs/isoDate"
         },
         "privateIntl": {

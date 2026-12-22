@@ -4,7 +4,9 @@
 // model field has no registry entry, and checks every field is editable through propose + commit.
 
 import { z } from 'zod';
-import { DEBT_KINDS, usPlan, US_PATHS, type BudgetCategory, type DebtKind, type Plan, type TaxTreatment } from '@planner/engine';
+import { DEBT_KINDS, ageAtYearEnd, homeAt, pricedByCareDefault, typicalCareCost, usPlan, US_PATHS, type BudgetCategory, type DebtKind, type Plan, type TaxTreatment } from '@planner/engine';
+import { createResolver, type Pack } from '@planner/packs';
+import { formatMoney } from '../format/money.js';
 import { wordLabel } from '../format/plan.js';
 import type { TopicId } from '../state/topics.js';
 
@@ -78,6 +80,13 @@ export interface FieldDef {
   unit?: string;
   /** Narrow box: ages, years, small counts. */
   short?: boolean;
+  /** A rule that looks at the rest of the entry (a last year before the first year): the message to show, or
+   *  undefined when the value is fine. The renderer adds it to the field's own check, so a refused value shows the
+   *  field's error and is not saved. */
+  entryCheck?: (entity: Record<string, unknown>, value: unknown) => string | undefined;
+  /** A sentence added to the help from the plan and the loaded packs (the default the plan uses while the field is
+   *  empty). Any dollar figure in it is the engine's. Undefined adds nothing. */
+  helpFrom?: (ctx: { plan: Plan; entity: Record<string, unknown>; packs: Record<string, Pack> }) => string | undefined;
   /** Adjacent fields with the same pair key share one row: one logical value such as amount and frequency (design 3.2). */
   pair?: string;
 }
@@ -130,6 +139,37 @@ const pct = z.number().min(-100).max(100);
 const money = z.number().finite();
 const nonNeg = z.number().min(0);
 const id = z.string().min(1);
+
+/** The sentence beside an empty "Usual care cost": the engine's default for this row in the year the person is the
+ *  age shown (their age now, kept inside the row's ages), before the cover's yearly maximum, which the engine applies
+ *  afterwards and the sentence names. It prices as the projection does: the packs with the
+ *  plan's own price changes, at the row's place or else the home in force that year. It is shown only where that
+ *  default is the rule the engine uses: nothing while the field holds a figure or the engine says the row is
+ *  priced by another rule, and on marketplace cover it names the year the
+ *  household is priced as on Medicaid, which only a projection can tell. Nothing while the packs are not loaded;
+ *  once they are, a default the engine cannot work out is said, with the engine's own message. */
+function usualCareDefault({ plan, entity, packs }: { plan: Plan; entity: Record<string, unknown>; packs: Record<string, Pack> }): string | undefined {
+  if (!pricedByCareDefault(entity)) return undefined;
+  if (Object.keys(packs).length === 0) return undefined;
+  const person = plan.household.people.find((p) => p.id === entity['personId']);
+  const from = entity['fromAge'];
+  const to = entity['toAge'];
+  if (!person || typeof from !== 'number' || typeof to !== 'number') return undefined;
+  const age = Math.min(to, Math.max(from, ageAtYearEnd(person.birth, new Date().getFullYear())));
+  // the year the projection prices that age in, and the home it gives that year (the year's first month)
+  const home = homeAt(plan.household, { year: person.birth.year + age, month: 1 }).homeLocationId;
+  const loc = typeof entity['locationId'] === 'string' ? entity['locationId'] : home;
+  let annual: number;
+  try {
+    annual = typicalCareCost(createResolver(packs, plan.packOverrides), loc, age).annual;
+  } catch (e) {
+    return `The default could not be worked out: ${e instanceof Error ? e.message : String(e)}`;
+  }
+  const medicaid = entity['coverage'] === 'marketplace' ? ', or nothing in a year the household is priced as on Medicaid' : '';
+  return `Empty now means ${formatMoney(annual)} a year at age ${age}, in today's dollars, or your cover's yearly maximum when that is lower${medicaid}.`;
+}
+
+const year = z.number().int().min(1900).max(2200);
 
 const SAMPLE_YM = { year: 2030, month: 6 };
 
@@ -229,13 +269,6 @@ export const REGISTRY: EntityDef[] = [
       { path: 'birth', label: 'Born', kind: 'yearMonth', schema: ym, sample: { year: 1968, month: 2 } },
       { path: 'retirement', label: 'Retires', kind: 'yearMonth', schema: ym, sample: { year: 2030, month: 6 } },
       { path: 'longevityAge', label: 'Plan to age', kind: 'integer', schema: z.number().int().min(50).max(125), sample: 92, short: true, help: 'The projection runs to this birthday.' },
-      { path: 'healthProfile.conditions', label: 'Conditions', kind: 'stringList', schema: z.array(z.string()).optional(), optional: true, sample: ['hypertension'], group: 'Health profile', advanced: true, help: 'Separate with commas. Stays private and only shapes the healthcare estimate.' },
-      { path: 'healthProfile.familyHistory', label: 'Family history', kind: 'stringList', schema: z.array(z.string()).optional(), optional: true, sample: ['heart disease'], group: 'Health profile', advanced: true, help: 'Separate with commas.' },
-      { path: 'healthProfile.medications', label: 'Regular medications', kind: 'integer', schema: z.number().int().min(0).optional(), optional: true, sample: 1, short: true, group: 'Health profile', advanced: true },
-      { path: 'healthProfile.smoker', label: 'Smoker', kind: 'boolean', schema: z.boolean().optional(), optional: true, sample: false, group: 'Health profile', advanced: true },
-      { path: 'healthProfile.bmiBand', label: 'Weight', kind: 'select', schema: z.enum(['under', 'normal', 'over', 'obese']).optional(), optional: true, options: opts(['under', 'normal', 'over', 'obese'], { under: 'Underweight', normal: 'Normal range', over: 'Overweight', obese: 'Well above the range' }), sample: 'normal', group: 'Health profile', advanced: true },
-      { path: 'healthProfile.activity', label: 'Activity', kind: 'select', schema: z.enum(['low', 'moderate', 'high']).optional(), optional: true, options: opts(['low', 'moderate', 'high']), sample: 'moderate', group: 'Health profile', advanced: true },
-      { path: 'healthProfile.careFrequency', label: 'Sees a doctor', kind: 'select', schema: z.enum(['rarely', 'yearly', 'quarterly', 'monthly']).optional(), optional: true, options: opts(['rarely', 'yearly', 'quarterly', 'monthly'], { rarely: 'Rarely', yearly: 'About once a year', quarterly: 'Every few months', monthly: 'Monthly or more' }), sample: 'yearly', group: 'Health profile', advanced: true },
     ],
   },
   {
@@ -564,7 +597,7 @@ export const REGISTRY: EntityDef[] = [
       // A new period starts at the person's age this year, not at 0.
       const p = plan.household.people[0];
       const fromAge = p ? Math.max(0, Math.min(64, new Date().getFullYear() - p.birth.year)) : 0;
-      return { personId: p?.id ?? '', fromAge, toAge: 64, coverage: 'marketplace', tier: 'silver', healthBand: 'good' };
+      return { personId: p?.id ?? '', fromAge, toAge: 64, coverage: 'marketplace', tier: 'silver' };
     },
     empty: 'No coverage yet. Add one row per person and age range: who is covered, from what age to what age, and how.',
     fields: [
@@ -574,19 +607,35 @@ export const REGISTRY: EntityDef[] = [
       { path: 'coverage', label: 'Coverage', kind: 'select', schema: z.enum(['employer', 'marketplace', 'medicare', 'medicare-advantage', 'national-health', 'private-intl', 'none']), options: opts(['employer', 'marketplace', 'medicare', 'medicare-advantage', 'national-health', 'private-intl', 'none'], { employer: 'Employer plan', marketplace: 'Marketplace plan', medicare: 'Medicare with a supplement', 'medicare-advantage': 'Medicare Advantage', 'national-health': 'National health system', 'private-intl': 'Private international', none: 'None' }), sample: 'employer' },
       { path: 'tier', label: 'Plan tier', kind: 'select', schema: z.enum(['bronze', 'silver', 'gold', 'platinum', 'catastrophic']).optional(), optional: true, options: opts(['bronze', 'silver', 'gold', 'platinum', 'catastrophic']), sample: 'gold', showWhen: (e) => e['coverage'] === 'marketplace' },
       { path: 'medigapLetter', label: 'Supplemental plan', kind: 'select', schema: z.enum(['A', 'B', 'D', 'G', 'HDG', 'K', 'L', 'M', 'N']).optional(), optional: true, options: opts(['A', 'B', 'D', 'G', 'HDG', 'K', 'L', 'M', 'N'], { A: 'Plan A', B: 'Plan B', D: 'Plan D', G: 'Plan G', HDG: 'High deductible Plan G', K: 'Plan K', L: 'Plan L', M: 'Plan M', N: 'Plan N' }), sample: 'N', showWhen: (e) => e['coverage'] === 'medicare' },
-      { path: 'healthBand', label: 'How much care you use', kind: 'select', schema: z.enum(['good', 'managed', 'complex']).optional(), optional: true, options: opts(['good', 'managed', 'complex'], { good: 'Light', managed: 'Moderate', complex: 'Heavy' }), sample: 'managed' },
-      { path: 'careLevel', label: 'Out-of-pocket maximum', kind: 'select', schema: z.enum(['usual', 'at-cap']).optional(), optional: true, options: opts(['usual', 'at-cap'], { usual: 'Reached only in some years', 'at-cap': 'Reached every year' }), sample: 'at-cap', help: 'Every year prices this person at the plan maximum. No reason is needed.' },
-      { path: 'capYears', label: 'Years of heavy care', kind: 'yearList', schema: z.array(z.number().int().min(1900).max(2200)).optional(), optional: true, sample: [2029, 2030], help: 'Years you expect much more care than usual, priced at the plan maximum. The years only.' },
+      { path: 'oopOverrideAnnual', label: 'Usual care cost', kind: 'money', schema: nonNeg.optional(), optional: true, sample: 2_000, unit: 'a year', help: 'What you pay yourself in an ordinary year: deductibles, copays, prescriptions. Leave out anything entered under Ongoing care costs. Leave it empty to use the national average for the age.', helpFrom: usualCareDefault },
       { path: 'employerPremiumMonthly', label: 'Your share of the premium', kind: 'money', schema: nonNeg.optional(), optional: true, sample: 400, unit: 'a month', showWhen: (e) => e['coverage'] === 'employer' },
       { path: 'employerOopMaxAnnual', label: "Plan's out-of-pocket maximum", kind: 'money', schema: nonNeg.optional(), optional: true, sample: 6_000, unit: 'a year', showWhen: (e) => e['coverage'] === 'employer' },
-      { path: 'tobacco', label: 'Tobacco user', kind: 'boolean', schema: z.boolean().optional(), optional: true, sample: false },
       { path: 'locationId', label: 'Priced where', kind: 'location', schema: id.optional(), optional: true, sample: 'us/ca/san-jose', advanced: true, help: 'Leave empty to use the home location.' },
       { path: 'planId', label: 'Plan code', kind: 'text', schema: z.string().optional(), optional: true, sample: 'plan-x', advanced: true },
       { path: 'premiumOverrideMonthly', label: 'Premium, if you know it', kind: 'money', schema: nonNeg.optional(), optional: true, sample: 900, unit: 'a month', group: 'Your own figures', advanced: true, help: 'Leave empty to estimate from the location data.' },
       { path: 'medigapPremiumOverrideMonthly', label: 'Supplemental premium', kind: 'money', schema: nonNeg.optional(), optional: true, sample: 200, unit: 'a month', group: 'Your own figures', advanced: true },
-      { path: 'oopOverrideAnnual', label: 'Out of pocket', kind: 'money', schema: nonNeg.optional(), optional: true, sample: 2_000, unit: 'a year', group: 'Your own figures', advanced: true },
       { path: 'decisionId', label: 'Settled by a decision', kind: 'decisionRef', schema: id.optional(), optional: true, sample: 'd-1', advanced: true },
       { path: 'basis', label: 'Estimate basis', kind: 'readonly', schema: z.unknown().optional(), optional: true, hidden: true, leaves: ['basis.estimator', 'basis.answers.*', 'basis.rows[].packId', 'basis.rows[].path', 'basis.rows[].asOf', 'basis.confidence', 'basis.low', 'basis.expected', 'basis.high', 'basis.rows'], sample: { estimator: 'healthcare', answers: {}, rows: [], confidence: 'low' } },
+    ],
+  },
+  {
+    key: 'careCosts',
+    label: 'Ongoing care costs',
+    singular: 'ongoing care cost',
+    topic: 'healthcare',
+    collection: US_PATHS.careCosts,
+    create: (plan, newId) => ({ id: newId, personId: plan.household.people[0]?.id ?? '', label: 'Ongoing care cost', amountAnnual: 0, fromYear: new Date().getFullYear(), growth: 'healthcare', covered: true }),
+    intro: 'An amount you pay yourself each year for something that lasts, such as a regular prescription or care at home. You do not need to say what it is for.',
+    empty: 'Nothing yet. Add a cost you expect to pay year after year.',
+    fields: [
+      { path: 'id', label: 'Id', kind: 'readonly', schema: id, sample: 'care-9', hidden: true },
+      { path: 'personId', label: 'Person', kind: 'personRef', schema: id, sample: 'person-1' },
+      { path: 'label', label: 'Name', kind: 'text', schema: z.string().min(1).max(60), sample: 'Ongoing prescription' },
+      { path: 'amountAnnual', label: 'Amount', kind: 'money', schema: nonNeg, sample: 4_800, unit: 'a year', help: "In today's dollars." },
+      { path: 'fromYear', label: 'First year', kind: 'integer', schema: year, sample: 2030, short: true, pair: 'years', entryCheck: (e, v) => (typeof v === 'number' && typeof e['toYear'] === 'number' && e['toYear'] < v ? `The first year cannot be after the last year, ${e['toYear']}` : undefined) },
+      { path: 'toYear', label: 'Last year', kind: 'integer', schema: year.optional(), optional: true, sample: 2040, short: true, pair: 'years', help: 'Empty means for life.', entryCheck: (e, v) => (typeof v === 'number' && typeof e['fromYear'] === 'number' && v < e['fromYear'] ? `The last year cannot be before the first year, ${e['fromYear']}` : undefined) },
+      { path: 'growth', label: 'Grows with', kind: 'select', schema: z.enum(['healthcare', 'general', 'none']), options: opts(['healthcare', 'general', 'none'], { healthcare: 'Healthcare prices', general: 'General prices', none: 'Does not grow' }), sample: 'healthcare' },
+      { path: 'covered', label: 'Insurance covers it', kind: 'boolean', schema: z.boolean(), sample: true, help: 'On: it counts toward your plan\'s out-of-pocket maximum. Off: you pay it in full every year.' },
     ],
   },
   {

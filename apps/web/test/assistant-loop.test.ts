@@ -1,10 +1,12 @@
 // The loop against recorded responses: criterion 16 (cards, nothing written before Accept), 17 (one default-phrased
 // question from the open list after Accept), 31 (the conversion window reaches the prompt and the reply after a
 // relocation is accepted), 33 (decisions and the never-an-alternative rule in the prompt), 22a (the dollar rule in
-// the prompt), 8 (the health interview payload leaves the transcript), the handoff, the round cap and trimming.
+// the prompt), the care cost rule in the prompt, the handoff, the round cap and trimming.
 import { describe, expect, it } from 'vitest';
+import { CARE_COST_LEVER, sensitivityCandidates, US_PATHS } from '@planner/engine';
+import { fixturePacks } from '../../../packages/engine/test/fixtures/packs.js';
 import { askNext, recorded, SCRIPTS, type FakeRequest, type FakeResponseBody, type Step } from '../e2e/fixtures/assistant/fake-provider.js';
-import { appendNote, emptyConversation, MAX_MESSAGES, readConversation, redactHealthInterview, trimTranscript, type ConversationState, type StoredMessage } from '../src/assistant/conversation.js';
+import { appendNote, emptyConversation, MAX_MESSAGES, readConversation, trimTranscript, type ConversationState, type StoredMessage } from '../src/assistant/conversation.js';
 import { lastAssistantText, MAX_TOOL_ROUNDS, runTurn, systemPromptFor, toWire } from '../src/assistant/loop.js';
 import { CONVERSION_RULE, DECISIONS_RULE, DOLLAR_RULE, buildSystemPrompt } from '../src/assistant/prompt.js';
 import { exampleHousehold } from '../src/example/household.js';
@@ -15,7 +17,7 @@ const CRITERION_16 = "We're 56 and 54, retiring June 2030, we own in San Mateo w
 function openQuestionsOn(store: ReturnType<typeof makeStore>) {
   store.setOpenQuestions('plan-a', [
     { input: 'assumptions.inflationProfile.ratesPct.general', label: 'General inflation', effectOnNetWorthAtLongevity: -900_000, effectForMinus10: 900_000 },
-    { input: 'modules.us.coverage.segments[0].healthBand', label: 'Health band', effectOnNetWorthAtLongevity: -600_000, effectForMinus10: 500_000 },
+    { input: 'modules.us.coverage.segments[*].oopOverrideAnnual', label: 'healthcare out-of-pocket', effectOnNetWorthAtLongevity: -600_000, effectForMinus10: 500_000 },
     { input: 'accounts[0].balance', label: 'Brokerage balance', effectOnNetWorthAtLongevity: 400_000, effectForMinus10: -400_000 },
   ]);
 }
@@ -171,7 +173,7 @@ describe('criterion 33: decisions in the prompt', () => {
     expect(system).toContain('- (preference) Round numbers are fine');
     expect(system).toContain('Today is 2026-11-02');
     expect(system).not.toMatch(/[\u2013\u2014]/);
-    expect(system).not.toContain('healthProfile');
+    expect(system).not.toContain('health' + 'Profile');
   });
 
   it('a decision card from the recorded transcript binds the entity only after Accept', async () => {
@@ -185,27 +187,35 @@ describe('criterion 33: decisions in the prompt', () => {
   });
 });
 
-describe('criterion 8: the health profile leaves the transcript after the interview turn', () => {
-  it('the answers are in the interview turn\'s tool payload and absent from the next request', async () => {
+describe('healthcare by expense: the assistant is told to ask for dollars, never about health', () => {
+  it('the system prompt names the two care cost paths, runs no interview for care, and still forbids asking about a condition', async () => {
     const store = makeStore();
-    const answers = { conditions: ['type-2-diabetes'], familyHistory: ['heart-disease'], medications: '1-2', smoker: false, careFrequency: 'quarterly', bmiBand: 'normal', activity: 'moderate' };
-    const callAnswer: FakeResponseBody = { message: { role: 'assistant', content: [{ type: 'tool_use', id: 'toolu_ans', name: 'interview.answer', input: { estimatorId: 'healthcare-utilisation', answers } }] }, stopReason: 'tool_use', usage: { inputTokens: 1, outputTokens: 1 }, model: 'strong-fixture' };
-    const done: FakeResponseBody = { message: { role: 'assistant', content: [{ type: 'text', text: 'The estimator puts this in the managed band.' }] }, stopReason: 'end', usage: { inputTokens: 1, outputTokens: 1 }, model: 'strong-fixture' };
-    const later: FakeResponseBody = { message: { role: 'assistant', content: [{ type: 'text', text: 'Noted.' }] }, stopReason: 'end', usage: { inputTokens: 1, outputTokens: 1 }, model: 'small-fixture' };
-    const rec = scriptedFetch([callAnswer, done, later]);
-    const deps = loopDeps(store, rec);
-    const turn = await runTurn(deps, { text: `Interview answers for healthcare-utilisation: ${JSON.stringify(answers)}. Call interview.answer with them.`, kind: 'interview-answers', tier: 'strong' });
-    expect(turn.failure).toBeNull();
-    // in the interview turn the profile travelled: the answers message and the tool_use input
-    expect(JSON.stringify(rec.requests[1]!.messages)).toContain('type-2-diabetes');
-    // after the turn the stored transcript and every later request are clean
-    const stored = JSON.stringify(readConversation(store));
-    expect(stored).not.toContain('diabetes');
-    expect(stored).not.toContain('heart-disease');
-    await runTurn(deps, { text: 'thanks', kind: 'chat' });
-    expect(JSON.stringify(rec.requests[2])).not.toContain('diabetes');
-    expect(JSON.stringify(rec.requests[2])).not.toContain('heart-disease');
-    expect(JSON.stringify(rec.requests[2])).toContain('managed band');
+    const rec = scriptedFetch([{ message: { role: 'assistant', content: [{ type: 'text', text: 'ok' }] }, stopReason: 'end', usage: { inputTokens: 1, outputTokens: 1 }, model: 'small-fixture' }]);
+    await runTurn(loopDeps(store, rec), { text: 'hello', kind: 'chat' });
+    const system = JSON.stringify(rec.requests[0]!.system);
+    expect(system).toContain(`${US_PATHS.careCosts}[i] { id, personId, label, amountAnnual, fromYear, toYear, growth, covered }`);
+    expect(system).toContain('oopOverrideAnnual');
+    expect(system).toContain('Never ask what condition, drug, treatment or test anyone has');
+    expect(system).toContain('ask once whether the yearly figure already includes the ongoing cost');
+    for (const gone of ['healthcare-costs', 'healthcare-' + 'utilisation', 'tob' + 'acco', 'smok']) expect(system).not.toContain(gone);
+  });
+});
+
+describe('healthcare by expense: nothing sent to the model names a field the plan no longer has (criterion 15)', () => {
+  it('the whole request (system prompt, tool definitions and messages) holds none of the removed names', async () => {
+    const store = makeStore();
+    // the open questions the prompt carries are the engine's own what-if inputs for this plan, labels included
+    const inputs = sensitivityCandidates(store.getState().plans['plan-a']!, fixturePacks());
+    const care = inputs.find((c) => c.input === CARE_COST_LEVER)!;
+    store.setOpenQuestions('plan-a', [care, ...inputs.filter((c) => c !== care)].slice(0, 5).map((c) => ({ input: c.input, label: c.label, effectOnNetWorthAtLongevity: -1, effectForMinus10: 1 })));
+    const rec = scriptedFetch([{ message: { role: 'assistant', content: [{ type: 'text', text: 'ok' }] }, stopReason: 'end', usage: { inputTokens: 1, outputTokens: 1 }, model: 'small-fixture' }]);
+    await runTurn(loopDeps(store, rec), { text: 'what do we spend on care?', kind: 'chat' });
+    const sent = JSON.stringify(rec.requests[0]);
+    expect(sent).toContain('oopOverrideAnnual');
+    expect(sent).toContain(care.label);
+    expect(sent.toLowerCase()).not.toContain('health band');
+    // built from parts so this file does not hold a removed name
+    for (const gone of ['health' + 'Profile', 'health' + 'Band', 'care' + 'Level', 'cap' + 'Years', 'tob' + 'acco', 'smok' + 'er', 'ltc' + 'Risk']) expect(sent, gone).not.toContain(gone);
   });
 });
 
@@ -361,22 +371,6 @@ describe('transcript housekeeping', () => {
     expect(t.messages[0]!.kind).toBe('chat');
     expect(t.dropped).toBe(50 - t.messages.length);
     expect(trimTranscript({ messages: messages.slice(0, 10), summary: null, dropped: 0 }).dropped).toBe(0);
-  });
-
-  it('redaction scrubs the answers from every part that carried them', () => {
-    const c: ConversationState = {
-      summary: null,
-      dropped: 0,
-      messages: [
-        { id: '1', role: 'user', kind: 'interview-answers', at: NOW, content: [{ type: 'text', text: 'Interview answers: diabetes' }] },
-        { id: '2', role: 'assistant', kind: 'tool', at: NOW, content: [{ type: 'tool_use', id: 't1', name: 'interview.answer', input: { estimatorId: 'healthcare-utilisation', answers: { conditions: ['diabetes'] } } }] },
-        { id: '3', role: 'user', kind: 'tool', at: NOW, content: [{ type: 'tool_result', toolUseId: 't1', content: JSON.stringify({ complete: true, estimate: { value: { band: 'managed' } }, answers: { conditions: ['diabetes'] } }) }] },
-      ],
-    };
-    const r = redactHealthInterview(c, 'healthcare-utilisation');
-    expect(JSON.stringify(r)).not.toContain('diabetes');
-    expect(JSON.stringify(r)).toContain('managed');
-    expect(r.messages.every((m) => m.redacted)).toBe(true);
   });
 
   it('the prompt builder refuses an em dash in its own words, and shows the household\'s as a hyphen (issue 69)', () => {

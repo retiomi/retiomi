@@ -6,7 +6,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { Decision, Plan } from '@planner/engine';
-import { healthProfileFromAnswers, type Question } from '@planner/estimators';
+import { type Question } from '@planner/estimators';
 import { useAnalytics } from '../analytics/provider.js';
 import { allowanceLine, allowanceTitle, AssistantClient, callsToday, fetchAssistantConfig, formatReset, installId, recordCall, type KeyValueStorage } from '../assistant/client.js';
 import { appendNote, readSettings, type Note, type StateWithAssistant, type StoredMessage } from '../assistant/conversation.js';
@@ -178,7 +178,7 @@ export function dismissedEvent(dismissed: FactCard, misfits: { card: FactCard; r
   return `The household dismissed the card "${dismissed.title}". ${lines} Propose a corrected card in its place or ask the household; do not propose the dismissed card again.`;
 }
 
-export function ConversationPanel({ store, plan, topic, pendingCards, openQuestions, propose, commit, reject, assistant, deps: given }: ConversationPanelProps) {
+export function ConversationPanel({ store, plan, topic, pendingCards, openQuestions, commit, reject, assistant, deps: given }: ConversationPanelProps) {
   const deps = useMemo<PanelDeps>(() => ({ ...defaultDeps(), ...(given ?? {}) }), [given]);
   const { client: engine, startYear } = useAnalytics();
   const { resolver, packs } = usePacks();
@@ -442,22 +442,6 @@ export function ConversationPanel({ store, plan, topic, pendingCards, openQuesti
     }
   };
 
-  // The health profile never travels through the model (criterion 8): the page itself proposes it from the form's
-  // answers, as an estimator card the household accepts, for the person the interview named or the first person.
-  const proposeHealthProfile = (answers: Record<string, AnswerValue>) => {
-    const personId = typeof answers['personId'] === 'string' ? answers['personId'] : plan.household.people[0]?.id;
-    const index = plan.household.people.findIndex((p) => p.id === personId);
-    if (index < 0) return;
-    let profile;
-    try {
-      profile = healthProfileFromAnswers(answers);
-    } catch {
-      return; // the estimator reports the bad answer through interview.answer
-    }
-    const path = `household.people[${index}].healthProfile`;
-    propose({ planId: plan.id, title: 'Health profile (kept private; used only by the healthcare estimator)', changes: [{ path, label: 'health profile', old: plan.household.people[index]?.healthProfile, new: profile }], source: { kind: 'estimator' }, impact: 'low' });
-  };
-
   const messages = (conversation?.messages ?? []).filter((m) => m.kind === 'note' || m.kind === 'chat' || m.kind === 'event' || m.kind === 'interview-answers' || (m.role === 'assistant' && m.content.some((p) => p.type === 'text' && p.text.trim() !== '')));
   const hasChat = messages.some((m) => m.kind === 'chat');
   const lastMessage = messages[messages.length - 1];
@@ -566,7 +550,6 @@ export function ConversationPanel({ store, plan, topic, pendingCards, openQuesti
                 onCancel={() => setInterview(null)}
                 onSubmit={(answers) => {
                   setInterview(null);
-                  if (interview.estimatorId === 'healthcare-utilisation') proposeHealthProfile(answers);
                   void send(`Interview answers for ${interview.estimatorId}: ${JSON.stringify(answers)}. Call interview.answer with them.`, 'interview-answers', 'strong');
                 }}
               />

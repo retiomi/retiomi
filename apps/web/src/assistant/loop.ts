@@ -10,7 +10,7 @@ import { regionFactsFor } from '../state/region-facts.js';
 import { TOPICS, type TopicId } from '../state/topics.js';
 import type { PlanStore } from '../state/store.js';
 import { AssistantClient, BudgetExhaustedError, AssistantUnavailableError, RetryableAssistantError, AssistantRequestError, type UnavailableReason } from './client.js';
-import { emptyConversation, readConversation, redactHealthInterview, textOf, trimTranscript, writeConversation, type AskedQuestion, type ConversationState, type MessageKind, type StoredMessage } from './conversation.js';
+import { emptyConversation, readConversation, textOf, trimTranscript, writeConversation, type AskedQuestion, type ConversationState, type MessageKind, type StoredMessage } from './conversation.js';
 import { findTypedMoney, sentencesWithTypedMoney } from './money.js';
 import { buildSystemPrompt } from './prompt.js';
 import { classifyStatement, countLines, EMPTY_PREFILL_REPLY, proposeStatementCards, readStatement, statementStandIn } from './statement.js';
@@ -280,7 +280,6 @@ export async function runTurn(deps: LoopDeps, input: TurnInput): Promise<TurnRes
   deps.onCall?.(tier);
   const cardIds: string[] = [];
   let interview: InterviewPrompt | null = null;
-  let redact: string | null = null;
   let text = '';
   let rounds = 0;
   let failure: TurnFailure | null = null;
@@ -341,7 +340,6 @@ export async function runTurn(deps: LoopDeps, input: TurnInput): Promise<TurnRes
         }
         if (fx?.interview) interview = fx.interview;
         if (fx?.summary !== undefined) conversation = { ...conversation, summary: fx.summary, dropped: 0 };
-        if (fx?.redactEstimator) redact = fx.redactEstimator;
         if (fx?.handoff && tier === 'small') handoff = true;
       }
       conversation = { ...conversation, messages: [...conversation.messages, message(deps, 'user', 'tool', results)] };
@@ -376,7 +374,6 @@ export async function runTurn(deps: LoopDeps, input: TurnInput): Promise<TurnRes
       if (q) finalMessage.question = q;
     }
   }
-  if (redact) conversation = redactHealthInterview(conversation, redact);
   conversation = trimTranscript(conversation);
   writeConversation(deps.store, conversation);
   return { text, cardIds, interview, tiers, rounds, failure, repeated, advice, money };

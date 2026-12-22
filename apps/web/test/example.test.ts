@@ -18,7 +18,7 @@ function withoutLabels(plan: Plan): unknown {
 }
 
 describe('example household', () => {
-  it('equals the engine fixture apart from labels and the medigap premium override on the 65+ segments', () => {
+  it('equals the engine fixture apart from labels, the medigap premium override on the 65+ segments, and a coverage row holding only who is covered, when and how', () => {
     // goals are the household's words, not an engine input; the engine fixture has none
     const { goals, ...example } = exampleHousehold();
     expect(goals?.length).toBeGreaterThan(0);
@@ -39,7 +39,12 @@ describe('example household', () => {
         },
       },
     };
-    expect(withoutLabels(stripped)).toEqual(withoutLabels(fixture));
+    // a coverage row of the example says who is covered, from when to when and how, and nothing else: compare those
+    const cover = (plan: Plan) => usPlan(plan).coverage.segments.map((s) => ({ personId: s.personId, fromAge: s.fromAge, toAge: s.toAge, coverage: s.coverage, tier: s.tier, medigapLetter: s.medigapLetter }));
+    expect(usPlan(stripped).coverage.segments.map((s) => Object.keys(s).sort())).toEqual(cover(stripped).map((s) => Object.keys(s).filter((k) => s[k as keyof typeof s] !== undefined).sort()));
+    expect(cover(stripped)).toEqual(cover(fixture));
+    const withoutCover = (plan: Plan): Plan => ({ ...plan, modules: { us: { ...usPlan(plan), coverage: { ...usPlan(plan).coverage, segments: [] } } } });
+    expect(withoutLabels(withoutCover(stripped))).toEqual(withoutLabels(withoutCover(fixture)));
   });
 
   it('labels read as names, never as ids', () => {

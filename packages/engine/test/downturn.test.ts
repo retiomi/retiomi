@@ -5,10 +5,11 @@
 import { describe, expect, it } from 'vitest';
 import { CONTRACT_HOUSEHOLDS, exploreDownturns, lifetimeFigures, runProjection, withGuardrails, type Plan } from '../src/index.js';
 import { shippedPacks } from './fixtures/shipped.js';
+import { withTypedCare } from './fixtures/household.js';
 
 const packs = shippedPacks('2026-11-07');
 const startYear = 2026;
-const plan = (id: string): Plan => CONTRACT_HOUSEHOLDS.find((h) => h.id === id)!.plan();
+const plan = (id: string): Plan => withTypedCare(CONTRACT_HOUSEHOLDS.find((h) => h.id === id)!.plan());
 const explore = (p: Plan) => exploreDownturns(p, packs, { band: 'expected', startYear })!;
 
 describe('market downturns (Decision 80)', () => {
