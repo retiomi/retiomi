@@ -40,7 +40,7 @@ A location is a directory of JSON files: prices, housing, healthcare tables, tax
 
 ## Status
 
-Private, pre-release. Phase 1 of `docs/retirement-planner-spec.md` is built: engine, location packs for the US and a set of states and cities, estimators, encrypted local storage, the web app with conversation, dashboard and forms, and the proxy. `docs/system-map.md` says what exists; `docs/deploy.md` says how the reference deployment runs. Known data gaps: no public source for long-term-care medians or supplemental Medicare plan rates, so households type those.
+Open source under Apache-2.0 and in active development; expect changes between releases. Phase 1 of `docs/retirement-planner-spec.md` is built: engine, location packs for the US and a set of states and cities, estimators, encrypted local storage, the web app with conversation, dashboard and forms, and the proxy. `docs/system-map.md` says what exists; `docs/deploy.md` says how the reference deployment runs. Known data gaps: no public source for long-term-care medians or supplemental Medicare plan rates, so households type those.
 
 ## Developing
 

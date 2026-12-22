@@ -20,7 +20,7 @@ Follow `CONVENTIONS.md` in this repository root: spec before code, tests first, 
 - All household data stays in the browser, encrypted with the household's passphrase. The server has no database. Do not add one.
 - Packs are data, validated by closed schemas in CI and again at start-up. Nothing in a pack is executed.
 - Every file must be publishable now: no personal data, no third-party product names or artefacts, no brand assets. The hygiene gate enforces a deny-list kept outside the tree.
-- Private repository until the owner says otherwise. The owner said build on 2026-11-02; Phase 1 of the spec is the scope. Do not add a public remote or change visibility.
+- Two repositories. Work lands in the maintainers' private working repository; the public repository receives one commit per release, and each push to it needs the owner's word. Phase 1 of the spec is the scope. Do not add a public remote to the working repository or change the visibility of either.
 - Money in the engine is a plain number of dollars, unrounded until display; dates are year and month integers.
 
 ## Environment
