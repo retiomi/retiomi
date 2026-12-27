@@ -2,7 +2,7 @@
 // line that follows an edit, year-month fields are a month select and a year box, selects show names not ids, and
 // the landing's example card drives the start and try choices.
 import { expect, test } from '@playwright/test';
-import { openSubsection, PASSPHRASE, reloadAndOpen, selectTopic, startWithExample, tryWithExample } from './helpers.js';
+import { openSubsection, reloadAndOpen, selectTopic, startEmptyHousehold, startWithExample, tryWithExample } from './helpers.js';
 
 test('every money field has a "$" prefix and formats while typing; the summary line follows the edit', async ({
   page,
@@ -315,14 +315,7 @@ test('a pension takes a set yearly rise, a taxable share and a lump-sum offer, a
 });
 
 test('issue 200: Open on a missing list adds the item and opens its form, first field focused and in view', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('[data-action="new"]').click();
-  await page.locator('#new-pass-1').fill(PASSPHRASE);
-  await page.locator('#new-pass-2').fill(PASSPHRASE);
-  await page.locator('[data-action="create"]').click();
-  await expect(page.getByTestId('dashboard-empty')).toBeVisible({ timeout: 30_000 });
-  await selectTopic(page, 'household');
-  const strip = page.locator('[data-section="household"]').getByTestId('topic-coverage');
+  const strip = await startEmptyHousehold(page);
   await strip.locator('[data-fact="household:goals"] [data-action="open-fact"]').click();
   const goals = page.getByTestId('entity-list-goals');
   await expect(goals.locator('li')).toHaveCount(1);
@@ -339,4 +332,36 @@ test('issue 200: Open on a missing list adds the item and opens its form, first 
   const personField = people.locator('li input, li select, li textarea').first();
   await expect(personField).toBeFocused();
   await expect(personField).toBeInViewport();
+});
+
+test('issue 223: a click still lands when saving the field it leaves moves the button', async ({ page }) => {
+  const strip = await startEmptyHousehold(page);
+  await strip.locator('[data-fact="household:goals"] [data-action="open-fact"]').click();
+  const goalField = page.getByTestId('entity-list-goals').locator('li input, li select, li textarea').first();
+  await expect(goalField).toBeFocused();
+  // long enough that the row naming the goal, above the people row, wraps onto more lines in any font
+  const goal = 'Stop working at 55 and spend every summer by the sea with the grandchildren, then every winter at home';
+  await page.keyboard.type(goal);
+  const open = strip.locator('[data-fact="household:people"] [data-action="open-fact"]');
+  await open.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const before = (await open.boundingBox())!;
+  await page.mouse.move(before.x + before.width / 2, before.y + 4);
+  await page.mouse.down();
+  // a person holds the button for about this long; the page must not move under the pointer meanwhile
+  await page.waitForTimeout(150);
+  expect((await open.boundingBox())!.y).toBeCloseTo(before.y, 0);
+  await page.mouse.up();
+  await expect(page.getByTestId('entity-list-people').locator('li')).toHaveCount(1);
+  await expect(strip.getByText(goal).first()).toBeVisible();
+});
+
+test('issue 223: a button clicked straight after typing acts on what was typed', async ({ page }) => {
+  const strip = await startEmptyHousehold(page);
+  await strip.locator('[data-fact="household:goals"] [data-action="open-fact"]').click();
+  const goals = page.getByTestId('entity-list-goals');
+  await expect(goals.locator('li input').first()).toBeFocused();
+  await page.keyboard.type('Stop working at 55');
+  // the undo bar names the row as the Remove button's handler saw it
+  await goals.locator('[data-action="remove"]').click();
+  await expect(goals.getByTestId('undo-remove')).toContainText('Removed Stop working at 55');
 });

@@ -8,6 +8,7 @@ import type { ZodIssue, ZodTypeAny } from 'zod';
 import type { YearMonth } from '@planner/engine';
 import { formatMoneyInput, parseMoneyInput, parseNumberInput } from '../format/money.js';
 import { MONTH_OPTIONS } from '../format/plan.js';
+import { saveOnLeave } from './press.js';
 
 export function plainIssue(issue: ZodIssue | undefined): string {
   if (!issue) return 'Not a valid value';
@@ -139,10 +140,7 @@ export function MoneyInput({ id, label, value, schema, optional = false, onCommi
             setDraft(next);
             if (error) setError(null);
           }}
-          onBlur={finish}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
-          }}
+          {...saveOnLeave(finish)}
         />
         {unit && (
           <span className="suffix" aria-hidden="true">
@@ -191,10 +189,7 @@ export function NumberInput({ id, label, value, schema, optional = false, onComm
             setDraft(e.target.value);
             if (error) setError(null);
           }}
-          onBlur={finish}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
-          }}
+          {...saveOnLeave(finish)}
         />
         {suffix && (
           <span className="suffix" aria-hidden="true">
@@ -299,10 +294,7 @@ export function YearMonthInput({ id, label, value, schema, nullable, optional, o
               setYear(e.target.value);
               if (error) setError(null);
             }}
-            onBlur={() => tryCommit(month, year)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
-            }}
+            {...saveOnLeave(() => tryCommit(month, year))}
           />
         </span>
         {clearable && ym !== null && (

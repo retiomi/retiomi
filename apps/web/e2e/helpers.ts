@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export const PASSPHRASE = 'correct horse battery staple';
 
@@ -11,6 +11,18 @@ export async function startWithExample(page: Page, passphrase = PASSPHRASE, base
   await page.locator('#new-pass-2').fill(passphrase);
   await page.locator('[data-action="create"]').click();
   await expect(page.getByTestId('overview')).toBeVisible({ timeout: 30_000 });
+}
+
+/** From a fresh browser: a new plan with nothing in it, the Household topic open. Returns that topic's coverage strip. */
+export async function startEmptyHousehold(page: Page): Promise<Locator> {
+  await page.goto('/');
+  await page.locator('[data-action="new"]').click();
+  await page.locator('#new-pass-1').fill(PASSPHRASE);
+  await page.locator('#new-pass-2').fill(PASSPHRASE);
+  await page.locator('[data-action="create"]').click();
+  await expect(page.getByTestId('dashboard-empty')).toBeVisible({ timeout: 30_000 });
+  await selectTopic(page, 'household');
+  return page.locator('[data-section="household"]').getByTestId('topic-coverage');
 }
 
 export async function tryWithExample(page: Page): Promise<void> {

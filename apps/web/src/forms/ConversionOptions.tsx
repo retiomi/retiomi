@@ -15,6 +15,7 @@ import { useStore } from '../state/hooks.js';
 import { hashOf } from '../worker/hash.js';
 import { SearchCancelled } from '../worker/client.js';
 import { conversionAccounts } from './conversion-schedule.js';
+import { afterPress } from './press.js';
 
 export const OPTIONS_NOTE = 'The engine prices every schedule and orders them by the goal you pick. Which one fits is your call.';
 export const STALE_SEARCH = 'The plan or your choices have changed since this search, so these schedules are no longer the ones that were priced. Find options again.';
@@ -285,7 +286,7 @@ export function ConversionOptions({ plan, onUse }: ConversionOptionsProps) {
                 autoComplete="off"
                 value={rate}
                 onChange={(e) => setRate(e.target.value)}
-                onBlur={commitRate}
+                onBlur={() => afterPress(commitRate)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') commitRate();
                 }}

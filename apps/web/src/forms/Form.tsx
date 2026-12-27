@@ -15,6 +15,7 @@ import { InflationTable, ReturnTable } from './AssumptionTables.js';
 import { GoalChips } from './GoalChips.js';
 import { CheckField, describedByIds, ErrorLine, MoneyInput, NumberInput, PercentInput, SelectControl, validateValue, YearMonthInput } from './controls.js';
 import { pathTouches, useOpenTarget } from './navigation.js';
+import { saveOnLeave } from './press.js';
 import { BUDGET_CATEGORIES, TAX_TREATMENTS, type FieldDef } from './registry.js';
 
 export interface FormProps {
@@ -385,10 +386,7 @@ function TextInput({ field, value, onCommit, id, parse, display, describedBy }: 
           type="text"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          onBlur={finish}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
-          }}
+          {...saveOnLeave(finish)}
           aria-invalid={error !== null}
           aria-describedby={describedByIds(describedBy, error ? `${id}-err` : null)}
         />
